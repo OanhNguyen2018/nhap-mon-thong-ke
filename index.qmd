@@ -1,0 +1,18 @@
+---
+title: "Thống kê nhập môn với R"
+---
+
+Chào mừng các em đến với khoá học thống kê nhập môn!
+
+Khoá học dành cho học sinh lớp 10–12 và sinh viên năm 1–2. Các em **không cần biết lập trình** và chỉ cần kiến thức toán cơ bản.
+
+## Mỗi bài học gồm
+
+1. **Xem** – một video ngắn
+2. **Ý chính** – tóm tắt ý tưởng, ví dụ Việt Nam
+3. **Luyện tập** – chạy code R
+4. **AI cùng học** – hỏi AI rồi tự kiểm tra câu trả lời
+
+## Bắt đầu
+
+Xem trang [Cài đặt R](cai-dat.qmd), rồi vào [Module 1](m1/index.qmd).

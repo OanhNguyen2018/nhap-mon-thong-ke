@@ -1,0 +1,9 @@
+---
+title: "Cài đặt R và RStudio"
+---
+
+1. Tải R: <https://cran.r-project.org>
+2. Tải RStudio: <https://posit.co/download/rstudio-desktop/>
+3. Không cài được? Dùng Posit Cloud trên trình duyệt: <https://posit.cloud>
+
+*(Thêm ảnh chụp màn hình từng bước.)*

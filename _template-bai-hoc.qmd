@@ -1,0 +1,33 @@
+---
+title: "Bài X.Y: Tên bài"
+---
+
+<!-- Mẫu bài học: copy file này vào thư mục module (vd. m1/bai-1-1.qmd), đổi tên, rồi thêm vào _quarto.yml -->
+
+## 1. Xem
+
+{{< video https://www.youtube.com/embed/VIDEO_ID >}}
+
+## 2. Ý chính
+
+::: {.callout-note title="Ý chính"}
+- Ý 1
+- Ý 2
+:::
+
+## 3. Luyện tập
+
+```{r}
+# Ví dụ: điểm thi (dữ liệu giả lập)
+set.seed(2026)
+exam_scores <- round(rnorm(30, mean = 7, sd = 1.2), 1)
+mean(exam_scores)
+```
+
+## 4. AI cùng học
+
+::: {.callout-tip title="AI cùng học (10–15 phút)"}
+1. Hỏi AI: ...
+2. Kiểm tra: chạy code / tính tay / so với lý thuyết
+3. Ghi vào nhật ký dùng AI: câu hỏi, câu trả lời, em đã sửa gì
+:::
