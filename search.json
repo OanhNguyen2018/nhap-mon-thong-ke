@@ -144,11 +144,11 @@
     ]
   },
   {
-    "objectID": "m1/index.html",
-    "href": "m1/index.html",
+    "objectID": "m1/index.html#mục-tiêu",
+    "href": "m1/index.html#mục-tiêu",
     "title": "M1 Dữ liệu & thống kê mô tả",
-    "section": "",
-    "text": "(Sẽ bổ sung.)",
+    "section": "Mục tiêu",
+    "text": "Mục tiêu\nSau mô-đun này, các em có thể:\n\nPhân biệt đơn vị quan sát, biến định tính và biến định lượng.\nĐọc và xem nhanh một bảng dữ liệu trong R.\nTóm tắt dữ liệu bằng tần số, tỉ lệ, trung bình, trung vị, mốt, IQR và độ lệch chuẩn.\nDùng AI làm “gia sư” và tự kiểm tra câu trả lời của AI.",
     "crumbs": [
       "Trang chủ",
       "M1 Dữ liệu & thống kê mô tả",
@@ -156,11 +156,11 @@
     ]
   },
   {
-    "objectID": "m1/index.html#mục-tiêu",
-    "href": "m1/index.html#mục-tiêu",
+    "objectID": "m1/index.html#trước-khi-bắt-đầu",
+    "href": "m1/index.html#trước-khi-bắt-đầu",
     "title": "M1 Dữ liệu & thống kê mô tả",
-    "section": "",
-    "text": "(Sẽ bổ sung.)",
+    "section": "Trước khi bắt đầu",
+    "text": "Trước khi bắt đầu\n👉 Bài 0: Cài đặt R và RStudio",
     "crumbs": [
       "Trang chủ",
       "M1 Dữ liệu & thống kê mô tả",
@@ -172,11 +172,491 @@
     "href": "m1/index.html#các-bài-học",
     "title": "M1 Dữ liệu & thống kê mô tả",
     "section": "Các bài học",
-    "text": "Các bài học\n(Danh sách bài học sẽ được thêm sau khi duyệt đề cương.)",
+    "text": "Các bài học\n\n\n\nBài\nNội dung\nThời lượng\n\n\n\n\n1.1\nThống kê là gì? Dữ liệu và biến\n45 phút\n\n\n1.2\nLàm quen với dữ liệu trong R\n45 phút\n\n\n1.3\nBảng tần số và tỉ lệ\n45 phút\n\n\n1.4\nĐo xu hướng trung tâm\n45 phút\n\n\n1.5\nĐo độ phân tán\n45 phút\n\n\n1.6\nÔn tập và dự án nhỏ\n45 phút",
     "crumbs": [
       "Trang chủ",
       "M1 Dữ liệu & thống kê mô tả",
       "M1 Dữ liệu & thống kê mô tả"
+    ]
+  },
+  {
+    "objectID": "m1/index.html#dữ-liệu-dùng-trong-mô-đun",
+    "href": "m1/index.html#dữ-liệu-dùng-trong-mô-đun",
+    "title": "M1 Dữ liệu & thống kê mô tả",
+    "section": "Dữ liệu dùng trong mô-đun",
+    "text": "Dữ liệu dùng trong mô-đun\nTất cả là dữ liệu giả lập (không phải số liệu thật):\n\nclass_survey.csv: khảo sát 40 học sinh lớp 10A\nhanoi_weather.csv: thời tiết Hà Nội theo tháng, 2024–2025\nride_trips.csv: 60 chuyến xe công nghệ\nrice_prices.csv: giá gạo ở hai chợ trong 20 tuần",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "M1 Dữ liệu & thống kê mô tả"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-5.html",
+    "href": "m1/bai-1-5.html",
+    "title": "Bài 1.5: Đo độ phân tán",
+    "section": "",
+    "text": "Thời lượng: 45 phút (THPT) · Script: M01_L05_do-phan-tan.R · Dữ liệu: class_survey.csv (dữ liệu giả lập)",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.5: Đo độ phân tán"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-5.html#mục-tiêu-bài-học",
+    "href": "m1/bai-1-5.html#mục-tiêu-bài-học",
+    "title": "Bài 1.5: Đo độ phân tán",
+    "section": "Mục tiêu bài học",
+    "text": "Mục tiêu bài học\n\nGiải thích vì sao chỉ một con số trung bình là chưa đủ.\nTính khoảng biến thiên (range), tứ phân vị (quartile) và khoảng tứ phân vị (IQR).\nTính và diễn giải phương sai (variance) và độ lệch chuẩn (standard deviation).",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.5: Đo độ phân tán"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-5.html#tình-huống-mở-đầu",
+    "href": "m1/bai-1-5.html#tình-huống-mở-đầu",
+    "title": "Bài 1.5: Đo độ phân tán",
+    "section": "Tình huống mở đầu",
+    "text": "Tình huống mở đầu\nNhóm A và nhóm B đều có điểm trung bình là 7. Cô giáo nói: “Hai nhóm học đều như nhau.” Có đúng không?\n\nNhóm A: 6; 6,5; 7; 7,5; 8\nNhóm B: 4; 5; 7; 9; 10",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.5: Đo độ phân tán"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-5.html#trực-giác-trước-công-thức-sau",
+    "href": "m1/bai-1-5.html#trực-giác-trước-công-thức-sau",
+    "title": "Bài 1.5: Đo độ phân tán",
+    "section": "Trực giác trước, công thức sau",
+    "text": "Trực giác trước, công thức sau\n\n\n\nCùng trung bình, khác độ phân tán\n\n\nNhóm A “sát nhau”, nhóm B “tản ra”. Độ phân tán đo mức tản ra đó.\n\nKhoảng biến thiên = lớn nhất − nhỏ nhất. Dễ tính nhưng chỉ dùng 2 giá trị.\nTứ phân vị: chia dữ liệu đã sắp xếp thành 4 phần bằng nhau. Q1 (25%), Q2 = trung vị (50%), Q3 (75%).\nIQR = Q3 − Q1: độ rộng của 50% giá trị ở giữa.\nĐộ lệch chuẩn: trung bình mỗi giá trị cách số trung bình khoảng bao nhiêu.\n\n\n\n\nTứ phân vị và IQR của điểm Toán\n\n\nCông thức phương sai mẫu và độ lệch chuẩn:\n\\[s^2 = \\frac{\\sum (x_i - \\bar{x})^2}{n-1}, \\qquad s = \\sqrt{s^2}\\]\n\n\\(x_i - \\bar{x}\\): khoảng cách của mỗi giá trị đến trung bình\nbình phương để khoảng cách âm và dương không triệt tiêu nhau\nchia cho \\(n-1\\) (sẽ giải thích kỹ ở M6)\n\nVí dụ tay với 2; 4; 6: trung bình 4, các khoảng cách −2; 0; 2, bình phương 4; 0; 4, tổng 8, chia 2 được \\(s^2 = 4\\), nên \\(s = 2\\).\n\n\n\nĐộ lệch chuẩn: khoảng cách đến trung bình",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.5: Đo độ phân tán"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-5.html#thực-hành-r-cùng-giảng-viên",
+    "href": "m1/bai-1-5.html#thực-hành-r-cùng-giảng-viên",
+    "title": "Bài 1.5: Đo độ phân tán",
+    "section": "Thực hành R cùng giảng viên",
+    "text": "Thực hành R cùng giảng viên\ngroup_a &lt;- c(6, 6.5, 7, 7.5, 8)\ngroup_b &lt;- c(4, 5, 7, 9, 10)\nsd(group_a)   # [1] 0.7905694\nsd(group_b)   # [1] 2.54951\n\nsurvey &lt;- read.csv(\"class_survey.csv\")\nrange(survey$diem_toan)         # [1] 4.25 9.25\ndiff(range(survey$diem_toan))   # [1] 5\nquantile(survey$diem_toan)      # 4.25  6.00  6.625  7.0625  9.25\nIQR(survey$diem_toan)           # [1] 1.0625\nvar(survey$diem_toan)           # [1] 0.9788061\nsd(survey$diem_toan)            # [1] 0.9893463\nsummary(survey$diem_toan)\nDiễn giải: Điểm Toán của lớp thường cách trung bình (6,58) khoảng 0,99 điểm. 50% bạn ở giữa có điểm từ 6 đến khoảng 7,06.",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.5: Đo độ phân tán"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-5.html#ý-chính",
+    "href": "m1/bai-1-5.html#ý-chính",
+    "title": "Bài 1.5: Đo độ phân tán",
+    "section": "Ý chính",
+    "text": "Ý chính\n\nCùng trung bình chưa chắc giống nhau: cần thêm số đo độ phân tán.\nIQR ít bị ảnh hưởng bởi giá trị ngoại lai; khoảng biến thiên bị ảnh hưởng rất mạnh.\nĐộ lệch chuẩn có cùng đơn vị với dữ liệu (điểm, giờ, nghìn đồng); phương sai thì không.\nThường báo cáo theo cặp: trung bình + độ lệch chuẩn, hoặc trung vị + IQR.",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.5: Đo độ phân tán"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-5.html#lỗi-hay-gặp",
+    "href": "m1/bai-1-5.html#lỗi-hay-gặp",
+    "title": "Bài 1.5: Đo độ phân tán",
+    "section": "Lỗi hay gặp",
+    "text": "Lỗi hay gặp\n\nNghĩ độ lệch chuẩn lớn là “xấu”. Nó chỉ cho biết dữ liệu đa dạng hơn.\nSo sánh độ lệch chuẩn của hai biến khác đơn vị (giờ ngủ và tiền tiêu vặt): không có ý nghĩa.\nQuên rằng summary() không có độ lệch chuẩn: cần gọi thêm sd().",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.5: Đo độ phân tán"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-5.html#ai-cùng-học-1015-phút",
+    "href": "m1/bai-1-5.html#ai-cùng-học-1015-phút",
+    "title": "Bài 1.5: Đo độ phân tán",
+    "section": "AI cùng học (10–15 phút)",
+    "text": "AI cùng học (10–15 phút)\n\nHỏi AI: “Vì sao công thức phương sai mẫu chia cho n−1 mà không chia cho n?”\nKiểm tra bằng R với x &lt;- c(2, 4, 6):\n\nsum((x - mean(x))^2) / 3 (chia n)\nsum((x - mean(x))^2) / 2 (chia n−1)\nvar(x). Hàm var() của R giống cách nào?\n\nGhi nhật ký dùng AI.\n\nCâu hỏi suy ngẫm: AI giải thích có dễ hiểu không? Phần nào em kiểm tra được bằng R, phần nào chưa?",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.5: Đo độ phân tán"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-5.html#bài-tập-trên-lớp",
+    "href": "m1/bai-1-5.html#bài-tập-trên-lớp",
+    "title": "Bài 1.5: Đo độ phân tán",
+    "section": "Bài tập trên lớp",
+    "text": "Bài tập trên lớp\nDữ liệu: class_survey.csv (dữ liệu giả lập)\n\nTính khoảng biến thiên, IQR và độ lệch chuẩn của gio_ngu.\nTính tay phương sai và độ lệch chuẩn của 2, 4, 6 (theo 5 bước trong bài). Kiểm tra bằng var() và sd().\nSo sánh độ phân tán điểm Toán giữa nam và nữ: tapply(survey$diem_toan, survey$gioi_tinh, ___) (dùng sd, rồi IQR).\nDiễn giải: Nhóm nào có điểm Toán “đồng đều” hơn? Hai số đo có cho cùng kết luận không?",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.5: Đo độ phân tán"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-5.html#bài-tập-về-nhà",
+    "href": "m1/bai-1-5.html#bài-tập-về-nhà",
+    "title": "Bài 1.5: Đo độ phân tán",
+    "section": "Bài tập về nhà",
+    "text": "Bài tập về nhà\nDữ liệu: rice_prices.csv – giá gạo tẻ thường ở hai chợ trong 20 tuần, nghìn đồng/kg (dữ liệu giả lập)\n\nTính giá trung bình ở mỗi chợ: tapply(rice$gia_gao, rice$cho, mean).\nTính độ lệch chuẩn và IQR ở mỗi chợ.\nTìm giá thấp nhất và cao nhất ở mỗi chợ.\nHình dung: vẽ giá gạo của hai chợ trên cùng một trục:\nstripchart(gia_gao ~ cho, data = rice, method = \"stack\", pch = 19,\n           main = \"Giá gạo ở hai chợ\", xlab = \"Nghìn đồng/kg\")\nChấm của chợ nào “tản ra” rộng hơn?\nCâu hỏi mở: Em là người mua gạo cho bếp ăn của trường và muốn giá ổn định để lập ngân sách. Em chọn chợ nào? Giải thích bằng con số.",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.5: Đo độ phân tán"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-5.html#kiểm-tra-nhanh",
+    "href": "m1/bai-1-5.html#kiểm-tra-nhanh",
+    "title": "Bài 1.5: Đo độ phân tán",
+    "section": "Kiểm tra nhanh",
+    "text": "Kiểm tra nhanh\n5 câu, 5 phút. Không dùng AI.\nCâu 1. Khoảng biến thiên của 4, 9, 6, 12 là:\n\nA. 8\nB. 12\nC. 4\nD. 7,75\n\nCâu 2. IQR là:\n\nA. Căn bậc hai của phương sai\nB. Lớn nhất − nhỏ nhất\nC. Q3 − Q1\nD. Trung bình − trung vị\n\nCâu 3. Phương sai bằng 9. Độ lệch chuẩn là:\n\nA. 4,5\nB. 9\nC. 81\nD. 3\n\nCâu 4. Nhóm A: SD = 0,8; nhóm B: SD = 2,5 (cùng trung bình 7). Nhận xét đúng:\n\nA. Nhóm A học giỏi hơn\nB. Điểm nhóm A đồng đều hơn\nC. Điểm nhóm B đồng đều hơn\nD. Hai nhóm giống hệt nhau\n\nCâu 5. Số đo nào có cùng đơn vị với dữ liệu?\n\nA. Phương sai\nB. Tần suất\nC. Không số nào\nD. Độ lệch chuẩn",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.5: Đo độ phân tán"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-5.html#tải-về",
+    "href": "m1/bai-1-5.html#tải-về",
+    "title": "Bài 1.5: Đo độ phân tán",
+    "section": "Tải về",
+    "text": "Tải về\n\n🖥️ Slide bài giảng: M01_L05_do-phan-tan.html\n📜 Script R: M01_L05_do-phan-tan.R\n📊 Dữ liệu: class_survey.csv (dữ liệu giả lập)\n📊 Dữ liệu: rice_prices.csv (dữ liệu giả lập)\n\nMẹo: để file CSV cùng thư mục với script R.",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.5: Đo độ phân tán"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-5.html#tham-khảo",
+    "href": "m1/bai-1-5.html#tham-khảo",
+    "title": "Bài 1.5: Đo độ phân tán",
+    "section": "Tham khảo",
+    "text": "Tham khảo\n\nJarboui, Unit 1: https://b-jarboui.github.io/statistics-course-videos/",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.5: Đo độ phân tán"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-3.html",
+    "href": "m1/bai-1-3.html",
+    "title": "Bài 1.3: Bảng tần số và tỉ lệ",
+    "section": "",
+    "text": "Thời lượng: 45 phút (THPT) · Script: M01_L03_bang-tan-so.R · Dữ liệu: class_survey.csv (dữ liệu giả lập)",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.3: Bảng tần số và tỉ lệ"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-3.html#mục-tiêu-bài-học",
+    "href": "m1/bai-1-3.html#mục-tiêu-bài-học",
+    "title": "Bài 1.3: Bảng tần số và tỉ lệ",
+    "section": "Mục tiêu bài học",
+    "text": "Mục tiêu bài học\n\nLập bảng tần số (frequency) cho một biến định tính.\nTính tần suất (relative frequency) và đổi sang phần trăm.\nĐọc bảng hai chiều (hai biến định tính cùng lúc).",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.3: Bảng tần số và tỉ lệ"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-3.html#tình-huống-mở-đầu",
+    "href": "m1/bai-1-3.html#tình-huống-mở-đầu",
+    "title": "Bài 1.3: Bảng tần số và tỉ lệ",
+    "section": "Tình huống mở đầu",
+    "text": "Tình huống mở đầu\nNhà trường muốn biết có nên mở thêm chỗ để xe máy điện không. Câu hỏi: Trong lớp 10A, phương tiện nào phổ biến nhất?",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.3: Bảng tần số và tỉ lệ"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-3.html#trực-giác-trước-công-thức-sau",
+    "href": "m1/bai-1-3.html#trực-giác-trước-công-thức-sau",
+    "title": "Bài 1.3: Bảng tần số và tỉ lệ",
+    "section": "Trực giác trước, công thức sau",
+    "text": "Trực giác trước, công thức sau\n\n\n\n40 bạn lớp 10A theo phương tiện\n\n\nCách thủ công: đọc danh sách 40 bạn, đếm mỗi phương tiện bao nhiêu bạn. Kết quả đếm là tần số.\nNhưng “12 bạn” là nhiều hay ít? Còn tuỳ lớp có bao nhiêu bạn. Vì vậy ta chia cho tổng số:\n\\[\\text{tần suất} = \\frac{\\text{tần số của nhóm}}{\\text{tổng số đơn vị quan sát}}\\]\nNhân với 100 ta được phần trăm. Tổng các tần suất luôn bằng 1 (hay 100%).",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.3: Bảng tần số và tỉ lệ"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-3.html#thực-hành-r-cùng-giảng-viên",
+    "href": "m1/bai-1-3.html#thực-hành-r-cùng-giảng-viên",
+    "title": "Bài 1.3: Bảng tần số và tỉ lệ",
+    "section": "Thực hành R cùng giảng viên",
+    "text": "Thực hành R cùng giảng viên\nsurvey &lt;- read.csv(\"class_survey.csv\")\ntransport_count &lt;- table(survey$phuong_tien)\ntransport_count\n#   Bố mẹ đưa     Xe buýt      Xe đạp Xe máy điện\n#           9          10           9          12\n\nround(prop.table(transport_count) * 100, 1)\n#   Bố mẹ đưa     Xe buýt      Xe đạp Xe máy điện\n#        22.5        25.0        22.5        30.0\n\nsum(transport_count)   # [1] 40  -&gt; kiểm tra tổng\ntable(survey$gioi_tinh, survey$phuong_tien)   # bảng hai chiều\nbarplot(sort(transport_count, decreasing = TRUE))   # hình dung nhanh (học kỹ ở M2)\n\n\n\nBiểu đồ cột phương tiện đến trường\n\n\nDiễn giải: Xe máy điện phổ biến nhất: 12/40 bạn, tức 30%. Điều này có nghĩa là cứ 10 bạn thì khoảng 3 bạn đi xe máy điện.",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.3: Bảng tần số và tỉ lệ"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-3.html#ý-chính",
+    "href": "m1/bai-1-3.html#ý-chính",
+    "title": "Bài 1.3: Bảng tần số và tỉ lệ",
+    "section": "Ý chính",
+    "text": "Ý chính\n\nTần số = đếm; tần suất = tần số ÷ tổng.\ntable() đếm; prop.table() đổi sang tỉ lệ; round(..., 1) làm tròn.\nLuôn kiểm tra: tổng tần số = số đơn vị quan sát; tổng phần trăm ≈ 100%.\nBảng hai chiều cho biết hai biến định tính kết hợp với nhau thế nào.",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.3: Bảng tần số và tỉ lệ"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-3.html#lỗi-hay-gặp",
+    "href": "m1/bai-1-3.html#lỗi-hay-gặp",
+    "title": "Bài 1.3: Bảng tần số và tỉ lệ",
+    "section": "Lỗi hay gặp",
+    "text": "Lỗi hay gặp\n\nSo sánh tần số giữa hai nhóm có cỡ khác nhau. Lớp có 25 nữ và 15 nam: 6 nam và 6 nữ đi xe máy điện, nhưng tỉ lệ là 40% ở nam và 24% ở nữ.\nTổng phần trăm là 99,9% hay 100,1% do làm tròn: không phải lỗi tính toán.\nDùng bảng tần số cho biến định lượng có nhiều giá trị (ví dụ tiền tiêu vặt): bảng sẽ rất dài, khó đọc. Ta sẽ học cách nhóm lại ở M2.",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.3: Bảng tần số và tỉ lệ"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-3.html#ai-cùng-học-1015-phút",
+    "href": "m1/bai-1-3.html#ai-cùng-học-1015-phút",
+    "title": "Bài 1.3: Bảng tần số và tỉ lệ",
+    "section": "AI cùng học (10–15 phút)",
+    "text": "AI cùng học (10–15 phút)\n\nHỏi AI: “Viết code R tính phần trăm học sinh theo giới tính từ data frame survey, cột gioi_tinh.”\nKiểm tra: chạy code AI viết. So với cách tính tay: 15/40 và 25/40. Tổng có bằng 100% không?\nĐánh dấu code AI bằng # (AI gợi ý, đã kiểm tra) và ghi nhật ký.\n\nCâu hỏi suy ngẫm: AI có dùng hàm khác với bài học không? Kết quả có giống không?",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.3: Bảng tần số và tỉ lệ"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-3.html#bài-tập-trên-lớp",
+    "href": "m1/bai-1-3.html#bài-tập-trên-lớp",
+    "title": "Bài 1.3: Bảng tần số và tỉ lệ",
+    "section": "Bài tập trên lớp",
+    "text": "Bài tập trên lớp\nDữ liệu: class_survey.csv (dữ liệu giả lập)\n\nLập bảng tần số cho gioi_tinh, rồi đổi sang phần trăm (làm tròn 1 chữ số).\nLập bảng tần số cho gio_ngu. Giờ ngủ nào có nhiều bạn nhất?\nTừ bảng hai chiều table(survey$gioi_tinh, survey$phuong_tien):\n\nCó bao nhiêu bạn nữ đi xe buýt?\nTrong các bạn nam, bao nhiêu phần trăm đi xe đạp?\n\nVẽ biểu đồ cột cho giới tính:\nbarplot(table(survey$___), main = \"Giới tính lớp 10A\", ylab = \"Số học sinh\")\nNhìn biểu đồ, nhóm nào đông hơn? Cột cao gấp khoảng bao nhiêu lần?\nDiễn giải: 6 bạn nam và 6 bạn nữ đi xe máy điện. Có thể nói “nam và nữ đi xe máy điện như nhau” không? Vì sao?",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.3: Bảng tần số và tỉ lệ"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-3.html#bài-tập-về-nhà",
+    "href": "m1/bai-1-3.html#bài-tập-về-nhà",
+    "title": "Bài 1.3: Bảng tần số và tỉ lệ",
+    "section": "Bài tập về nhà",
+    "text": "Bài tập về nhà\nDữ liệu: ride_trips.csv – 60 chuyến xe công nghệ (dữ liệu giả lập)\n\nLập bảng tần số và phần trăm cho thanh_toan. Cách thanh toán nào phổ biến nhất?\nLập bảng tần số và phần trăm cho loai_xe.\nLập bảng tần số cho danh_gia. Có bao nhiêu chuyến được 4 sao trở lên? (gợi ý: sum(trips$danh_gia &gt;= 4))\nCâu hỏi mở: Một hãng xe quảng cáo “hơn 80% chuyến đi được khách đánh giá 4–5 sao”. Dữ liệu này có ủng hộ câu quảng cáo không?",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.3: Bảng tần số và tỉ lệ"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-3.html#kiểm-tra-nhanh",
+    "href": "m1/bai-1-3.html#kiểm-tra-nhanh",
+    "title": "Bài 1.3: Bảng tần số và tỉ lệ",
+    "section": "Kiểm tra nhanh",
+    "text": "Kiểm tra nhanh\n5 câu, 5 phút. Không dùng AI.\nCâu 1. Tần số của một nhóm là:\n\nA. Phần trăm của nhóm\nB. Số đơn vị quan sát thuộc nhóm đó\nC. Trung bình của nhóm\nD. Số nhóm\n\nCâu 2. Lớp có 40 bạn, 12 bạn đi xe máy điện. Tần suất là:\n\nA. 0,12\nB. 12\nC. 0,3 (30%)\nD. 40\n\nCâu 3. Hàm R đổi bảng tần số thành tỉ lệ:\n\nA. prop.table()\nB. round()\nC. sum()\nD. table()\n\nCâu 4. Cộng tất cả tần suất của một biến luôn được:\n\nA. Số nhóm\nB. Số đơn vị quan sát\nC. 0\nD. 1 (100%)\n\nCâu 5. 6/15 bạn nam và 6/25 bạn nữ đi xe máy điện. Nhận xét đúng là:\n\nA. Hai nhóm như nhau vì đều 6 bạn\nB. Không so sánh được\nC. Tỉ lệ ở nữ cao hơn\nD. Tỉ lệ ở nam (40%) cao hơn ở nữ (24%)",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.3: Bảng tần số và tỉ lệ"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-3.html#tải-về",
+    "href": "m1/bai-1-3.html#tải-về",
+    "title": "Bài 1.3: Bảng tần số và tỉ lệ",
+    "section": "Tải về",
+    "text": "Tải về\n\n🖥️ Slide bài giảng: M01_L03_bang-tan-so.html\n📜 Script R: M01_L03_bang-tan-so.R\n📊 Dữ liệu: class_survey.csv (dữ liệu giả lập)\n📊 Dữ liệu: ride_trips.csv (dữ liệu giả lập)\n\nMẹo: để file CSV cùng thư mục với script R.",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.3: Bảng tần số và tỉ lệ"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-3.html#tham-khảo",
+    "href": "m1/bai-1-3.html#tham-khảo",
+    "title": "Bài 1.3: Bảng tần số và tỉ lệ",
+    "section": "Tham khảo",
+    "text": "Tham khảo\n\nJarboui, Unit 1: https://b-jarboui.github.io/statistics-course-videos/",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.3: Bảng tần số và tỉ lệ"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-1.html",
+    "href": "m1/bai-1-1.html",
+    "title": "Bài 1.1: Thống kê là gì? Dữ liệu và biến",
+    "section": "",
+    "text": "Thời lượng: 45 phút (THPT) · Script: M01_L01_du-lieu-va-bien.R",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.1: Thống kê là gì? Dữ liệu và biến"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-1.html#mục-tiêu-bài-học",
+    "href": "m1/bai-1-1.html#mục-tiêu-bài-học",
+    "title": "Bài 1.1: Thống kê là gì? Dữ liệu và biến",
+    "section": "Mục tiêu bài học",
+    "text": "Mục tiêu bài học\nSau bài này, các em có thể: - Giải thích thống kê giúp trả lời câu hỏi bằng dữ liệu như thế nào. - Phân biệt đơn vị quan sát (observational unit) và biến (variable). - Phân loại biến định tính (categorical variable) và biến định lượng (numerical variable). - Dùng R như một máy tính và tạo vector đầu tiên.",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.1: Thống kê là gì? Dữ liệu và biến"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-1.html#tình-huống-mở-đầu",
+    "href": "m1/bai-1-1.html#tình-huống-mở-đầu",
+    "title": "Bài 1.1: Thống kê là gì? Dữ liệu và biến",
+    "section": "Tình huống mở đầu",
+    "text": "Tình huống mở đầu\nCô chủ nhiệm lớp 10A hỏi: “Các bạn trong lớp thường đến trường bằng gì? Mỗi ngày tự học bao nhiêu giờ?” Để trả lời, ta không đoán. Ta hỏi từng bạn, ghi lại câu trả lời, rồi tóm tắt. Đó chính là thống kê.",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.1: Thống kê là gì? Dữ liệu và biến"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-1.html#trực-giác-trước-công-thức-sau",
+    "href": "m1/bai-1-1.html#trực-giác-trước-công-thức-sau",
+    "title": "Bài 1.1: Thống kê là gì? Dữ liệu và biến",
+    "section": "Trực giác trước, công thức sau",
+    "text": "Trực giác trước, công thức sau\nHãy hình dung một bảng điểm danh mở rộng:\n\n\n\nMã HS\nGiới tính\nGiờ tự học\nĐiểm Toán\nPhương tiện\n\n\n\n\nHS01\nNữ\n3\n6\nXe buýt\n\n\nHS02\nNữ\n1,5\n6,75\nXe máy điện\n\n\nHS03\nNam\n2,5\n5,5\nBố mẹ đưa\n\n\n\n\nMỗi dòng là một đơn vị quan sát: ở đây là một học sinh.\nMỗi cột là một biến: một đặc điểm thay đổi từ bạn này sang bạn khác.\nDữ liệu (data) là toàn bộ bảng.\n\n\n\n\nDòng là đơn vị quan sát, cột là biến\n\n\nCó hai loại biến chính: - Biến định lượng: giá trị là con số, cộng trừ có ý nghĩa (giờ tự học, điểm Toán). - Biến định tính: giá trị là nhóm hay loại (giới tính, phương tiện).\n\n\n\nHai loại biến\n\n\n\nMẹo: tự hỏi “Tính trung bình của biến này có ý nghĩa không?” Nếu có, đó thường là biến định lượng.",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.1: Thống kê là gì? Dữ liệu và biến"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-1.html#thực-hành-r-cùng-giảng-viên",
+    "href": "m1/bai-1-1.html#thực-hành-r-cùng-giảng-viên",
+    "title": "Bài 1.1: Thống kê là gì? Dữ liệu và biến",
+    "section": "Thực hành R cùng giảng viên",
+    "text": "Thực hành R cùng giảng viên\nMở RStudio. Giới thiệu 4 khung: Source (viết script), Console (chạy lệnh), Environment (các đối tượng đã tạo), Files/Plots/Help.\n2 + 3          # [1] 5\n10 / 4         # [1] 2.5   (R dùng dấu chấm cho số thập phân)\n\ndiem_toan &lt;- 8.5          # dấu &lt;- nghĩa là \"gán\"\ndiem_van  &lt;- 7\n(diem_toan + diem_van) / 2   # [1] 7.75\n\nscores &lt;- c(8.5, 6, 7.25, 9, 5.5)   # vector: một dãy giá trị\nlength(scores)  # [1] 5\nsum(scores)     # [1] 36.25\n\ntransport &lt;- c(\"Xe đạp\", \"Xe buýt\", \"Xe đạp\", \"Bố mẹ đưa\", \"Đi bộ\")\nclass(scores)     # [1] \"numeric\"    -&gt; định lượng\nclass(transport)  # [1] \"character\"  -&gt; định tính\n\nLưu ý: Trong bài viết tiếng Việt ta viết 7,75; trong R phải gõ 7.75.",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.1: Thống kê là gì? Dữ liệu và biến"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-1.html#ý-chính",
+    "href": "m1/bai-1-1.html#ý-chính",
+    "title": "Bài 1.1: Thống kê là gì? Dữ liệu và biến",
+    "section": "Ý chính",
+    "text": "Ý chính\n\nThống kê là trả lời câu hỏi bằng dữ liệu, không bằng phỏng đoán.\nDòng = đơn vị quan sát; cột = biến.\nBiến định lượng là con số đo được; biến định tính là nhóm.\nTrong R: &lt;- để gán, c() để tạo vector.",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.1: Thống kê là gì? Dữ liệu và biến"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-1.html#lỗi-hay-gặp",
+    "href": "m1/bai-1-1.html#lỗi-hay-gặp",
+    "title": "Bài 1.1: Thống kê là gì? Dữ liệu và biến",
+    "section": "Lỗi hay gặp",
+    "text": "Lỗi hay gặp\n\n“Mã HS là số nên là biến định lượng.” Sai: HS01, HS02 chỉ là tên gọi; cộng mã học sinh không có ý nghĩa.\nGõ dấu phẩy thập phân trong R (7,5): R hiểu là hai số 7 và 5, nên báo lỗi hoặc cho kết quả sai.\nSai chữ hoa/thường: Scores và scores là hai tên khác nhau trong R.",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.1: Thống kê là gì? Dữ liệu và biến"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-1.html#ai-cùng-học-1015-phút",
+    "href": "m1/bai-1-1.html#ai-cùng-học-1015-phút",
+    "title": "Bài 1.1: Thống kê là gì? Dữ liệu và biến",
+    "section": "AI cùng học (10–15 phút)",
+    "text": "AI cùng học (10–15 phút)\n\nGõ vào R: Scores &lt;- c(8, 7) rồi mean(scores). R báo lỗi object 'scores' not found.\nDán nguyên văn thông báo lỗi vào trợ lý AI (Posit Assistant hoặc chatbot) và hỏi: “Lỗi này nghĩa là gì và sửa thế nào?”\nKiểm tra: làm theo cách AI gợi ý rồi chạy lại. Có hết lỗi không?\nGhi vào nhật ký dùng AI: câu hỏi, câu trả lời, em đã sửa gì.\n\nCâu hỏi suy ngẫm: AI đúng/sai ở đâu? Vì sao?",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.1: Thống kê là gì? Dữ liệu và biến"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-1.html#bài-tập-trên-lớp",
+    "href": "m1/bai-1-1.html#bài-tập-trên-lớp",
+    "title": "Bài 1.1: Thống kê là gì? Dữ liệu và biến",
+    "section": "Bài tập trên lớp",
+    "text": "Bài tập trên lớp\n\nDùng R tính điểm trung bình ba môn: Toán 7, Văn 8,5, Anh 6. (7 + ___ + 6) / 3\nChiều cao (cm) của 6 bạn trong nhóm (dữ liệu giả lập): 158, 162, 150, 170, 165, 155.\n\nTạo vector heights. b) Có bao nhiêu bạn? (length) c) Tính tổng và chiều cao trung bình bằng sum() và length().\n\nVới bảng khảo sát lớp 10A, xếp mỗi biến vào cột định tính hoặc định lượng: ma_hs, gioi_tinh, gio_tu_hoc, diem_toan, gio_ngu, phuong_tien, tien_tieu_vat.\nĐiền vào chỗ trống rồi chạy:\ntransport &lt;- c(\"Xe buýt\", \"Đi bộ\", ___)\nclass(___)\nKết quả cho em biết đây là loại biến gì?\nVẽ trên giấy: Hỏi 4 bạn ngồi gần em 3 câu (giới tính, số giờ ngủ, phương tiện đến trường), rồi vẽ bảng dữ liệu. Khoanh tròn một dòng (đơn vị quan sát) bằng bút xanh và một cột (biến) bằng bút cam. Không ghi tên thật, dùng mã B1, B2…",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.1: Thống kê là gì? Dữ liệu và biến"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-1.html#bài-tập-về-nhà",
+    "href": "m1/bai-1-1.html#bài-tập-về-nhà",
+    "title": "Bài 1.1: Thống kê là gì? Dữ liệu và biến",
+    "section": "Bài tập về nhà",
+    "text": "Bài tập về nhà\nDữ liệu: 5 chuyến xe công nghệ (dữ liệu giả lập)\n\n\n\n\n\n\n\n\n\n\n\nMã chuyến\nLoại xe\nThanh toán\nQuãng đường (km)\nGiá cước (nghìn đồng)\nĐánh giá (sao)\n\n\n\n\nC01\nXe máy\nThẻ ngân hàng\n2,3\n23\n5\n\n\nC02\nXe máy\nVí điện tử\n3,4\n31\n4\n\n\nC03\nXe máy\nVí điện tử\n4,8\n38\n3\n\n\nC04\nXe máy\nVí điện tử\n4,3\n37\n2\n\n\nC05\nXe máy\nVí điện tử\n8,2\n48\n5\n\n\n\n\nĐơn vị quan sát của bảng là gì?\nBảng có bao nhiêu biến? Biến nào định tính, biến nào định lượng?\nTạo vector fares gồm giá cước 5 chuyến. Tính tổng và giá cước trung bình.\nCâu hỏi mở: “Đánh giá (sao)” từ 1 đến 5 là biến định lượng hay định tính? Hãy nêu lý do cho cả hai cách hiểu.",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.1: Thống kê là gì? Dữ liệu và biến"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-1.html#kiểm-tra-nhanh",
+    "href": "m1/bai-1-1.html#kiểm-tra-nhanh",
+    "title": "Bài 1.1: Thống kê là gì? Dữ liệu và biến",
+    "section": "Kiểm tra nhanh",
+    "text": "Kiểm tra nhanh\n5 câu, 5 phút. Không dùng AI.\nCâu 1. Trong bảng khảo sát lớp, mỗi dòng là gì?\n\nA. Một biến\nB. Một câu hỏi\nC. Một con số trung bình\nD. Một đơn vị quan sát (một học sinh)\n\nCâu 2. Biến nào là biến định lượng?\n\nA. Phương tiện đến trường\nB. Mã học sinh\nC. Số giờ ngủ mỗi đêm\nD. Giới tính\n\nCâu 3. Mã học sinh HS01, HS02… là loại biến gì?\n\nA. Định tính (chỉ là tên gọi)\nB. Định lượng vì có chữ số\nC. Không phải biến\nD. Biến trung bình\n\nCâu 4. Trong R, lệnh x &lt;- c(4, 6, 8) làm gì?\n\nA. Tạo vector x gồm 4, 6, 8\nB. Tính tổng 4 + 6 + 8\nC. Báo lỗi\nD. So sánh x với 4, 6, 8\n\nCâu 5. Muốn viết số bảy phẩy năm trong R, ta gõ:\n\nA. 7.5\nB. 7,5\nC. 7’5\nD. 7;5",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.1: Thống kê là gì? Dữ liệu và biến"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-1.html#tải-về",
+    "href": "m1/bai-1-1.html#tải-về",
+    "title": "Bài 1.1: Thống kê là gì? Dữ liệu và biến",
+    "section": "Tải về",
+    "text": "Tải về\n\n🖥️ Slide bài giảng: M01_L01_du-lieu-va-bien.html\n📜 Script R: M01_L01_du-lieu-va-bien.R\n📊 Dữ liệu: class_survey.csv (dữ liệu giả lập)\n\nMẹo: để file CSV cùng thư mục với script R.",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.1: Thống kê là gì? Dữ liệu và biến"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-1.html#tham-khảo",
+    "href": "m1/bai-1-1.html#tham-khảo",
+    "title": "Bài 1.1: Thống kê là gì? Dữ liệu và biến",
+    "section": "Tham khảo",
+    "text": "Tham khảo\n\nJarboui, Statistics course videos, Unit 1: https://b-jarboui.github.io/statistics-course-videos/\nLlaudet & Imai, Data Analysis for Social Science, Chương 1.",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.1: Thống kê là gì? Dữ liệu và biến"
     ]
   },
   {
@@ -198,7 +678,63 @@
     "href": "cai-dat.html",
     "title": "Cài đặt R và RStudio",
     "section": "",
-    "text": "Tải R: https://cran.r-project.org\nTải RStudio: https://posit.co/download/rstudio-desktop/\nKhông cài được? Dùng Posit Cloud trên trình duyệt: https://posit.cloud\n\n(Thêm ảnh chụp màn hình từng bước.)"
+    "text": "Làm ở nhà trước Bài 1.1 · Khoảng 20–30 phút · Cần Internet"
+  },
+  {
+    "objectID": "cai-dat.html#r-và-rstudio-là-gì",
+    "href": "cai-dat.html#r-và-rstudio-là-gì",
+    "title": "Cài đặt R và RStudio",
+    "section": "R và RStudio là gì?",
+    "text": "R và RStudio là gì?\n\n\n\nR và RStudio\n\n\n\nR là phần mềm làm thống kê, giống như động cơ của xe.\nRStudio là bảng điều khiển giúp em dùng R dễ hơn.\nHai phần mềm đều miễn phí. Em cài R trước, rồi RStudio sau. Sau đó em chỉ cần mở RStudio."
+  },
+  {
+    "objectID": "cai-dat.html#bước-0-máy-của-em-là-loại-nào",
+    "href": "cai-dat.html#bước-0-máy-của-em-là-loại-nào",
+    "title": "Cài đặt R và RStudio",
+    "section": "Bước 0: Máy của em là loại nào?",
+    "text": "Bước 0: Máy của em là loại nào?\n\n\n\nChọn cách cài\n\n\n\n\n\n\n\n\n\nMáy của em\nLàm theo\n\n\n\n\nMáy tính Windows\nPhần A\n\n\nMáy Mac\nPhần B\n\n\nChromebook, máy bảng, điện thoại, hoặc máy không được cài phần mềm (máy ở trường)\nPhần C\n\n\n\n\nNhờ bố mẹ hoặc thầy cô nếu máy hỏi mật khẩu quản trị (admin)."
+  },
+  {
+    "objectID": "cai-dat.html#phần-a-máy-windows",
+    "href": "cai-dat.html#phần-a-máy-windows",
+    "title": "Cài đặt R và RStudio",
+    "section": "Phần A: Máy Windows",
+    "text": "Phần A: Máy Windows\n\nA1. Tải R\n\nMở trình duyệt, vào: https://cloud.r-project.org/bin/windows/base/\nBấm dòng chữ Download R-4.x.x for Windows (số phiên bản có thể khác, không sao).\n\n\n\n\nTải R cho Windows\n\n\n\n\nA2. Cài R\n\nMở file R-4.x.x-win.exe vừa tải (thường nằm trong thư mục Downloads).\nNếu Windows hỏi “Do you want to allow this app to make changes…?” → bấm Yes.\nBấm Next liên tục, giữ nguyên mọi lựa chọn, cuối cùng bấm Finish.\n\n\n\n\nBấm Next rồi Finish\n\n\n\n\nA3. Tải và cài RStudio\n\nVào: https://posit.co/download/rstudio-desktop/\nTrang web tự nhận ra máy em. Bấm nút Download RStudio Desktop for Windows.\nMở file RStudio-….exe vừa tải → Next → Next → Install → Finish.\n\n\n\n\nTải RStudio\n\n\n\nRStudio bản mới chạy trên Windows 11. Nếu máy em dùng Windows 10 và không cài được, hãy dùng Phần C hoặc báo thầy cô.\n\nXong! Chuyển xuống phần Kiểm tra."
+  },
+  {
+    "objectID": "cai-dat.html#phần-b-máy-mac",
+    "href": "cai-dat.html#phần-b-máy-mac",
+    "title": "Cài đặt R và RStudio",
+    "section": "Phần B: Máy Mac",
+    "text": "Phần B: Máy Mac\n\nB1. Xem máy dùng chip gì\nBấm biểu tượng quả táo ở góc trên bên trái → About This Mac (Giới thiệu về máy Mac này).\n\n\n\nKiểm tra chip của Mac\n\n\n\nThấy Chip: Apple M1, M2, M3… → em cần file có chữ arm64.\nThấy Processor: Intel… → em cần file có chữ x86_64.\n\n\n\nB2. Tải và cài R\n\nVào: https://cloud.r-project.org/bin/macosx/\nBấm file đúng loại chip: R-4.x.x-arm64.pkg hoặc R-4.x.x-x86_64.pkg.\nMở file vừa tải → Continue → Agree → Install. Nhập mật khẩu máy nếu được hỏi → Close.\n\n\n\nB3. Tải và cài RStudio\n\nVào: https://posit.co/download/rstudio-desktop/ và bấm Download RStudio Desktop for macOS.\nMở file .dmg, kéo biểu tượng RStudio vào thư mục Applications.\nMở RStudio từ Applications. Nếu máy hỏi “Are you sure you want to open it?” → bấm Open.\n\n\nRStudio bản mới cần macOS 15 trở lên. Máy cũ hơn hãy dùng Phần C."
+  },
+  {
+    "objectID": "cai-dat.html#phần-c-không-cài-được-dùng-posit-cloud",
+    "href": "cai-dat.html#phần-c-không-cài-được-dùng-posit-cloud",
+    "title": "Cài đặt R và RStudio",
+    "section": "Phần C: Không cài được? Dùng Posit Cloud",
+    "text": "Phần C: Không cài được? Dùng Posit Cloud\n\n\n\nPosit Cloud\n\n\n\nVào https://posit.cloud → bấm Sign Up. Đăng ký bằng tài khoản Google hoặc email (nhờ bố mẹ nếu em chưa có email).\nBấm New Project → New RStudio Project.\nChờ vài giây: RStudio mở ngay trong trình duyệt. Không cần cài gì!\n\n\nGói miễn phí có giới hạn số giờ dùng mỗi tháng. Nhớ đóng tab khi học xong để tiết kiệm giờ."
+  },
+  {
+    "objectID": "cai-dat.html#kiểm-tra-em-đã-cài-thành-công-chưa",
+    "href": "cai-dat.html#kiểm-tra-em-đã-cài-thành-công-chưa",
+    "title": "Cài đặt R và RStudio",
+    "section": "Kiểm tra: em đã cài thành công chưa?",
+    "text": "Kiểm tra: em đã cài thành công chưa?\n\nMở RStudio (không cần mở R).\nTìm khung Console (thường ở bên trái, phía dưới).\nGõ 1 + 1 rồi bấm Enter.\n\n\n\n\nKiểm tra thành công\n\n\nThấy [1] 2 là thành công! 🎉\nTiếp theo, tìm hiểu 4 khung của RStudio:\n\n\n\nBốn khung của RStudio"
+  },
+  {
+    "objectID": "cai-dat.html#gặp-lỗi-thường-gặp",
+    "href": "cai-dat.html#gặp-lỗi-thường-gặp",
+    "title": "Cài đặt R và RStudio",
+    "section": "Gặp lỗi thường gặp",
+    "text": "Gặp lỗi thường gặp\n\n\n\n\n\n\n\nEm thấy\nCách xử lý\n\n\n\n\nMở RStudio báo “R not found”\nEm chưa cài R, hoặc cài RStudio trước R. Cài R, rồi mở lại RStudio.\n\n\nKhông tìm thấy file vừa tải\nMở thư mục Downloads (Tải xuống).\n\n\nMáy hỏi mật khẩu admin\nNhờ bố mẹ hoặc thầy cô nhập.\n\n\nTên tài khoản Windows có dấu tiếng Việt (vd. C:\\Users\\Nguyễn) và sau này cài gói bị lỗi\nBáo thầy cô; đây là lỗi hay gặp và có cách sửa.\n\n\nKhông cài được gì cả\nDùng Phần C (Posit Cloud)."
+  },
+  {
+    "objectID": "cai-dat.html#việc-cần-làm-trước-buổi-học",
+    "href": "cai-dat.html#việc-cần-làm-trước-buổi-học",
+    "title": "Cài đặt R và RStudio",
+    "section": "Việc cần làm trước buổi học",
+    "text": "Việc cần làm trước buổi học\n\nRStudio mở được và 1 + 1 cho [1] 2\nChụp màn hình kết quả gửi thầy cô (tuỳ yêu cầu của lớp)\nTạo một thư mục ThongKe trong máy để lưu bài học"
   },
   {
     "objectID": "du-an-cuoi-khoa.html",
@@ -243,6 +779,486 @@
     "crumbs": [
       "Trang chủ",
       "Thống kê nhập môn với R"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-2.html",
+    "href": "m1/bai-1-2.html",
+    "title": "Bài 1.2: Làm quen với dữ liệu trong R",
+    "section": "",
+    "text": "Thời lượng: 45 phút (THPT) · Script: M01_L02_lam-quen-du-lieu.R · Dữ liệu: class_survey.csv (dữ liệu giả lập)",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.2: Làm quen với dữ liệu trong R"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-2.html#mục-tiêu-bài-học",
+    "href": "m1/bai-1-2.html#mục-tiêu-bài-học",
+    "title": "Bài 1.2: Làm quen với dữ liệu trong R",
+    "section": "Mục tiêu bài học",
+    "text": "Mục tiêu bài học\n\nĐọc một file dữ liệu CSV vào R.\nXem nhanh kích thước, tên biến và kiểu biến của bảng dữ liệu.\nLấy ra một biến, một dòng hoặc một ô cụ thể.",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.2: Làm quen với dữ liệu trong R"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-2.html#tình-huống-mở-đầu",
+    "href": "m1/bai-1-2.html#tình-huống-mở-đầu",
+    "title": "Bài 1.2: Làm quen với dữ liệu trong R",
+    "section": "Tình huống mở đầu",
+    "text": "Tình huống mở đầu\nLớp 10A đã làm khảo sát 40 bạn và lưu kết quả vào file class_survey.csv. File có 40 dòng, nhìn bằng mắt rất mệt. Làm sao để R “đọc” giúp ta?",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.2: Làm quen với dữ liệu trong R"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-2.html#trực-giác-trước-công-thức-sau",
+    "href": "m1/bai-1-2.html#trực-giác-trước-công-thức-sau",
+    "title": "Bài 1.2: Làm quen với dữ liệu trong R",
+    "section": "Trực giác trước, công thức sau",
+    "text": "Trực giác trước, công thức sau\n\nFile CSV giống một bảng Excel đơn giản: các ô cách nhau bằng dấu phẩy.\nKhi đọc vào R, ta được một data frame: bảng có dòng (đơn vị quan sát) và cột (biến).\nDấu $ giống như “mở ngăn kéo” lấy ra một cột: survey$diem_toan.\nDấu ngoặc vuông [dòng, cột] giống toạ độ trên bản đồ: survey[2, ] là toàn bộ dòng 2.\n\n\n\n\nLấy một cột bằng $ và một dòng bằng [dòng, cột]\n\n\nBộ dữ liệu có 7 biến:\n\n\n\nBiến\nÝ nghĩa\nLoại\n\n\n\n\nma_hs\nmã học sinh\nđịnh tính (tên gọi)\n\n\ngioi_tinh\nNam / Nữ\nđịnh tính\n\n\ngio_tu_hoc\ngiờ tự học mỗi ngày\nđịnh lượng\n\n\ndiem_toan\nđiểm Toán học kỳ\nđịnh lượng\n\n\ngio_ngu\ngiờ ngủ mỗi đêm\nđịnh lượng\n\n\nphuong_tien\nphương tiện đến trường\nđịnh tính\n\n\ntien_tieu_vat\ntiền tiêu vặt mỗi tuần (nghìn đồng)\nđịnh lượng",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.2: Làm quen với dữ liệu trong R"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-2.html#thực-hành-r-cùng-giảng-viên",
+    "href": "m1/bai-1-2.html#thực-hành-r-cùng-giảng-viên",
+    "title": "Bài 1.2: Làm quen với dữ liệu trong R",
+    "section": "Thực hành R cùng giảng viên",
+    "text": "Thực hành R cùng giảng viên\n\n\n\nBốn khung của RStudio\n\n\nĐặt class_survey.csv cùng thư mục với script, rồi chọn Session &gt; Set Working Directory &gt; To Source File Location.\nsurvey &lt;- read.csv(\"class_survey.csv\")\nhead(survey)     # 6 dòng đầu\nnrow(survey)     # [1] 40\nncol(survey)     # [1] 7\nstr(survey)      # chr = chữ (định tính), num/int = số (định lượng)\n\nsurvey$diem_toan[1]       # [1] 6\nsurvey$phuong_tien[1:3]   # [1] \"Xe buýt\" \"Xe máy điện\" \"Bố mẹ đưa\"\nsurvey[2, ]               # toàn bộ thông tin của HS02",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.2: Làm quen với dữ liệu trong R"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-2.html#ý-chính",
+    "href": "m1/bai-1-2.html#ý-chính",
+    "title": "Bài 1.2: Làm quen với dữ liệu trong R",
+    "section": "Ý chính",
+    "text": "Ý chính\n\nread.csv() đọc file CSV thành data frame.\nhead(), nrow(), ncol(), str() giúp “làm quen” với dữ liệu trước khi phân tích.\n$ lấy một biến; [dòng, cột] lấy dòng, cột hoặc ô.\nLuôn xem dữ liệu trước khi tính toán.",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.2: Làm quen với dữ liệu trong R"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-2.html#lỗi-hay-gặp",
+    "href": "m1/bai-1-2.html#lỗi-hay-gặp",
+    "title": "Bài 1.2: Làm quen với dữ liệu trong R",
+    "section": "Lỗi hay gặp",
+    "text": "Lỗi hay gặp\n\ncannot open file ... No such file or directory: R không thấy file. Kiểm tra thư mục làm việc (Set Working Directory) và tên file.\nQuên dấu ngoặc kép quanh tên file: read.csv(class_survey.csv) sẽ lỗi.\nNhầm [2, ] với [, 2]: số trước dấu phẩy là dòng, sau dấu phẩy là cột.",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.2: Làm quen với dữ liệu trong R"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-2.html#ai-cùng-học-1015-phút",
+    "href": "m1/bai-1-2.html#ai-cùng-học-1015-phút",
+    "title": "Bài 1.2: Làm quen với dữ liệu trong R",
+    "section": "AI cùng học (10–15 phút)",
+    "text": "AI cùng học (10–15 phút)\n\nCố ý đổi tên file thành class-survey.csv trong lệnh read.csv() và chạy.\nDán thông báo lỗi vào AI, hỏi: “Vì sao R không mở được file và tôi sửa thế nào?”\nKiểm tra: làm theo gợi ý; chạy nrow(survey) phải ra 40.\nGhi nhật ký dùng AI.\n\nCâu hỏi suy ngẫm: AI có đoán đúng nguyên nhân không? Nếu AI gợi ý đường dẫn đầy đủ (ví dụ C:/Users/...), vì sao cách đó khó dùng khi gửi script cho bạn khác?",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.2: Làm quen với dữ liệu trong R"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-2.html#bài-tập-trên-lớp",
+    "href": "m1/bai-1-2.html#bài-tập-trên-lớp",
+    "title": "Bài 1.2: Làm quen với dữ liệu trong R",
+    "section": "Bài tập trên lớp",
+    "text": "Bài tập trên lớp\nDữ liệu: class_survey.csv (dữ liệu giả lập)\n\nXem 10 dòng đầu của bảng: head(survey, ___).\nBảng có bao nhiêu dòng, bao nhiêu cột? Thử hàm dim(survey).\nBạn thứ 5 ngủ bao nhiêu giờ? (survey$gio_ngu[___])\nIn toàn bộ thông tin của bạn HS10.\nIn tiền tiêu vặt của 5 bạn đầu tiên: survey$___[1:5].\n\nCâu hỏi diễn giải: Trong kết quả str(survey), vì sao tien_tieu_vat có kiểu int còn diem_toan có kiểu num?",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.2: Làm quen với dữ liệu trong R"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-2.html#bài-tập-về-nhà",
+    "href": "m1/bai-1-2.html#bài-tập-về-nhà",
+    "title": "Bài 1.2: Làm quen với dữ liệu trong R",
+    "section": "Bài tập về nhà",
+    "text": "Bài tập về nhà\nDữ liệu: hanoi_weather.csv – thời tiết Hà Nội theo tháng, 2024–2025 (dữ liệu giả lập, gần với khí hậu Hà Nội)\n\nĐọc file vào R với tên weather. Bảng có bao nhiêu dòng?\nLiệt kê tên các biến. Dùng str() để cho biết biến nào là số, biến nào là chữ.\nNhiệt độ trung bình tháng 7/2024 là bao nhiêu? (gợi ý: dòng 7)\nLượng mưa tháng 8/2025 là bao nhiêu mm? (gợi ý: dòng 20)\nCâu hỏi mở: Mỗi dòng của bảng là một đơn vị quan sát gì? Biến thang là số, nhưng có nên tính “tháng trung bình” không?",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.2: Làm quen với dữ liệu trong R"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-2.html#kiểm-tra-nhanh",
+    "href": "m1/bai-1-2.html#kiểm-tra-nhanh",
+    "title": "Bài 1.2: Làm quen với dữ liệu trong R",
+    "section": "Kiểm tra nhanh",
+    "text": "Kiểm tra nhanh\n5 câu, 5 phút. Không dùng AI.\nCâu 1. Hàm nào đọc file CSV vào R?\n\nA. open()\nB. read.csv()\nC. table()\nD. head()\n\nCâu 2. nrow(survey) cho biết điều gì?\n\nA. Số biến\nB. Số đơn vị quan sát (số dòng)\nC. Tên các cột\nD. Giá trị lớn nhất\n\nCâu 3. Lệnh nào lấy ra cột điểm Toán?\n\nA. survey(diem_toan)\nB. survey$diem_toan\nC. diem_toan$survey\nD. survey[diem_toan]\n\nCâu 4. survey[3, ] cho ra:\n\nA. Toàn bộ dòng thứ 3\nB. Ô đầu tiên\nC. Cột thứ 3\nD. 3 dòng đầu\n\nCâu 5. R báo cannot open file 'class_survey.csv'. Nguyên nhân hay gặp nhất là:\n\nA. Dữ liệu có số thập phân\nB. Máy tính hết pin\nC. R không tìm thấy file ở thư mục làm việc\nD. Thiếu hàm mean()",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.2: Làm quen với dữ liệu trong R"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-2.html#tải-về",
+    "href": "m1/bai-1-2.html#tải-về",
+    "title": "Bài 1.2: Làm quen với dữ liệu trong R",
+    "section": "Tải về",
+    "text": "Tải về\n\n🖥️ Slide bài giảng: M01_L02_lam-quen-du-lieu.html\n📜 Script R: M01_L02_lam-quen-du-lieu.R\n📊 Dữ liệu: class_survey.csv (dữ liệu giả lập)\n📊 Dữ liệu: hanoi_weather.csv (dữ liệu giả lập)\n\nMẹo: để file CSV cùng thư mục với script R.",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.2: Làm quen với dữ liệu trong R"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-2.html#tham-khảo",
+    "href": "m1/bai-1-2.html#tham-khảo",
+    "title": "Bài 1.2: Làm quen với dữ liệu trong R",
+    "section": "Tham khảo",
+    "text": "Tham khảo\n\nJarboui, Unit 1: https://b-jarboui.github.io/statistics-course-videos/\nLlaudet & Imai, Data Analysis for Social Science, Chương 1 (đọc dữ liệu vào R).",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.2: Làm quen với dữ liệu trong R"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-4.html",
+    "href": "m1/bai-1-4.html",
+    "title": "Bài 1.4: Đo xu hướng trung tâm",
+    "section": "",
+    "text": "Thời lượng: 45 phút (THPT) · Script: M01_L04_xu-huong-trung-tam.R · Dữ liệu: class_survey.csv (dữ liệu giả lập)",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.4: Đo xu hướng trung tâm"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-4.html#mục-tiêu-bài-học",
+    "href": "m1/bai-1-4.html#mục-tiêu-bài-học",
+    "title": "Bài 1.4: Đo xu hướng trung tâm",
+    "section": "Mục tiêu bài học",
+    "text": "Mục tiêu bài học\n\nTính số trung bình (mean), trung vị (median) và mốt (mode).\nSo sánh khi nào nên dùng trung bình, khi nào nên dùng trung vị.\nGiải thích ảnh hưởng của giá trị ngoại lai (outlier).",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.4: Đo xu hướng trung tâm"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-4.html#tình-huống-mở-đầu",
+    "href": "m1/bai-1-4.html#tình-huống-mở-đầu",
+    "title": "Bài 1.4: Đo xu hướng trung tâm",
+    "section": "Tình huống mở đầu",
+    "text": "Tình huống mở đầu\nBố mẹ hỏi: “Các bạn cùng lớp con được bao nhiêu tiền tiêu vặt mỗi tuần?” Nếu trả lời bằng một con số, nên chọn số nào để mô tả “bạn điển hình”?",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.4: Đo xu hướng trung tâm"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-4.html#trực-giác-trước-công-thức-sau",
+    "href": "m1/bai-1-4.html#trực-giác-trước-công-thức-sau",
+    "title": "Bài 1.4: Đo xu hướng trung tâm",
+    "section": "Trực giác trước, công thức sau",
+    "text": "Trực giác trước, công thức sau\n\nSố trung bình: gom hết tiền của cả lớp rồi chia đều cho mọi bạn.\nTrung vị: xếp các bạn theo thứ tự từ ít đến nhiều tiền, chọn bạn đứng giữa.\nMốt: giá trị gặp nhiều nhất.\n\n\n\n\nTrung vị là bạn đứng giữa\n\n\nCông thức số trung bình của \\(n\\) giá trị \\(x_1, x_2, \\dots, x_n\\):\n\\[\\bar{x} = \\frac{x_1 + x_2 + \\dots + x_n}{n}\\]\n\n\\(\\bar{x}\\) (đọc là “x ngang”): số trung bình\n\\(n\\): số đơn vị quan sát\n\n\n\n\nSố trung bình là điểm cân bằng\n\n\nTrung vị: sắp xếp tăng dần. Nếu \\(n\\) lẻ, lấy số ở giữa. Nếu \\(n\\) chẵn, lấy trung bình của hai số ở giữa.",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.4: Đo xu hướng trung tâm"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-4.html#thực-hành-r-cùng-giảng-viên",
+    "href": "m1/bai-1-4.html#thực-hành-r-cùng-giảng-viên",
+    "title": "Bài 1.4: Đo xu hướng trung tâm",
+    "section": "Thực hành R cùng giảng viên",
+    "text": "Thực hành R cùng giảng viên\nsurvey &lt;- read.csv(\"class_survey.csv\")\nmean(survey$diem_toan)     # [1] 6.58125\nmedian(survey$diem_toan)   # [1] 6.625\n\nsort(c(7, 5.5, 9, 6, 8))   # [1] 5.5 6.0 7.0 8.0 9.0 -&gt; trung vị là 7\n\nnames(which.max(table(survey$gio_ngu)))   # [1] \"7.5\"  -&gt; mốt\n\nmean(survey$tien_tieu_vat)     # [1] 149.5\nmedian(survey$tien_tieu_vat)   # [1] 130\nmax(survey$tien_tieu_vat)      # [1] 1000  (bạn HS17)\n\n\n\nGiá trị ngoại lai kéo trung bình lên\n\n\nBỏ bạn HS17 ra: trung bình còn 127,7, trung vị vẫn là 130.\nDiễn giải: Chỉ một bạn có 1.000 nghìn đồng đã kéo số trung bình lên thêm gần 22 nghìn. Điều này có nghĩa là khi có giá trị ngoại lai, trung vị mô tả “bạn điển hình” tốt hơn.",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.4: Đo xu hướng trung tâm"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-4.html#ý-chính",
+    "href": "m1/bai-1-4.html#ý-chính",
+    "title": "Bài 1.4: Đo xu hướng trung tâm",
+    "section": "Ý chính",
+    "text": "Ý chính\n\nTrung bình dùng mọi giá trị nên bị giá trị ngoại lai kéo lệch.\nTrung vị chỉ quan tâm vị trí ở giữa nên ít bị ảnh hưởng.\nMốt dùng được cho cả biến định tính (ví dụ phương tiện phổ biến nhất).\nKhi trung bình và trung vị chênh nhau nhiều, hãy tìm giá trị ngoại lai.",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.4: Đo xu hướng trung tâm"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-4.html#lỗi-hay-gặp",
+    "href": "m1/bai-1-4.html#lỗi-hay-gặp",
+    "title": "Bài 1.4: Đo xu hướng trung tâm",
+    "section": "Lỗi hay gặp",
+    "text": "Lỗi hay gặp\n\nQuên sắp xếp trước khi tìm trung vị bằng tay.\nNghĩ trung bình luôn là “giá trị điển hình”. Thu nhập, giá nhà, tiền tiêu vặt thường có vài giá trị rất lớn, khi đó nên báo cáo trung vị.\nTìm mốt bằng mode() trong R: hàm này cho biết kiểu dữ liệu, không phải mốt.",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.4: Đo xu hướng trung tâm"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-4.html#ai-cùng-học-1015-phút",
+    "href": "m1/bai-1-4.html#ai-cùng-học-1015-phút",
+    "title": "Bài 1.4: Đo xu hướng trung tâm",
+    "section": "AI cùng học (10–15 phút)",
+    "text": "AI cùng học (10–15 phút)\n\nHỏi AI: “Tính trung bình và trung vị của các số: 120, 80, 150, 90, 1000, 130, 110.” (đây là số giả lập, không phải dữ liệu cá nhân)\nKiểm tra: tính lại bằng R với mean() và median(), rồi tính tay trung vị (sắp xếp, chọn số giữa).\nHỏi tiếp AI: “Nên dùng số nào để mô tả bạn điển hình? Vì sao?” So với kết luận trong bài.\n\nCâu hỏi suy ngẫm: AI tính đúng không? Chatbot đôi khi tính nhẩm sai, vì vậy luôn kiểm tra bằng R.",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.4: Đo xu hướng trung tâm"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-4.html#bài-tập-trên-lớp",
+    "href": "m1/bai-1-4.html#bài-tập-trên-lớp",
+    "title": "Bài 1.4: Đo xu hướng trung tâm",
+    "section": "Bài tập trên lớp",
+    "text": "Bài tập trên lớp\nDữ liệu: class_survey.csv (dữ liệu giả lập)\n\nTính trung bình và trung vị của gio_ngu.\nTính trung bình và trung vị của gio_tu_hoc.\nTìm mốt của phuong_tien.\nTính tay trung vị của 6 số: 5, 7, 6, 9, 8, 10 (gợi ý: số lượng chẵn). Kiểm tra bằng median().\nDiễn giải: Với gio_ngu, trung bình và trung vị gần nhau. Điều này gợi ý gì về giá trị ngoại lai?\nVẽ trên giấy: Vẽ một trục số từ 0 đến 10 và chấm 5 số: 2, 3, 3, 4, 8. Đánh dấu trung bình bằng một tam giác (điểm cân bằng) và trung vị bằng một vạch đứt. Nếu đổi số 8 thành 18, tam giác dịch đi đâu? Vạch đứt có dịch không?",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.4: Đo xu hướng trung tâm"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-4.html#bài-tập-về-nhà",
+    "href": "m1/bai-1-4.html#bài-tập-về-nhà",
+    "title": "Bài 1.4: Đo xu hướng trung tâm",
+    "section": "Bài tập về nhà",
+    "text": "Bài tập về nhà\nDữ liệu: ride_trips.csv (dữ liệu giả lập)\n\nTính trung bình và trung vị của gia_cuoc.\nTính trung bình và trung vị của quang_duong.\nTìm mốt của danh_gia.\nGiá cước lớn nhất là bao nhiêu? Nó ảnh hưởng thế nào đến số trung bình?\nCâu hỏi mở: Nếu em viết bài giới thiệu “một chuyến xe điển hình tốn bao nhiêu tiền”, em chọn trung bình hay trung vị? Vì sao?",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.4: Đo xu hướng trung tâm"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-4.html#kiểm-tra-nhanh",
+    "href": "m1/bai-1-4.html#kiểm-tra-nhanh",
+    "title": "Bài 1.4: Đo xu hướng trung tâm",
+    "section": "Kiểm tra nhanh",
+    "text": "Kiểm tra nhanh\n5 câu, 5 phút. Không dùng AI.\nCâu 1. Trung vị của 3, 8, 5, 10, 4 là:\n\nA. 8\nB. 6\nC. 5\nD. 4\n\nCâu 2. Trung bình của 2, 4, 9 là:\n\nA. 9\nB. 5\nC. 4\nD. 15\n\nCâu 3. Số đo nào ít bị ảnh hưởng bởi giá trị ngoại lai nhất?\n\nA. Số trung bình\nB. Giá trị lớn nhất\nC. Tổng\nD. Trung vị\n\nCâu 4. Với biến định tính ‘phương tiện đến trường’, số đo trung tâm phù hợp là:\n\nA. Mốt\nB. Độ lệch chuẩn\nC. Trung vị\nD. Số trung bình\n\nCâu 5. Tiền tiêu vặt: trung bình 149,5, trung vị 130 (nghìn đồng). Điều này gợi ý:\n\nA. Dữ liệu bị sai\nB. Có vài giá trị rất nhỏ\nC. Trung vị luôn nhỏ hơn trung bình\nD. Có vài giá trị rất lớn kéo trung bình lên",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.4: Đo xu hướng trung tâm"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-4.html#tải-về",
+    "href": "m1/bai-1-4.html#tải-về",
+    "title": "Bài 1.4: Đo xu hướng trung tâm",
+    "section": "Tải về",
+    "text": "Tải về\n\n🖥️ Slide bài giảng: M01_L04_xu-huong-trung-tam.html\n📜 Script R: M01_L04_xu-huong-trung-tam.R\n📊 Dữ liệu: class_survey.csv (dữ liệu giả lập)\n📊 Dữ liệu: ride_trips.csv (dữ liệu giả lập)\n\nMẹo: để file CSV cùng thư mục với script R.",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.4: Đo xu hướng trung tâm"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-4.html#tham-khảo",
+    "href": "m1/bai-1-4.html#tham-khảo",
+    "title": "Bài 1.4: Đo xu hướng trung tâm",
+    "section": "Tham khảo",
+    "text": "Tham khảo\n\nJarboui, Unit 1: https://b-jarboui.github.io/statistics-course-videos/\nLlaudet & Imai, Data Analysis for Social Science, Chương 1.",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.4: Đo xu hướng trung tâm"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-6.html",
+    "href": "m1/bai-1-6.html",
+    "title": "Bài 1.6: Ôn tập và dự án nhỏ",
+    "section": "",
+    "text": "Thời lượng: 45 phút (THPT) · Script: M01_L06_on-tap-du-an-nho.R · Dữ liệu: class_survey.csv (dữ liệu giả lập)",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.6: Ôn tập và dự án nhỏ"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-6.html#mục-tiêu-bài-học",
+    "href": "m1/bai-1-6.html#mục-tiêu-bài-học",
+    "title": "Bài 1.6: Ôn tập và dự án nhỏ",
+    "section": "Mục tiêu bài học",
+    "text": "Mục tiêu bài học\n\nTổng hợp các công cụ của M1 để mô tả một bộ dữ liệu.\nChọn số đo phù hợp cho từng loại biến.\nViết một đoạn mô tả ngắn bằng lời, dựa trên con số.",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.6: Ôn tập và dự án nhỏ"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-6.html#tình-huống-mở-đầu",
+    "href": "m1/bai-1-6.html#tình-huống-mở-đầu",
+    "title": "Bài 1.6: Ôn tập và dự án nhỏ",
+    "section": "Tình huống mở đầu",
+    "text": "Tình huống mở đầu\nCô chủ nhiệm cần báo cáo ngắn về lớp 10A cho buổi họp phụ huynh: lớp có bao nhiêu bạn, các bạn học và ngủ thế nào, điểm Toán ra sao.",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.6: Ôn tập và dự án nhỏ"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-6.html#ôn-tập-chọn-số-đo-nào",
+    "href": "m1/bai-1-6.html#ôn-tập-chọn-số-đo-nào",
+    "title": "Bài 1.6: Ôn tập và dự án nhỏ",
+    "section": "Ôn tập: chọn số đo nào?",
+    "text": "Ôn tập: chọn số đo nào?\n\n\n\n\n\n\n\n\n\nLoại biến\nSố đo trung tâm\nSố đo phân tán\nHàm R\n\n\n\n\nĐịnh tính\nmốt\n(tỉ lệ các nhóm)\ntable(), prop.table()\n\n\nĐịnh lượng, không có ngoại lai\ntrung bình\nđộ lệch chuẩn\nmean(), sd()\n\n\nĐịnh lượng, có ngoại lai\ntrung vị\nIQR\nmedian(), IQR()\n\n\n\n\n\n\nSơ đồ chọn số đo\n\n\nCông cụ mới: tapply(biến_số, biến_nhóm, hàm) tính một con số cho từng nhóm.",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.6: Ôn tập và dự án nhỏ"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-6.html#thực-hành-r-cùng-giảng-viên",
+    "href": "m1/bai-1-6.html#thực-hành-r-cùng-giảng-viên",
+    "title": "Bài 1.6: Ôn tập và dự án nhỏ",
+    "section": "Thực hành R cùng giảng viên",
+    "text": "Thực hành R cùng giảng viên\nsurvey &lt;- read.csv(\"class_survey.csv\")\nsummary(survey)\n\nround(prop.table(table(survey$gioi_tinh)) * 100, 1)   # Nam 37.5, Nữ 62.5\n\nmean(survey$gio_tu_hoc)     # [1] 2.4625\nmedian(survey$gio_tu_hoc)   # [1] 2.5\nsd(survey$gio_tu_hoc)       # [1] 0.8502451\n\ntapply(survey$diem_toan, survey$gioi_tinh, mean)   # Nam 6.75, Nữ 6.48\ntapply(survey$diem_toan, survey$gioi_tinh, sd)     # Nam 0.726, Nữ 1.120\n\n\n\nĐiểm Toán theo giới tính\n\n\nMẫu đoạn mô tả: &gt; Lớp 10A có 40 học sinh, trong đó 62,5% là nữ. Trung bình mỗi bạn tự học khoảng 2,5 giờ/ngày (độ lệch chuẩn 0,85 giờ). Điểm Toán trung bình của nam (6,75) và nữ (6,48) gần nhau, nhưng điểm của nữ phân tán hơn (độ lệch chuẩn 1,12 so với 0,73).",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.6: Ôn tập và dự án nhỏ"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-6.html#dự-án-nhỏ-làm-theo-nhóm-34-bạn-20-phút",
+    "href": "m1/bai-1-6.html#dự-án-nhỏ-làm-theo-nhóm-34-bạn-20-phút",
+    "title": "Bài 1.6: Ôn tập và dự án nhỏ",
+    "section": "Dự án nhỏ (làm theo nhóm 3–4 bạn, 20 phút)",
+    "text": "Dự án nhỏ (làm theo nhóm 3–4 bạn, 20 phút)\nDùng class_survey.csv (hoặc dữ liệu khảo sát lớp em, không ghi tên thật): 1. Chọn 1 biến định tính và 2 biến định lượng. 2. Tính số đo phù hợp cho từng biến (theo bảng ôn tập). 3. So sánh một biến định lượng giữa các nhóm bằng tapply(). 4. Viết 4–5 câu mô tả, mỗi câu có ít nhất một con số. 5. Trình bày 2 phút trước lớp.",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.6: Ôn tập và dự án nhỏ"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-6.html#ý-chính",
+    "href": "m1/bai-1-6.html#ý-chính",
+    "title": "Bài 1.6: Ôn tập và dự án nhỏ",
+    "section": "Ý chính",
+    "text": "Ý chính\n\nMô tả dữ liệu = trung tâm + phân tán + tỉ lệ các nhóm.\nChọn số đo theo loại biến và theo việc có giá trị ngoại lai hay không.\nMỗi con số cần một câu diễn giải: “Điều này có nghĩa là…”\nChênh lệch nhỏ giữa hai nhóm chưa chắc là khác biệt thật (sẽ học ở M7).",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.6: Ôn tập và dự án nhỏ"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-6.html#lỗi-hay-gặp",
+    "href": "m1/bai-1-6.html#lỗi-hay-gặp",
+    "title": "Bài 1.6: Ôn tập và dự án nhỏ",
+    "section": "Lỗi hay gặp",
+    "text": "Lỗi hay gặp\n\nLiệt kê con số mà không giải thích.\nKết luận “nam học Toán giỏi hơn nữ” chỉ từ chênh lệch 0,27 điểm trong một lớp 40 bạn.\nGhi tên thật của bạn trong dữ liệu khảo sát: luôn dùng mã (HS01, HS02…).",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.6: Ôn tập và dự án nhỏ"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-6.html#ai-cùng-học-1015-phút",
+    "href": "m1/bai-1-6.html#ai-cùng-học-1015-phút",
+    "title": "Bài 1.6: Ôn tập và dự án nhỏ",
+    "section": "AI cùng học (10–15 phút)",
+    "text": "AI cùng học (10–15 phút)\n\nChạy summary(survey), dán kết quả vào AI và yêu cầu: “Viết 4 câu mô tả bộ dữ liệu này cho phụ huynh.”\nKiểm tra: gạch chân mọi con số trong đoạn AI viết, đối chiếu với kết quả R. Đánh dấu số nào sai hoặc AI tự bịa ra.\nSửa đoạn văn và ghi nhật ký dùng AI.\n\nCâu hỏi suy ngẫm: AI có viết thêm điều mà dữ liệu không nói (ví dụ nguyên nhân) không?",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.6: Ôn tập và dự án nhỏ"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-6.html#bài-tập-trên-lớp",
+    "href": "m1/bai-1-6.html#bài-tập-trên-lớp",
+    "title": "Bài 1.6: Ôn tập và dự án nhỏ",
+    "section": "Bài tập trên lớp",
+    "text": "Bài tập trên lớp\nDữ liệu: class_survey.csv (dữ liệu giả lập)\n\nTính giờ tự học trung bình theo từng phương tiện đến trường (tapply).\nTính trung vị điểm Toán theo phương tiện. Nhóm nào cao nhất?\nCó bao nhiêu bạn ngủ dưới 7 giờ? Gợi ý: sum(survey$gio_ngu &lt; 7). Chiếm bao nhiêu phần trăm?\nLàm dự án nhỏ theo hướng dẫn trong bài (nhóm 3–4 bạn).\n\nCâu hỏi diễn giải: Bạn đi xe đạp có trung vị điểm Toán cao nhất. Có thể kết luận “đi xe đạp giúp học Toán giỏi hơn” không? Vì sao?",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.6: Ôn tập và dự án nhỏ"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-6.html#bài-tập-về-nhà",
+    "href": "m1/bai-1-6.html#bài-tập-về-nhà",
+    "title": "Bài 1.6: Ôn tập và dự án nhỏ",
+    "section": "Bài tập về nhà",
+    "text": "Bài tập về nhà\nDữ liệu: hanoi_weather.csv (dữ liệu giả lập, gần với khí hậu Hà Nội)\n\nTính trung bình, độ lệch chuẩn và khoảng biến thiên của nhiet_do.\nTính nhiệt độ trung bình và lượng mưa trung bình theo mùa (tapply, biến mua).\nTháng nào mưa nhiều nhất? Tháng nào lạnh nhất? (gợi ý: which.max(), which.min())\nViết báo cáo ngắn (100–150 chữ) mô tả thời tiết Hà Nội trong hai năm, có ít nhất 4 con số và một câu “Điều này có nghĩa là…”.",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.6: Ôn tập và dự án nhỏ"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-6.html#kiểm-tra-nhanh",
+    "href": "m1/bai-1-6.html#kiểm-tra-nhanh",
+    "title": "Bài 1.6: Ôn tập và dự án nhỏ",
+    "section": "Kiểm tra nhanh",
+    "text": "Kiểm tra nhanh\n5 câu, 5 phút. Không dùng AI.\nCâu 1. Biến ‘giới tính’ nên tóm tắt bằng:\n\nA. Khoảng biến thiên\nB. Trung bình và độ lệch chuẩn\nC. Trung vị và IQR\nD. Bảng tần số và tỉ lệ\n\nCâu 2. Biến thu nhập (có vài người rất giàu) nên tóm tắt bằng:\n\nA. Mốt\nB. Trung vị và IQR\nC. Trung bình và độ lệch chuẩn\nD. Tần số\n\nCâu 3. tapply(survey$diem_toan, survey$gioi_tinh, mean) cho ra:\n\nA. Trung bình điểm Toán cả lớp\nB. Báo lỗi\nC. Số bạn nam và nữ\nD. Trung bình điểm Toán của từng giới tính\n\nCâu 4. Điểm Toán trung bình: nam 6,75, nữ 6,48 (lớp 40 bạn). Kết luận phù hợp nhất:\n\nA. Nữ học kém hơn\nB. Trong lớp này, điểm trung bình của nam cao hơn một chút; chưa đủ để kết luận chung\nC. Giới tính gây ra khác biệt điểm\nD. Nam học Toán giỏi hơn nữ\n\nCâu 5. Khi dùng AI viết mô tả dữ liệu, việc quan trọng nhất là:\n\nA. Chép nguyên văn\nB. Dán tên thật của bạn vào để AI hiểu\nC. Hỏi lại cho đến khi AI khen\nD. Đối chiếu mọi con số với kết quả R",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.6: Ôn tập và dự án nhỏ"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-6.html#tải-về",
+    "href": "m1/bai-1-6.html#tải-về",
+    "title": "Bài 1.6: Ôn tập và dự án nhỏ",
+    "section": "Tải về",
+    "text": "Tải về\n\n🖥️ Slide bài giảng: M01_L06_on-tap-du-an-nho.html\n📜 Script R: M01_L06_on-tap-du-an-nho.R\n📊 Dữ liệu: class_survey.csv (dữ liệu giả lập)\n📊 Dữ liệu: hanoi_weather.csv (dữ liệu giả lập)\n\nMẹo: để file CSV cùng thư mục với script R.",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.6: Ôn tập và dự án nhỏ"
+    ]
+  },
+  {
+    "objectID": "m1/bai-1-6.html#tham-khảo",
+    "href": "m1/bai-1-6.html#tham-khảo",
+    "title": "Bài 1.6: Ôn tập và dự án nhỏ",
+    "section": "Tham khảo",
+    "text": "Tham khảo\n\nJarboui, Unit 1: https://b-jarboui.github.io/statistics-course-videos/\nLlaudet & Imai, Data Analysis for Social Science, Chương 1.",
+    "crumbs": [
+      "Trang chủ",
+      "M1 Dữ liệu & thống kê mô tả",
+      "Bài 1.6: Ôn tập và dự án nhỏ"
     ]
   },
   {

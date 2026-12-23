@@ -156,6 +156,42 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text">M1 Dữ liệu &amp; thống kê mô tả</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./m1/bai-1-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bài 1.1: Thống kê là gì? Dữ liệu và biến</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./m1/bai-1-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bài 1.2: Làm quen với dữ liệu trong R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./m1/bai-1-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bài 1.3: Bảng tần số và tỉ lệ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./m1/bai-1-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bài 1.4: Đo xu hướng trung tâm</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./m1/bai-1-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bài 1.5: Đo độ phân tán</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./m1/bai-1-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bài 1.6: Ôn tập và dự án nhỏ</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -316,8 +352,31 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Trong bài này</h2>
+   
+  <ul>
+  <li><a href="#r-và-rstudio-là-gì" id="toc-r-và-rstudio-là-gì" class="nav-link active" data-scroll-target="#r-và-rstudio-là-gì">R và RStudio là gì?</a></li>
+  <li><a href="#bước-0-máy-của-em-là-loại-nào" id="toc-bước-0-máy-của-em-là-loại-nào" class="nav-link" data-scroll-target="#bước-0-máy-của-em-là-loại-nào">Bước 0: Máy của em là loại nào?</a></li>
+  <li><a href="#phần-a-máy-windows" id="toc-phần-a-máy-windows" class="nav-link" data-scroll-target="#phần-a-máy-windows">Phần A: Máy Windows</a>
+  <ul class="collapse">
+  <li><a href="#a1.-tải-r" id="toc-a1.-tải-r" class="nav-link" data-scroll-target="#a1.-tải-r">A1. Tải R</a></li>
+  <li><a href="#a2.-cài-r" id="toc-a2.-cài-r" class="nav-link" data-scroll-target="#a2.-cài-r">A2. Cài R</a></li>
+  <li><a href="#a3.-tải-và-cài-rstudio" id="toc-a3.-tải-và-cài-rstudio" class="nav-link" data-scroll-target="#a3.-tải-và-cài-rstudio">A3. Tải và cài RStudio</a></li>
+  </ul></li>
+  <li><a href="#phần-b-máy-mac" id="toc-phần-b-máy-mac" class="nav-link" data-scroll-target="#phần-b-máy-mac">Phần B: Máy Mac</a>
+  <ul class="collapse">
+  <li><a href="#b1.-xem-máy-dùng-chip-gì" id="toc-b1.-xem-máy-dùng-chip-gì" class="nav-link" data-scroll-target="#b1.-xem-máy-dùng-chip-gì">B1. Xem máy dùng chip gì</a></li>
+  <li><a href="#b2.-tải-và-cài-r" id="toc-b2.-tải-và-cài-r" class="nav-link" data-scroll-target="#b2.-tải-và-cài-r">B2. Tải và cài R</a></li>
+  <li><a href="#b3.-tải-và-cài-rstudio" id="toc-b3.-tải-và-cài-rstudio" class="nav-link" data-scroll-target="#b3.-tải-và-cài-rstudio">B3. Tải và cài RStudio</a></li>
+  </ul></li>
+  <li><a href="#phần-c-không-cài-được-dùng-posit-cloud" id="toc-phần-c-không-cài-được-dùng-posit-cloud" class="nav-link" data-scroll-target="#phần-c-không-cài-được-dùng-posit-cloud">Phần C: Không cài được? Dùng Posit Cloud</a></li>
+  <li><a href="#kiểm-tra-em-đã-cài-thành-công-chưa" id="toc-kiểm-tra-em-đã-cài-thành-công-chưa" class="nav-link" data-scroll-target="#kiểm-tra-em-đã-cài-thành-công-chưa">Kiểm tra: em đã cài thành công chưa?</a></li>
+  <li><a href="#gặp-lỗi-thường-gặp" id="toc-gặp-lỗi-thường-gặp" class="nav-link" data-scroll-target="#gặp-lỗi-thường-gặp">Gặp lỗi thường gặp</a></li>
+  <li><a href="#việc-cần-làm-trước-buổi-học" id="toc-việc-cần-làm-trước-buổi-học" class="nav-link" data-scroll-target="#việc-cần-làm-trước-buổi-học">Việc cần làm trước buổi học</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -341,14 +400,233 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<p><em>Làm ở nhà trước Bài 1.1 · Khoảng 20–30 phút · Cần Internet</em></p>
+<section id="r-và-rstudio-là-gì" class="level2">
+<h2 class="anchored" data-anchor-id="r-và-rstudio-là-gì">R và RStudio là gì?</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/cai-dat/cai-dat-01-r-va-rstudio.png" class="img-fluid figure-img"></p>
+<figcaption>R và RStudio</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong>R</strong> là phần mềm làm thống kê, giống như <strong>động cơ</strong> của xe.</li>
+<li><strong>RStudio</strong> là <strong>bảng điều khiển</strong> giúp em dùng R dễ hơn.</li>
+<li>Hai phần mềm đều <strong>miễn phí</strong>. Em cài <strong>R trước</strong>, rồi <strong>RStudio sau</strong>. Sau đó em chỉ cần mở RStudio.</li>
+</ul>
+</section>
+<section id="bước-0-máy-của-em-là-loại-nào" class="level2">
+<h2 class="anchored" data-anchor-id="bước-0-máy-của-em-là-loại-nào">Bước 0: Máy của em là loại nào?</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/cai-dat/cai-dat-02-chon-cach-cai.png" class="img-fluid figure-img"></p>
+<figcaption>Chọn cách cài</figcaption>
+</figure>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Máy của em</th>
+<th>Làm theo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Máy tính Windows</td>
+<td>Phần A</td>
+</tr>
+<tr class="even">
+<td>Máy Mac</td>
+<td>Phần B</td>
+</tr>
+<tr class="odd">
+<td>Chromebook, máy bảng, điện thoại, hoặc máy không được cài phần mềm (máy ở trường)</td>
+<td>Phần C</td>
+</tr>
+</tbody>
+</table>
+<blockquote class="blockquote">
+<p><strong>Nhờ bố mẹ hoặc thầy cô</strong> nếu máy hỏi mật khẩu quản trị (admin).</p>
+</blockquote>
+<hr>
+</section>
+<section id="phần-a-máy-windows" class="level2">
+<h2 class="anchored" data-anchor-id="phần-a-máy-windows">Phần A: Máy Windows</h2>
+<section id="a1.-tải-r" class="level3">
+<h3 class="anchored" data-anchor-id="a1.-tải-r">A1. Tải R</h3>
 <ol type="1">
-<li>Tải R: <a href="https://cran.r-project.org" class="uri">https://cran.r-project.org</a></li>
-<li>Tải RStudio: <a href="https://posit.co/download/rstudio-desktop/" class="uri">https://posit.co/download/rstudio-desktop/</a></li>
-<li>Không cài được? Dùng Posit Cloud trên trình duyệt: <a href="https://posit.cloud" class="uri">https://posit.cloud</a></li>
+<li>Mở trình duyệt, vào: <strong><a href="https://cloud.r-project.org/bin/windows/base/" class="uri">https://cloud.r-project.org/bin/windows/base/</a></strong></li>
+<li>Bấm dòng chữ <strong>Download R-4.x.x for Windows</strong> (số phiên bản có thể khác, không sao).</li>
 </ol>
-<p><em>(Thêm ảnh chụp màn hình từng bước.)</em></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/cai-dat/cai-dat-03-tai-r-windows.png" class="img-fluid figure-img"></p>
+<figcaption>Tải R cho Windows</figcaption>
+</figure>
+</div>
+</section>
+<section id="a2.-cài-r" class="level3">
+<h3 class="anchored" data-anchor-id="a2.-cài-r">A2. Cài R</h3>
+<ol type="1">
+<li>Mở file <code>R-4.x.x-win.exe</code> vừa tải (thường nằm trong thư mục <strong>Downloads</strong>).</li>
+<li>Nếu Windows hỏi <em>“Do you want to allow this app to make changes…?”</em> → bấm <strong>Yes</strong>.</li>
+<li>Bấm <strong>Next</strong> liên tục, <strong>giữ nguyên mọi lựa chọn</strong>, cuối cùng bấm <strong>Finish</strong>.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/cai-dat/cai-dat-04-next-finish.png" class="img-fluid figure-img"></p>
+<figcaption>Bấm Next rồi Finish</figcaption>
+</figure>
+</div>
+</section>
+<section id="a3.-tải-và-cài-rstudio" class="level3">
+<h3 class="anchored" data-anchor-id="a3.-tải-và-cài-rstudio">A3. Tải và cài RStudio</h3>
+<ol type="1">
+<li>Vào: <strong><a href="https://posit.co/download/rstudio-desktop/" class="uri">https://posit.co/download/rstudio-desktop/</a></strong></li>
+<li>Trang web tự nhận ra máy em. Bấm nút <strong>Download RStudio Desktop for Windows</strong>.</li>
+<li>Mở file <code>RStudio-….exe</code> vừa tải → <strong>Next</strong> → <strong>Next</strong> → <strong>Install</strong> → <strong>Finish</strong>.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/cai-dat/cai-dat-05-tai-rstudio.png" class="img-fluid figure-img"></p>
+<figcaption>Tải RStudio</figcaption>
+</figure>
+</div>
+<blockquote class="blockquote">
+<p>RStudio bản mới chạy trên <strong>Windows 11</strong>. Nếu máy em dùng Windows 10 và không cài được, hãy dùng <strong>Phần C</strong> hoặc báo thầy cô.</p>
+</blockquote>
+<p>Xong! Chuyển xuống phần <strong>Kiểm tra</strong>.</p>
+<hr>
+</section>
+</section>
+<section id="phần-b-máy-mac" class="level2">
+<h2 class="anchored" data-anchor-id="phần-b-máy-mac">Phần B: Máy Mac</h2>
+<section id="b1.-xem-máy-dùng-chip-gì" class="level3">
+<h3 class="anchored" data-anchor-id="b1.-xem-máy-dùng-chip-gì">B1. Xem máy dùng chip gì</h3>
+<p>Bấm biểu tượng <strong>quả táo</strong> ở góc trên bên trái → <strong>About This Mac</strong> (Giới thiệu về máy Mac này).</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/cai-dat/cai-dat-06-mac-chip.png" class="img-fluid figure-img"></p>
+<figcaption>Kiểm tra chip của Mac</figcaption>
+</figure>
+</div>
+<ul>
+<li>Thấy <strong>Chip: Apple M1, M2, M3…</strong> → em cần file có chữ <strong>arm64</strong>.</li>
+<li>Thấy <strong>Processor: Intel…</strong> → em cần file có chữ <strong>x86_64</strong>.</li>
+</ul>
+</section>
+<section id="b2.-tải-và-cài-r" class="level3">
+<h3 class="anchored" data-anchor-id="b2.-tải-và-cài-r">B2. Tải và cài R</h3>
+<ol type="1">
+<li>Vào: <strong><a href="https://cloud.r-project.org/bin/macosx/" class="uri">https://cloud.r-project.org/bin/macosx/</a></strong></li>
+<li>Bấm file đúng loại chip: <code>R-4.x.x-arm64.pkg</code> <strong>hoặc</strong> <code>R-4.x.x-x86_64.pkg</code>.</li>
+<li>Mở file vừa tải → <strong>Continue</strong> → <strong>Agree</strong> → <strong>Install</strong>. Nhập mật khẩu máy nếu được hỏi → <strong>Close</strong>.</li>
+</ol>
+</section>
+<section id="b3.-tải-và-cài-rstudio" class="level3">
+<h3 class="anchored" data-anchor-id="b3.-tải-và-cài-rstudio">B3. Tải và cài RStudio</h3>
+<ol type="1">
+<li>Vào: <strong><a href="https://posit.co/download/rstudio-desktop/" class="uri">https://posit.co/download/rstudio-desktop/</a></strong> và bấm <strong>Download RStudio Desktop for macOS</strong>.</li>
+<li>Mở file <code>.dmg</code>, <strong>kéo biểu tượng RStudio vào thư mục Applications</strong>.</li>
+<li>Mở RStudio từ Applications. Nếu máy hỏi <em>“Are you sure you want to open it?”</em> → bấm <strong>Open</strong>.</li>
+</ol>
+<blockquote class="blockquote">
+<p>RStudio bản mới cần macOS 15 trở lên. Máy cũ hơn hãy dùng <strong>Phần C</strong>.</p>
+</blockquote>
+<hr>
+</section>
+</section>
+<section id="phần-c-không-cài-được-dùng-posit-cloud" class="level2">
+<h2 class="anchored" data-anchor-id="phần-c-không-cài-được-dùng-posit-cloud">Phần C: Không cài được? Dùng Posit Cloud</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/cai-dat/cai-dat-08-posit-cloud.png" class="img-fluid figure-img"></p>
+<figcaption>Posit Cloud</figcaption>
+</figure>
+</div>
+<ol type="1">
+<li>Vào <strong><a href="https://posit.cloud" class="uri">https://posit.cloud</a></strong> → bấm <strong>Sign Up</strong>. Đăng ký bằng tài khoản Google hoặc email (<strong>nhờ bố mẹ</strong> nếu em chưa có email).</li>
+<li>Bấm <strong>New Project</strong> → <strong>New RStudio Project</strong>.</li>
+<li>Chờ vài giây: RStudio mở ngay trong trình duyệt. Không cần cài gì!</li>
+</ol>
+<blockquote class="blockquote">
+<p>Gói miễn phí có <strong>giới hạn số giờ dùng mỗi tháng</strong>. Nhớ đóng tab khi học xong để tiết kiệm giờ.</p>
+</blockquote>
+<hr>
+</section>
+<section id="kiểm-tra-em-đã-cài-thành-công-chưa" class="level2">
+<h2 class="anchored" data-anchor-id="kiểm-tra-em-đã-cài-thành-công-chưa">Kiểm tra: em đã cài thành công chưa?</h2>
+<ol type="1">
+<li>Mở <strong>RStudio</strong> (không cần mở R).</li>
+<li>Tìm khung <strong>Console</strong> (thường ở bên trái, phía dưới).</li>
+<li>Gõ <code>1 + 1</code> rồi bấm <strong>Enter</strong>.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/cai-dat/cai-dat-07-kiem-tra.png" class="img-fluid figure-img"></p>
+<figcaption>Kiểm tra thành công</figcaption>
+</figure>
+</div>
+<p>Thấy <code>[1] 2</code> là <strong>thành công</strong>! 🎉</p>
+<p>Tiếp theo, tìm hiểu 4 khung của RStudio:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/cai-dat/M01_L02_rstudio-4-khung.png" class="img-fluid figure-img"></p>
+<figcaption>Bốn khung của RStudio</figcaption>
+</figure>
+</div>
+</section>
+<section id="gặp-lỗi-thường-gặp" class="level2">
+<h2 class="anchored" data-anchor-id="gặp-lỗi-thường-gặp">Gặp lỗi thường gặp</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Em thấy</th>
+<th>Cách xử lý</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mở RStudio báo <em>“R not found”</em></td>
+<td>Em chưa cài R, hoặc cài RStudio trước R. Cài R, rồi mở lại RStudio.</td>
+</tr>
+<tr class="even">
+<td>Không tìm thấy file vừa tải</td>
+<td>Mở thư mục <strong>Downloads</strong> (Tải xuống).</td>
+</tr>
+<tr class="odd">
+<td>Máy hỏi mật khẩu admin</td>
+<td>Nhờ bố mẹ hoặc thầy cô nhập.</td>
+</tr>
+<tr class="even">
+<td>Tên tài khoản Windows có dấu tiếng Việt (vd. <code>C:\Users\Nguyễn</code>) và sau này cài gói bị lỗi</td>
+<td>Báo thầy cô; đây là lỗi hay gặp và có cách sửa.</td>
+</tr>
+<tr class="odd">
+<td>Không cài được gì cả</td>
+<td>Dùng <strong>Phần C (Posit Cloud)</strong>.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="việc-cần-làm-trước-buổi-học" class="level2">
+<h2 class="anchored" data-anchor-id="việc-cần-làm-trước-buổi-học">Việc cần làm trước buổi học</h2>
+<ul class="task-list">
+<li><label><input type="checkbox">RStudio mở được và <code>1 + 1</code> cho <code>[1] 2</code></label></li>
+<li><label><input type="checkbox">Chụp màn hình kết quả gửi thầy cô (tuỳ yêu cầu của lớp)</label></li>
+<li><label><input type="checkbox">Tạo một thư mục <code>ThongKe</code> trong máy để lưu bài học</label></li>
+</ul>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -424,7 +702,7 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/OanhNguyen2018\.github\.io\/nhap-mon-thong-ke\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
