@@ -1,6 +1,8 @@
 project:
   type: website
   output-dir: _site
+  resources:
+    - "m1/files/*"
 
 website:
   title: "Thống kê nhập môn với R"
@@ -19,7 +21,14 @@ website:
     contents:
       - index.qmd
       - section: "M1 Dữ liệu & thống kê mô tả"
-        contents: [m1/index.qmd]
+        contents:
+          - m1/index.qmd
+          - m1/bai-1-1.qmd
+          - m1/bai-1-2.qmd
+          - m1/bai-1-3.qmd
+          - m1/bai-1-4.qmd
+          - m1/bai-1-5.qmd
+          - m1/bai-1-6.qmd
       - section: "M2 Biểu đồ + R Markdown"
         contents: [m2/index.qmd]
       - section: "M3 Thu thập & làm sạch dữ liệu"

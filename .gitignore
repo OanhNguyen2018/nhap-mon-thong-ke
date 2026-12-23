@@ -4,3 +4,5 @@
 .Rhistory
 .RData
 .Renviron
+
+**/*.quarto_ipynb

@@ -1,0 +1,145 @@
+---
+title: "Bài 1.2: Làm quen với dữ liệu trong R"
+---
+
+*Thời lượng: 45 phút (THPT) · Script: `M01_L02_lam-quen-du-lieu.R` · Dữ liệu: `class_survey.csv` (dữ liệu giả lập)*
+
+## Mục tiêu bài học
+- **Đọc** một file dữ liệu CSV vào R.
+- **Xem nhanh** kích thước, tên biến và kiểu biến của bảng dữ liệu.
+- **Lấy ra** một biến, một dòng hoặc một ô cụ thể.
+
+## Tình huống mở đầu
+Lớp 10A đã làm khảo sát 40 bạn và lưu kết quả vào file `class_survey.csv`. File có 40 dòng, nhìn bằng mắt rất mệt. Làm sao để R "đọc" giúp ta?
+
+## Trực giác trước, công thức sau
+- **File CSV** giống một bảng Excel đơn giản: các ô cách nhau bằng dấu phẩy.
+- Khi đọc vào R, ta được một **data frame**: bảng có dòng (đơn vị quan sát) và cột (biến).
+- Dấu `$` giống như "mở ngăn kéo" lấy ra một cột: `survey$diem_toan`.
+- Dấu ngoặc vuông `[dòng, cột]` giống toạ độ trên bản đồ: `survey[2, ]` là toàn bộ dòng 2.
+
+![Lấy một cột bằng $ và một dòng bằng [dòng, cột]](images/M01_L02_lay-cot-lay-dong.png)
+
+
+Bộ dữ liệu có 7 biến:
+
+| Biến | Ý nghĩa | Loại |
+|---|---|---|
+| `ma_hs` | mã học sinh | định tính (tên gọi) |
+| `gioi_tinh` | Nam / Nữ | định tính |
+| `gio_tu_hoc` | giờ tự học mỗi ngày | định lượng |
+| `diem_toan` | điểm Toán học kỳ | định lượng |
+| `gio_ngu` | giờ ngủ mỗi đêm | định lượng |
+| `phuong_tien` | phương tiện đến trường | định tính |
+| `tien_tieu_vat` | tiền tiêu vặt mỗi tuần (nghìn đồng) | định lượng |
+
+## Thực hành R cùng giảng viên
+
+![Bốn khung của RStudio](images/M01_L02_rstudio-4-khung.png)
+
+Đặt `class_survey.csv` cùng thư mục với script, rồi chọn **Session > Set Working Directory > To Source File Location**.
+
+```r
+survey <- read.csv("class_survey.csv")
+head(survey)     # 6 dòng đầu
+nrow(survey)     # [1] 40
+ncol(survey)     # [1] 7
+str(survey)      # chr = chữ (định tính), num/int = số (định lượng)
+
+survey$diem_toan[1]       # [1] 6
+survey$phuong_tien[1:3]   # [1] "Xe buýt" "Xe máy điện" "Bố mẹ đưa"
+survey[2, ]               # toàn bộ thông tin của HS02
+```
+
+## Ý chính
+- `read.csv()` đọc file CSV thành data frame.
+- `head()`, `nrow()`, `ncol()`, `str()` giúp "làm quen" với dữ liệu trước khi phân tích.
+- `$` lấy một biến; `[dòng, cột]` lấy dòng, cột hoặc ô.
+- Luôn xem dữ liệu trước khi tính toán.
+
+## Lỗi hay gặp
+- **`cannot open file ... No such file or directory`**: R không thấy file. Kiểm tra thư mục làm việc (Set Working Directory) và tên file.
+- **Quên dấu ngoặc kép** quanh tên file: `read.csv(class_survey.csv)` sẽ lỗi.
+- **Nhầm `[2, ]` với `[, 2]`**: số trước dấu phẩy là dòng, sau dấu phẩy là cột.
+
+## AI cùng học (10–15 phút)
+1. Cố ý đổi tên file thành `class-survey.csv` trong lệnh `read.csv()` và chạy.
+2. Dán thông báo lỗi vào AI, hỏi: *"Vì sao R không mở được file và tôi sửa thế nào?"*
+3. **Kiểm tra:** làm theo gợi ý; chạy `nrow(survey)` phải ra 40.
+4. Ghi nhật ký dùng AI.
+
+**Câu hỏi suy ngẫm:** AI có đoán đúng nguyên nhân không? Nếu AI gợi ý đường dẫn đầy đủ (ví dụ `C:/Users/...`), vì sao cách đó khó dùng khi gửi script cho bạn khác?
+
+## Bài tập trên lớp
+
+*Dữ liệu: `class_survey.csv` (dữ liệu giả lập)*
+
+1. Xem 10 dòng đầu của bảng: `head(survey, ___)`.
+2. Bảng có bao nhiêu dòng, bao nhiêu cột? Thử hàm `dim(survey)`.
+3. Bạn thứ 5 ngủ bao nhiêu giờ? (`survey$gio_ngu[___]`)
+4. In toàn bộ thông tin của bạn HS10.
+5. In tiền tiêu vặt của 5 bạn đầu tiên: `survey$___[1:5]`.
+
+**Câu hỏi diễn giải:** Trong kết quả `str(survey)`, vì sao `tien_tieu_vat` có kiểu `int` còn `diem_toan` có kiểu `num`?
+
+## Bài tập về nhà
+
+*Dữ liệu: `hanoi_weather.csv` – thời tiết Hà Nội theo tháng, 2024–2025 (dữ liệu giả lập, gần với khí hậu Hà Nội)*
+
+1. Đọc file vào R với tên `weather`. Bảng có bao nhiêu dòng?
+2. Liệt kê tên các biến. Dùng `str()` để cho biết biến nào là số, biến nào là chữ.
+3. Nhiệt độ trung bình tháng 7/2024 là bao nhiêu? (gợi ý: dòng 7)
+4. Lượng mưa tháng 8/2025 là bao nhiêu mm? (gợi ý: dòng 20)
+5. **Câu hỏi mở:** Mỗi dòng của bảng là một đơn vị quan sát gì? Biến `thang` là số, nhưng có nên tính "tháng trung bình" không?
+
+## Kiểm tra nhanh
+
+*5 câu, 5 phút. Không dùng AI.*
+
+**Câu 1.** Hàm nào đọc file CSV vào R?
+
+- A. open()
+- B. read.csv()
+- C. table()
+- D. head()
+
+**Câu 2.** `nrow(survey)` cho biết điều gì?
+
+- A. Số biến
+- B. Số đơn vị quan sát (số dòng)
+- C. Tên các cột
+- D. Giá trị lớn nhất
+
+**Câu 3.** Lệnh nào lấy ra cột điểm Toán?
+
+- A. survey(diem_toan)
+- B. survey$diem_toan
+- C. diem_toan$survey
+- D. survey[diem_toan]
+
+**Câu 4.** `survey[3, ]` cho ra:
+
+- A. Toàn bộ dòng thứ 3
+- B. Ô đầu tiên
+- C. Cột thứ 3
+- D. 3 dòng đầu
+
+**Câu 5.** R báo `cannot open file 'class_survey.csv'`. Nguyên nhân hay gặp nhất là:
+
+- A. Dữ liệu có số thập phân
+- B. Máy tính hết pin
+- C. R không tìm thấy file ở thư mục làm việc
+- D. Thiếu hàm mean()
+
+## Tải về
+
+- 🖥️ Slide bài giảng: [M01_L02_lam-quen-du-lieu.html](files/M01_L02_lam-quen-du-lieu.html)
+- 📜 Script R: [M01_L02_lam-quen-du-lieu.R](files/M01_L02_lam-quen-du-lieu.R)
+- 📊 Dữ liệu: [class_survey.csv](files/class_survey.csv) *(dữ liệu giả lập)*
+- 📊 Dữ liệu: [hanoi_weather.csv](files/hanoi_weather.csv) *(dữ liệu giả lập)*
+
+*Mẹo: để file CSV cùng thư mục với script R.*
+
+## Tham khảo
+- Jarboui, Unit 1: <https://b-jarboui.github.io/statistics-course-videos/>
+- Llaudet & Imai, *Data Analysis for Social Science*, Chương 1 (đọc dữ liệu vào R).

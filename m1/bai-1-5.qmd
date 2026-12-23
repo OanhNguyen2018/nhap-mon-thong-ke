@@ -1,0 +1,159 @@
+---
+title: "Bài 1.5: Đo độ phân tán"
+---
+
+*Thời lượng: 45 phút (THPT) · Script: `M01_L05_do-phan-tan.R` · Dữ liệu: `class_survey.csv` (dữ liệu giả lập)*
+
+## Mục tiêu bài học
+- **Giải thích** vì sao chỉ một con số trung bình là chưa đủ.
+- **Tính** khoảng biến thiên (range), tứ phân vị (quartile) và khoảng tứ phân vị (IQR).
+- **Tính và diễn giải** phương sai (variance) và độ lệch chuẩn (standard deviation).
+
+## Tình huống mở đầu
+Nhóm A và nhóm B đều có điểm trung bình là 7. Cô giáo nói: *"Hai nhóm học đều như nhau."* Có đúng không?
+
+- Nhóm A: 6; 6,5; 7; 7,5; 8
+- Nhóm B: 4; 5; 7; 9; 10
+
+## Trực giác trước, công thức sau
+
+![Cùng trung bình, khác độ phân tán](images/M01_L05_cung-trung-binh.png)
+
+Nhóm A "sát nhau", nhóm B "tản ra". **Độ phân tán** đo mức tản ra đó.
+
+- **Khoảng biến thiên** = lớn nhất − nhỏ nhất. Dễ tính nhưng chỉ dùng 2 giá trị.
+- **Tứ phân vị**: chia dữ liệu đã sắp xếp thành 4 phần bằng nhau. Q1 (25%), Q2 = trung vị (50%), Q3 (75%).
+- **IQR** = Q3 − Q1: độ rộng của 50% giá trị ở giữa.
+- **Độ lệch chuẩn**: trung bình mỗi giá trị cách số trung bình **khoảng bao nhiêu**.
+
+![Tứ phân vị và IQR của điểm Toán](images/M01_L05_tu-phan-vi.png)
+
+
+Công thức phương sai mẫu và độ lệch chuẩn:
+
+$$s^2 = \frac{\sum (x_i - \bar{x})^2}{n-1}, \qquad s = \sqrt{s^2}$$
+
+- $x_i - \bar{x}$: khoảng cách của mỗi giá trị đến trung bình
+- bình phương để khoảng cách âm và dương không triệt tiêu nhau
+- chia cho $n-1$ (sẽ giải thích kỹ ở M6)
+
+Ví dụ tay với 2; 4; 6: trung bình 4, các khoảng cách −2; 0; 2, bình phương 4; 0; 4, tổng 8, chia 2 được $s^2 = 4$, nên $s = 2$.
+
+![Độ lệch chuẩn: khoảng cách đến trung bình](images/M01_L05_do-lech-chuan.png)
+
+
+## Thực hành R cùng giảng viên
+```r
+group_a <- c(6, 6.5, 7, 7.5, 8)
+group_b <- c(4, 5, 7, 9, 10)
+sd(group_a)   # [1] 0.7905694
+sd(group_b)   # [1] 2.54951
+
+survey <- read.csv("class_survey.csv")
+range(survey$diem_toan)         # [1] 4.25 9.25
+diff(range(survey$diem_toan))   # [1] 5
+quantile(survey$diem_toan)      # 4.25  6.00  6.625  7.0625  9.25
+IQR(survey$diem_toan)           # [1] 1.0625
+var(survey$diem_toan)           # [1] 0.9788061
+sd(survey$diem_toan)            # [1] 0.9893463
+summary(survey$diem_toan)
+```
+
+**Diễn giải:** Điểm Toán của lớp thường cách trung bình (6,58) khoảng 0,99 điểm. 50% bạn ở giữa có điểm từ 6 đến khoảng 7,06.
+
+## Ý chính
+- Cùng trung bình chưa chắc giống nhau: cần thêm số đo độ phân tán.
+- IQR ít bị ảnh hưởng bởi giá trị ngoại lai; khoảng biến thiên bị ảnh hưởng rất mạnh.
+- Độ lệch chuẩn có **cùng đơn vị** với dữ liệu (điểm, giờ, nghìn đồng); phương sai thì không.
+- Thường báo cáo theo cặp: trung bình + độ lệch chuẩn, hoặc trung vị + IQR.
+
+## Lỗi hay gặp
+- **Nghĩ độ lệch chuẩn lớn là "xấu".** Nó chỉ cho biết dữ liệu đa dạng hơn.
+- **So sánh độ lệch chuẩn của hai biến khác đơn vị** (giờ ngủ và tiền tiêu vặt): không có ý nghĩa.
+- **Quên rằng `summary()` không có độ lệch chuẩn**: cần gọi thêm `sd()`.
+
+## AI cùng học (10–15 phút)
+1. Hỏi AI: *"Vì sao công thức phương sai mẫu chia cho n−1 mà không chia cho n?"*
+2. **Kiểm tra bằng R** với `x <- c(2, 4, 6)`:
+   - `sum((x - mean(x))^2) / 3` (chia n)
+   - `sum((x - mean(x))^2) / 2` (chia n−1)
+   - `var(x)`. Hàm `var()` của R giống cách nào?
+3. Ghi nhật ký dùng AI.
+
+**Câu hỏi suy ngẫm:** AI giải thích có dễ hiểu không? Phần nào em kiểm tra được bằng R, phần nào chưa?
+
+## Bài tập trên lớp
+
+*Dữ liệu: `class_survey.csv` (dữ liệu giả lập)*
+
+1. Tính khoảng biến thiên, IQR và độ lệch chuẩn của `gio_ngu`.
+2. **Tính tay** phương sai và độ lệch chuẩn của 2, 4, 6 (theo 5 bước trong bài). Kiểm tra bằng `var()` và `sd()`.
+3. So sánh độ phân tán điểm Toán giữa nam và nữ:
+   `tapply(survey$diem_toan, survey$gioi_tinh, ___)` (dùng `sd`, rồi `IQR`).
+4. **Diễn giải:** Nhóm nào có điểm Toán "đồng đều" hơn? Hai số đo có cho cùng kết luận không?
+
+## Bài tập về nhà
+
+*Dữ liệu: `rice_prices.csv` – giá gạo tẻ thường ở hai chợ trong 20 tuần, nghìn đồng/kg (dữ liệu giả lập)*
+
+1. Tính giá trung bình ở mỗi chợ: `tapply(rice$gia_gao, rice$cho, mean)`.
+2. Tính độ lệch chuẩn và IQR ở mỗi chợ.
+3. Tìm giá thấp nhất và cao nhất ở mỗi chợ.
+4. **Hình dung:** vẽ giá gạo của hai chợ trên cùng một trục:
+   ```r
+   stripchart(gia_gao ~ cho, data = rice, method = "stack", pch = 19,
+              main = "Giá gạo ở hai chợ", xlab = "Nghìn đồng/kg")
+   ```
+   Chấm của chợ nào "tản ra" rộng hơn?
+5. **Câu hỏi mở:** Em là người mua gạo cho bếp ăn của trường và muốn giá **ổn định** để lập ngân sách. Em chọn chợ nào? Giải thích bằng con số.
+
+## Kiểm tra nhanh
+
+*5 câu, 5 phút. Không dùng AI.*
+
+**Câu 1.** Khoảng biến thiên của 4, 9, 6, 12 là:
+
+- A. 8
+- B. 12
+- C. 4
+- D. 7,75
+
+**Câu 2.** IQR là:
+
+- A. Căn bậc hai của phương sai
+- B. Lớn nhất − nhỏ nhất
+- C. Q3 − Q1
+- D. Trung bình − trung vị
+
+**Câu 3.** Phương sai bằng 9. Độ lệch chuẩn là:
+
+- A. 4,5
+- B. 9
+- C. 81
+- D. 3
+
+**Câu 4.** Nhóm A: SD = 0,8; nhóm B: SD = 2,5 (cùng trung bình 7). Nhận xét đúng:
+
+- A. Nhóm A học giỏi hơn
+- B. Điểm nhóm A đồng đều hơn
+- C. Điểm nhóm B đồng đều hơn
+- D. Hai nhóm giống hệt nhau
+
+**Câu 5.** Số đo nào có cùng đơn vị với dữ liệu?
+
+- A. Phương sai
+- B. Tần suất
+- C. Không số nào
+- D. Độ lệch chuẩn
+
+## Tải về
+
+- 🖥️ Slide bài giảng: [M01_L05_do-phan-tan.html](files/M01_L05_do-phan-tan.html)
+- 📜 Script R: [M01_L05_do-phan-tan.R](files/M01_L05_do-phan-tan.R)
+- 📊 Dữ liệu: [class_survey.csv](files/class_survey.csv) *(dữ liệu giả lập)*
+- 📊 Dữ liệu: [rice_prices.csv](files/rice_prices.csv) *(dữ liệu giả lập)*
+
+*Mẹo: để file CSV cùng thư mục với script R.*
+
+## Tham khảo
+- Jarboui, Unit 1: <https://b-jarboui.github.io/statistics-course-videos/>

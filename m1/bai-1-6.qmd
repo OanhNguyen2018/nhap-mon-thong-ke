@@ -1,0 +1,145 @@
+---
+title: "Bài 1.6: Ôn tập và dự án nhỏ"
+---
+
+*Thời lượng: 45 phút (THPT) · Script: `M01_L06_on-tap-du-an-nho.R` · Dữ liệu: `class_survey.csv` (dữ liệu giả lập)*
+
+## Mục tiêu bài học
+- **Tổng hợp** các công cụ của M1 để mô tả một bộ dữ liệu.
+- **Chọn** số đo phù hợp cho từng loại biến.
+- **Viết** một đoạn mô tả ngắn bằng lời, dựa trên con số.
+
+## Tình huống mở đầu
+Cô chủ nhiệm cần báo cáo ngắn về lớp 10A cho buổi họp phụ huynh: lớp có bao nhiêu bạn, các bạn học và ngủ thế nào, điểm Toán ra sao.
+
+## Ôn tập: chọn số đo nào?
+
+| Loại biến | Số đo trung tâm | Số đo phân tán | Hàm R |
+|---|---|---|---|
+| Định tính | mốt | (tỉ lệ các nhóm) | `table()`, `prop.table()` |
+| Định lượng, không có ngoại lai | trung bình | độ lệch chuẩn | `mean()`, `sd()` |
+| Định lượng, có ngoại lai | trung vị | IQR | `median()`, `IQR()` |
+
+
+![Sơ đồ chọn số đo](images/M01_L06_chon-so-do.png)
+
+**Công cụ mới:** `tapply(biến_số, biến_nhóm, hàm)` tính một con số cho **từng nhóm**.
+
+## Thực hành R cùng giảng viên
+```r
+survey <- read.csv("class_survey.csv")
+summary(survey)
+
+round(prop.table(table(survey$gioi_tinh)) * 100, 1)   # Nam 37.5, Nữ 62.5
+
+mean(survey$gio_tu_hoc)     # [1] 2.4625
+median(survey$gio_tu_hoc)   # [1] 2.5
+sd(survey$gio_tu_hoc)       # [1] 0.8502451
+
+tapply(survey$diem_toan, survey$gioi_tinh, mean)   # Nam 6.75, Nữ 6.48
+tapply(survey$diem_toan, survey$gioi_tinh, sd)     # Nam 0.726, Nữ 1.120
+```
+
+
+![Điểm Toán theo giới tính](images/M01_L06_diem-theo-gioi-tinh.png)
+
+**Mẫu đoạn mô tả:**
+> Lớp 10A có 40 học sinh, trong đó 62,5% là nữ. Trung bình mỗi bạn tự học khoảng 2,5 giờ/ngày (độ lệch chuẩn 0,85 giờ). Điểm Toán trung bình của nam (6,75) và nữ (6,48) gần nhau, nhưng điểm của nữ phân tán hơn (độ lệch chuẩn 1,12 so với 0,73).
+
+## Dự án nhỏ (làm theo nhóm 3–4 bạn, 20 phút)
+Dùng `class_survey.csv` (hoặc dữ liệu khảo sát lớp em, **không ghi tên thật**):
+1. Chọn 1 biến định tính và 2 biến định lượng.
+2. Tính số đo phù hợp cho từng biến (theo bảng ôn tập).
+3. So sánh một biến định lượng giữa các nhóm bằng `tapply()`.
+4. Viết 4–5 câu mô tả, mỗi câu có ít nhất một con số.
+5. Trình bày 2 phút trước lớp.
+
+## Ý chính
+- Mô tả dữ liệu = trung tâm + phân tán + tỉ lệ các nhóm.
+- Chọn số đo theo loại biến và theo việc có giá trị ngoại lai hay không.
+- Mỗi con số cần một câu diễn giải: "Điều này có nghĩa là..."
+- Chênh lệch nhỏ giữa hai nhóm chưa chắc là khác biệt thật (sẽ học ở M7).
+
+## Lỗi hay gặp
+- **Liệt kê con số mà không giải thích.**
+- **Kết luận "nam học Toán giỏi hơn nữ"** chỉ từ chênh lệch 0,27 điểm trong một lớp 40 bạn.
+- **Ghi tên thật của bạn trong dữ liệu khảo sát**: luôn dùng mã (HS01, HS02...).
+
+## AI cùng học (10–15 phút)
+1. Chạy `summary(survey)`, dán kết quả vào AI và yêu cầu: *"Viết 4 câu mô tả bộ dữ liệu này cho phụ huynh."*
+2. **Kiểm tra:** gạch chân **mọi con số** trong đoạn AI viết, đối chiếu với kết quả R. Đánh dấu số nào sai hoặc AI tự bịa ra.
+3. Sửa đoạn văn và ghi nhật ký dùng AI.
+
+**Câu hỏi suy ngẫm:** AI có viết thêm điều mà dữ liệu không nói (ví dụ nguyên nhân) không?
+
+## Bài tập trên lớp
+
+*Dữ liệu: `class_survey.csv` (dữ liệu giả lập)*
+
+1. Tính giờ tự học trung bình theo từng phương tiện đến trường (`tapply`).
+2. Tính trung vị điểm Toán theo phương tiện. Nhóm nào cao nhất?
+3. Có bao nhiêu bạn ngủ dưới 7 giờ? Gợi ý: `sum(survey$gio_ngu < 7)`. Chiếm bao nhiêu phần trăm?
+4. Làm dự án nhỏ theo hướng dẫn trong bài (nhóm 3–4 bạn).
+
+**Câu hỏi diễn giải:** Bạn đi xe đạp có trung vị điểm Toán cao nhất. Có thể kết luận "đi xe đạp giúp học Toán giỏi hơn" không? Vì sao?
+
+## Bài tập về nhà
+
+*Dữ liệu: `hanoi_weather.csv` (dữ liệu giả lập, gần với khí hậu Hà Nội)*
+
+1. Tính trung bình, độ lệch chuẩn và khoảng biến thiên của `nhiet_do`.
+2. Tính nhiệt độ trung bình và lượng mưa trung bình theo mùa (`tapply`, biến `mua`).
+3. Tháng nào mưa nhiều nhất? Tháng nào lạnh nhất? (gợi ý: `which.max()`, `which.min()`)
+4. **Viết báo cáo ngắn (100–150 chữ)** mô tả thời tiết Hà Nội trong hai năm, có ít nhất 4 con số và một câu "Điều này có nghĩa là...".
+
+## Kiểm tra nhanh
+
+*5 câu, 5 phút. Không dùng AI.*
+
+**Câu 1.** Biến 'giới tính' nên tóm tắt bằng:
+
+- A. Khoảng biến thiên
+- B. Trung bình và độ lệch chuẩn
+- C. Trung vị và IQR
+- D. Bảng tần số và tỉ lệ
+
+**Câu 2.** Biến thu nhập (có vài người rất giàu) nên tóm tắt bằng:
+
+- A. Mốt
+- B. Trung vị và IQR
+- C. Trung bình và độ lệch chuẩn
+- D. Tần số
+
+**Câu 3.** `tapply(survey$diem_toan, survey$gioi_tinh, mean)` cho ra:
+
+- A. Trung bình điểm Toán cả lớp
+- B. Báo lỗi
+- C. Số bạn nam và nữ
+- D. Trung bình điểm Toán của từng giới tính
+
+**Câu 4.** Điểm Toán trung bình: nam 6,75, nữ 6,48 (lớp 40 bạn). Kết luận phù hợp nhất:
+
+- A. Nữ học kém hơn
+- B. Trong lớp này, điểm trung bình của nam cao hơn một chút; chưa đủ để kết luận chung
+- C. Giới tính gây ra khác biệt điểm
+- D. Nam học Toán giỏi hơn nữ
+
+**Câu 5.** Khi dùng AI viết mô tả dữ liệu, việc quan trọng nhất là:
+
+- A. Chép nguyên văn
+- B. Dán tên thật của bạn vào để AI hiểu
+- C. Hỏi lại cho đến khi AI khen
+- D. Đối chiếu mọi con số với kết quả R
+
+## Tải về
+
+- 🖥️ Slide bài giảng: [M01_L06_on-tap-du-an-nho.html](files/M01_L06_on-tap-du-an-nho.html)
+- 📜 Script R: [M01_L06_on-tap-du-an-nho.R](files/M01_L06_on-tap-du-an-nho.R)
+- 📊 Dữ liệu: [class_survey.csv](files/class_survey.csv) *(dữ liệu giả lập)*
+- 📊 Dữ liệu: [hanoi_weather.csv](files/hanoi_weather.csv) *(dữ liệu giả lập)*
+
+*Mẹo: để file CSV cùng thư mục với script R.*
+
+## Tham khảo
+- Jarboui, Unit 1: <https://b-jarboui.github.io/statistics-course-videos/>
+- Llaudet & Imai, *Data Analysis for Social Science*, Chương 1.

@@ -1,0 +1,165 @@
+---
+title: "Bài 1.1: Thống kê là gì? Dữ liệu và biến"
+---
+
+*Thời lượng: 45 phút (THPT) · Script: `M01_L01_du-lieu-va-bien.R`*
+
+## Mục tiêu bài học
+Sau bài này, các em có thể:
+- **Giải thích** thống kê giúp trả lời câu hỏi bằng dữ liệu như thế nào.
+- **Phân biệt** đơn vị quan sát (observational unit) và biến (variable).
+- **Phân loại** biến định tính (categorical variable) và biến định lượng (numerical variable).
+- **Dùng** R như một máy tính và tạo vector đầu tiên.
+
+## Tình huống mở đầu
+Cô chủ nhiệm lớp 10A hỏi: *"Các bạn trong lớp thường đến trường bằng gì? Mỗi ngày tự học bao nhiêu giờ?"*
+Để trả lời, ta không đoán. Ta **hỏi từng bạn, ghi lại câu trả lời**, rồi tóm tắt. Đó chính là thống kê.
+
+## Trực giác trước, công thức sau
+Hãy hình dung một bảng điểm danh mở rộng:
+
+| Mã HS | Giới tính | Giờ tự học | Điểm Toán | Phương tiện |
+|---|---|---|---|---|
+| HS01 | Nữ | 3 | 6 | Xe buýt |
+| HS02 | Nữ | 1,5 | 6,75 | Xe máy điện |
+| HS03 | Nam | 2,5 | 5,5 | Bố mẹ đưa |
+
+- **Mỗi dòng** là một **đơn vị quan sát**: ở đây là một học sinh.
+- **Mỗi cột** là một **biến**: một đặc điểm thay đổi từ bạn này sang bạn khác.
+- **Dữ liệu (data)** là toàn bộ bảng.
+
+![Dòng là đơn vị quan sát, cột là biến](images/M01_L01_dong-va-cot.png)
+
+
+Có hai loại biến chính:
+- **Biến định lượng**: giá trị là con số, cộng trừ có ý nghĩa (giờ tự học, điểm Toán).
+- **Biến định tính**: giá trị là nhóm hay loại (giới tính, phương tiện).
+
+
+![Hai loại biến](images/M01_L01_hai-loai-bien.png)
+
+> Mẹo: tự hỏi *"Tính trung bình của biến này có ý nghĩa không?"* Nếu có, đó thường là biến định lượng.
+
+## Thực hành R cùng giảng viên
+Mở RStudio. Giới thiệu 4 khung: Source (viết script), Console (chạy lệnh), Environment (các đối tượng đã tạo), Files/Plots/Help.
+
+```r
+2 + 3          # [1] 5
+10 / 4         # [1] 2.5   (R dùng dấu chấm cho số thập phân)
+
+diem_toan <- 8.5          # dấu <- nghĩa là "gán"
+diem_van  <- 7
+(diem_toan + diem_van) / 2   # [1] 7.75
+
+scores <- c(8.5, 6, 7.25, 9, 5.5)   # vector: một dãy giá trị
+length(scores)  # [1] 5
+sum(scores)     # [1] 36.25
+
+transport <- c("Xe đạp", "Xe buýt", "Xe đạp", "Bố mẹ đưa", "Đi bộ")
+class(scores)     # [1] "numeric"    -> định lượng
+class(transport)  # [1] "character"  -> định tính
+```
+
+> **Lưu ý:** Trong bài viết tiếng Việt ta viết 7,75; trong R phải gõ **7.75**.
+
+## Ý chính
+- Thống kê là trả lời câu hỏi bằng dữ liệu, không bằng phỏng đoán.
+- Dòng = đơn vị quan sát; cột = biến.
+- Biến định lượng là con số đo được; biến định tính là nhóm.
+- Trong R: `<-` để gán, `c()` để tạo vector.
+
+## Lỗi hay gặp
+- **"Mã HS là số nên là biến định lượng."** Sai: HS01, HS02 chỉ là tên gọi; cộng mã học sinh không có ý nghĩa.
+- **Gõ dấu phẩy thập phân trong R** (`7,5`): R hiểu là hai số 7 và 5, nên báo lỗi hoặc cho kết quả sai.
+- **Sai chữ hoa/thường**: `Scores` và `scores` là hai tên khác nhau trong R.
+
+## AI cùng học (10–15 phút)
+1. Gõ vào R: `Scores <- c(8, 7)` rồi `mean(scores)`. R báo lỗi `object 'scores' not found`.
+2. Dán **nguyên văn thông báo lỗi** vào trợ lý AI (Posit Assistant hoặc chatbot) và hỏi: *"Lỗi này nghĩa là gì và sửa thế nào?"*
+3. **Kiểm tra:** làm theo cách AI gợi ý rồi chạy lại. Có hết lỗi không?
+4. Ghi vào nhật ký dùng AI: câu hỏi, câu trả lời, em đã sửa gì.
+
+**Câu hỏi suy ngẫm:** AI đúng/sai ở đâu? Vì sao?
+
+## Bài tập trên lớp
+
+1. Dùng R tính điểm trung bình ba môn: Toán 7, Văn 8,5, Anh 6.
+   `(7 + ___ + 6) / 3`
+2. Chiều cao (cm) của 6 bạn trong nhóm (dữ liệu giả lập): 158, 162, 150, 170, 165, 155.
+   a) Tạo vector `heights`. b) Có bao nhiêu bạn? (`length`) c) Tính tổng và chiều cao trung bình bằng `sum()` và `length()`.
+3. Với bảng khảo sát lớp 10A, xếp mỗi biến vào cột **định tính** hoặc **định lượng**: `ma_hs`, `gioi_tinh`, `gio_tu_hoc`, `diem_toan`, `gio_ngu`, `phuong_tien`, `tien_tieu_vat`.
+4. Điền vào chỗ trống rồi chạy:
+   ```r
+   transport <- c("Xe buýt", "Đi bộ", ___)
+   class(___)
+   ```
+   Kết quả cho em biết đây là loại biến gì?
+5. **Vẽ trên giấy:** Hỏi 4 bạn ngồi gần em 3 câu (giới tính, số giờ ngủ, phương tiện đến trường), rồi vẽ bảng dữ liệu. Khoanh tròn **một dòng** (đơn vị quan sát) bằng bút xanh và **một cột** (biến) bằng bút cam. *Không ghi tên thật, dùng mã B1, B2...*
+
+## Bài tập về nhà
+
+*Dữ liệu: 5 chuyến xe công nghệ (dữ liệu giả lập)*
+
+| Mã chuyến | Loại xe | Thanh toán | Quãng đường (km) | Giá cước (nghìn đồng) | Đánh giá (sao) |
+|---|---|---|---|---|---|
+| C01 | Xe máy | Thẻ ngân hàng | 2,3 | 23 | 5 |
+| C02 | Xe máy | Ví điện tử | 3,4 | 31 | 4 |
+| C03 | Xe máy | Ví điện tử | 4,8 | 38 | 3 |
+| C04 | Xe máy | Ví điện tử | 4,3 | 37 | 2 |
+| C05 | Xe máy | Ví điện tử | 8,2 | 48 | 5 |
+
+1. Đơn vị quan sát của bảng là gì?
+2. Bảng có bao nhiêu biến? Biến nào định tính, biến nào định lượng?
+3. Tạo vector `fares` gồm giá cước 5 chuyến. Tính tổng và giá cước trung bình.
+4. **Câu hỏi mở:** "Đánh giá (sao)" từ 1 đến 5 là biến định lượng hay định tính? Hãy nêu lý do cho cả hai cách hiểu.
+
+## Kiểm tra nhanh
+
+*5 câu, 5 phút. Không dùng AI.*
+
+**Câu 1.** Trong bảng khảo sát lớp, mỗi dòng là gì?
+
+- A. Một biến
+- B. Một câu hỏi
+- C. Một con số trung bình
+- D. Một đơn vị quan sát (một học sinh)
+
+**Câu 2.** Biến nào là biến định lượng?
+
+- A. Phương tiện đến trường
+- B. Mã học sinh
+- C. Số giờ ngủ mỗi đêm
+- D. Giới tính
+
+**Câu 3.** Mã học sinh HS01, HS02... là loại biến gì?
+
+- A. Định tính (chỉ là tên gọi)
+- B. Định lượng vì có chữ số
+- C. Không phải biến
+- D. Biến trung bình
+
+**Câu 4.** Trong R, lệnh `x <- c(4, 6, 8)` làm gì?
+
+- A. Tạo vector x gồm 4, 6, 8
+- B. Tính tổng 4 + 6 + 8
+- C. Báo lỗi
+- D. So sánh x với 4, 6, 8
+
+**Câu 5.** Muốn viết số bảy phẩy năm trong R, ta gõ:
+
+- A. 7.5
+- B. 7,5
+- C. 7'5
+- D. 7;5
+
+## Tải về
+
+- 🖥️ Slide bài giảng: [M01_L01_du-lieu-va-bien.html](files/M01_L01_du-lieu-va-bien.html)
+- 📜 Script R: [M01_L01_du-lieu-va-bien.R](files/M01_L01_du-lieu-va-bien.R)
+- 📊 Dữ liệu: [class_survey.csv](files/class_survey.csv) *(dữ liệu giả lập)*
+
+*Mẹo: để file CSV cùng thư mục với script R.*
+
+## Tham khảo
+- Jarboui, *Statistics course videos*, Unit 1: <https://b-jarboui.github.io/statistics-course-videos/>
+- Llaudet & Imai, *Data Analysis for Social Science*, Chương 1.

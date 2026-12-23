@@ -1,0 +1,146 @@
+---
+title: "Bài 1.4: Đo xu hướng trung tâm"
+---
+
+*Thời lượng: 45 phút (THPT) · Script: `M01_L04_xu-huong-trung-tam.R` · Dữ liệu: `class_survey.csv` (dữ liệu giả lập)*
+
+## Mục tiêu bài học
+- **Tính** số trung bình (mean), trung vị (median) và mốt (mode).
+- **So sánh** khi nào nên dùng trung bình, khi nào nên dùng trung vị.
+- **Giải thích** ảnh hưởng của giá trị ngoại lai (outlier).
+
+## Tình huống mở đầu
+Bố mẹ hỏi: *"Các bạn cùng lớp con được bao nhiêu tiền tiêu vặt mỗi tuần?"* Nếu trả lời bằng **một con số**, nên chọn số nào để mô tả "bạn điển hình"?
+
+## Trực giác trước, công thức sau
+- **Số trung bình**: gom hết tiền của cả lớp rồi **chia đều** cho mọi bạn.
+- **Trung vị**: xếp các bạn theo thứ tự từ ít đến nhiều tiền, chọn **bạn đứng giữa**.
+- **Mốt**: giá trị **gặp nhiều nhất**.
+
+![Trung vị là bạn đứng giữa](images/M01_L04_trung-vi-xep-hang.png)
+
+
+Công thức số trung bình của $n$ giá trị $x_1, x_2, \dots, x_n$:
+
+$$\bar{x} = \frac{x_1 + x_2 + \dots + x_n}{n}$$
+
+- $\bar{x}$ (đọc là "x ngang"): số trung bình
+- $n$: số đơn vị quan sát
+
+![Số trung bình là điểm cân bằng](images/M01_L04_can-bang.png)
+
+
+Trung vị: sắp xếp tăng dần. Nếu $n$ lẻ, lấy số ở giữa. Nếu $n$ chẵn, lấy trung bình của hai số ở giữa.
+
+## Thực hành R cùng giảng viên
+```r
+survey <- read.csv("class_survey.csv")
+mean(survey$diem_toan)     # [1] 6.58125
+median(survey$diem_toan)   # [1] 6.625
+
+sort(c(7, 5.5, 9, 6, 8))   # [1] 5.5 6.0 7.0 8.0 9.0 -> trung vị là 7
+
+names(which.max(table(survey$gio_ngu)))   # [1] "7.5"  -> mốt
+
+mean(survey$tien_tieu_vat)     # [1] 149.5
+median(survey$tien_tieu_vat)   # [1] 130
+max(survey$tien_tieu_vat)      # [1] 1000  (bạn HS17)
+```
+
+
+![Giá trị ngoại lai kéo trung bình lên](images/M01_L04_ngoai-lai.png)
+
+Bỏ bạn HS17 ra: trung bình còn **127,7**, trung vị vẫn là **130**.
+
+**Diễn giải:** Chỉ một bạn có 1.000 nghìn đồng đã kéo số trung bình lên thêm gần 22 nghìn. Điều này có nghĩa là khi có giá trị ngoại lai, trung vị mô tả "bạn điển hình" tốt hơn.
+
+## Ý chính
+- Trung bình dùng **mọi** giá trị nên bị giá trị ngoại lai kéo lệch.
+- Trung vị chỉ quan tâm vị trí ở giữa nên **ít bị ảnh hưởng**.
+- Mốt dùng được cho cả biến định tính (ví dụ phương tiện phổ biến nhất).
+- Khi trung bình và trung vị chênh nhau nhiều, hãy tìm giá trị ngoại lai.
+
+## Lỗi hay gặp
+- **Quên sắp xếp trước khi tìm trung vị bằng tay.**
+- **Nghĩ trung bình luôn là "giá trị điển hình".** Thu nhập, giá nhà, tiền tiêu vặt thường có vài giá trị rất lớn, khi đó nên báo cáo trung vị.
+- **Tìm mốt bằng `mode()` trong R:** hàm này cho biết *kiểu* dữ liệu, không phải mốt.
+
+## AI cùng học (10–15 phút)
+1. Hỏi AI: *"Tính trung bình và trung vị của các số: 120, 80, 150, 90, 1000, 130, 110."* (đây là số giả lập, không phải dữ liệu cá nhân)
+2. **Kiểm tra:** tính lại bằng R với `mean()` và `median()`, rồi tính tay trung vị (sắp xếp, chọn số giữa).
+3. Hỏi tiếp AI: *"Nên dùng số nào để mô tả bạn điển hình? Vì sao?"* So với kết luận trong bài.
+
+**Câu hỏi suy ngẫm:** AI tính đúng không? Chatbot đôi khi tính nhẩm sai, vì vậy luôn kiểm tra bằng R.
+
+## Bài tập trên lớp
+
+*Dữ liệu: `class_survey.csv` (dữ liệu giả lập)*
+
+1. Tính trung bình và trung vị của `gio_ngu`.
+2. Tính trung bình và trung vị của `gio_tu_hoc`.
+3. Tìm mốt của `phuong_tien`.
+4. **Tính tay** trung vị của 6 số: 5, 7, 6, 9, 8, 10 (gợi ý: số lượng chẵn). Kiểm tra bằng `median()`.
+5. **Diễn giải:** Với `gio_ngu`, trung bình và trung vị gần nhau. Điều này gợi ý gì về giá trị ngoại lai?
+6. **Vẽ trên giấy:** Vẽ một trục số từ 0 đến 10 và chấm 5 số: 2, 3, 3, 4, 8. Đánh dấu trung bình bằng một tam giác (điểm cân bằng) và trung vị bằng một vạch đứt. Nếu đổi số 8 thành 18, tam giác dịch đi đâu? Vạch đứt có dịch không?
+
+## Bài tập về nhà
+
+*Dữ liệu: `ride_trips.csv` (dữ liệu giả lập)*
+
+1. Tính trung bình và trung vị của `gia_cuoc`.
+2. Tính trung bình và trung vị của `quang_duong`.
+3. Tìm mốt của `danh_gia`.
+4. Giá cước lớn nhất là bao nhiêu? Nó ảnh hưởng thế nào đến số trung bình?
+5. **Câu hỏi mở:** Nếu em viết bài giới thiệu "một chuyến xe điển hình tốn bao nhiêu tiền", em chọn trung bình hay trung vị? Vì sao?
+
+## Kiểm tra nhanh
+
+*5 câu, 5 phút. Không dùng AI.*
+
+**Câu 1.** Trung vị của 3, 8, 5, 10, 4 là:
+
+- A. 8
+- B. 6
+- C. 5
+- D. 4
+
+**Câu 2.** Trung bình của 2, 4, 9 là:
+
+- A. 9
+- B. 5
+- C. 4
+- D. 15
+
+**Câu 3.** Số đo nào ít bị ảnh hưởng bởi giá trị ngoại lai nhất?
+
+- A. Số trung bình
+- B. Giá trị lớn nhất
+- C. Tổng
+- D. Trung vị
+
+**Câu 4.** Với biến định tính 'phương tiện đến trường', số đo trung tâm phù hợp là:
+
+- A. Mốt
+- B. Độ lệch chuẩn
+- C. Trung vị
+- D. Số trung bình
+
+**Câu 5.** Tiền tiêu vặt: trung bình 149,5, trung vị 130 (nghìn đồng). Điều này gợi ý:
+
+- A. Dữ liệu bị sai
+- B. Có vài giá trị rất nhỏ
+- C. Trung vị luôn nhỏ hơn trung bình
+- D. Có vài giá trị rất lớn kéo trung bình lên
+
+## Tải về
+
+- 🖥️ Slide bài giảng: [M01_L04_xu-huong-trung-tam.html](files/M01_L04_xu-huong-trung-tam.html)
+- 📜 Script R: [M01_L04_xu-huong-trung-tam.R](files/M01_L04_xu-huong-trung-tam.R)
+- 📊 Dữ liệu: [class_survey.csv](files/class_survey.csv) *(dữ liệu giả lập)*
+- 📊 Dữ liệu: [ride_trips.csv](files/ride_trips.csv) *(dữ liệu giả lập)*
+
+*Mẹo: để file CSV cùng thư mục với script R.*
+
+## Tham khảo
+- Jarboui, Unit 1: <https://b-jarboui.github.io/statistics-course-videos/>
+- Llaudet & Imai, *Data Analysis for Social Science*, Chương 1.

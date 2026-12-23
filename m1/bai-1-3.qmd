@@ -1,0 +1,141 @@
+---
+title: "Bài 1.3: Bảng tần số và tỉ lệ"
+---
+
+*Thời lượng: 45 phút (THPT) · Script: `M01_L03_bang-tan-so.R` · Dữ liệu: `class_survey.csv` (dữ liệu giả lập)*
+
+## Mục tiêu bài học
+- **Lập** bảng tần số (frequency) cho một biến định tính.
+- **Tính** tần suất (relative frequency) và đổi sang phần trăm.
+- **Đọc** bảng hai chiều (hai biến định tính cùng lúc).
+
+## Tình huống mở đầu
+Nhà trường muốn biết có nên mở thêm chỗ để xe máy điện không. Câu hỏi: *Trong lớp 10A, phương tiện nào phổ biến nhất?*
+
+## Trực giác trước, công thức sau
+
+![40 bạn lớp 10A theo phương tiện](images/M01_L03_40-ban.png)
+
+Cách thủ công: đọc danh sách 40 bạn, **đếm** mỗi phương tiện bao nhiêu bạn. Kết quả đếm là **tần số**.
+
+Nhưng "12 bạn" là nhiều hay ít? Còn tuỳ lớp có bao nhiêu bạn. Vì vậy ta chia cho tổng số:
+
+$$\text{tần suất} = \frac{\text{tần số của nhóm}}{\text{tổng số đơn vị quan sát}}$$
+
+Nhân với 100 ta được **phần trăm**. Tổng các tần suất luôn bằng 1 (hay 100%).
+
+## Thực hành R cùng giảng viên
+```r
+survey <- read.csv("class_survey.csv")
+transport_count <- table(survey$phuong_tien)
+transport_count
+#   Bố mẹ đưa     Xe buýt      Xe đạp Xe máy điện
+#           9          10           9          12
+
+round(prop.table(transport_count) * 100, 1)
+#   Bố mẹ đưa     Xe buýt      Xe đạp Xe máy điện
+#        22.5        25.0        22.5        30.0
+
+sum(transport_count)   # [1] 40  -> kiểm tra tổng
+table(survey$gioi_tinh, survey$phuong_tien)   # bảng hai chiều
+barplot(sort(transport_count, decreasing = TRUE))   # hình dung nhanh (học kỹ ở M2)
+```
+
+
+![Biểu đồ cột phương tiện đến trường](images/M01_L03_bieu-do-cot-phuong-tien.png)
+
+**Diễn giải:** Xe máy điện phổ biến nhất: 12/40 bạn, tức 30%. Điều này có nghĩa là cứ 10 bạn thì khoảng 3 bạn đi xe máy điện.
+
+## Ý chính
+- Tần số = đếm; tần suất = tần số ÷ tổng.
+- `table()` đếm; `prop.table()` đổi sang tỉ lệ; `round(..., 1)` làm tròn.
+- Luôn kiểm tra: tổng tần số = số đơn vị quan sát; tổng phần trăm ≈ 100%.
+- Bảng hai chiều cho biết hai biến định tính kết hợp với nhau thế nào.
+
+## Lỗi hay gặp
+- **So sánh tần số giữa hai nhóm có cỡ khác nhau.** Lớp có 25 nữ và 15 nam: 6 nam và 6 nữ đi xe máy điện, nhưng tỉ lệ là 40% ở nam và 24% ở nữ.
+- **Tổng phần trăm là 99,9% hay 100,1%** do làm tròn: không phải lỗi tính toán.
+- **Dùng bảng tần số cho biến định lượng có nhiều giá trị** (ví dụ tiền tiêu vặt): bảng sẽ rất dài, khó đọc. Ta sẽ học cách nhóm lại ở M2.
+
+## AI cùng học (10–15 phút)
+1. Hỏi AI: *"Viết code R tính phần trăm học sinh theo giới tính từ data frame `survey`, cột `gioi_tinh`."*
+2. **Kiểm tra:** chạy code AI viết. So với cách tính tay: 15/40 và 25/40. Tổng có bằng 100% không?
+3. Đánh dấu code AI bằng `# (AI gợi ý, đã kiểm tra)` và ghi nhật ký.
+
+**Câu hỏi suy ngẫm:** AI có dùng hàm khác với bài học không? Kết quả có giống không?
+
+## Bài tập trên lớp
+
+*Dữ liệu: `class_survey.csv` (dữ liệu giả lập)*
+
+1. Lập bảng tần số cho `gioi_tinh`, rồi đổi sang phần trăm (làm tròn 1 chữ số).
+2. Lập bảng tần số cho `gio_ngu`. Giờ ngủ nào có nhiều bạn nhất?
+3. Từ bảng hai chiều `table(survey$gioi_tinh, survey$phuong_tien)`:
+   a) Có bao nhiêu bạn nữ đi xe buýt?
+   b) Trong các bạn nam, bao nhiêu phần trăm đi xe đạp?
+4. **Vẽ biểu đồ cột** cho giới tính:
+   ```r
+   barplot(table(survey$___), main = "Giới tính lớp 10A", ylab = "Số học sinh")
+   ```
+   Nhìn biểu đồ, nhóm nào đông hơn? Cột cao gấp khoảng bao nhiêu lần?
+5. **Diễn giải:** 6 bạn nam và 6 bạn nữ đi xe máy điện. Có thể nói "nam và nữ đi xe máy điện như nhau" không? Vì sao?
+
+## Bài tập về nhà
+
+*Dữ liệu: `ride_trips.csv` – 60 chuyến xe công nghệ (dữ liệu giả lập)*
+
+1. Lập bảng tần số và phần trăm cho `thanh_toan`. Cách thanh toán nào phổ biến nhất?
+2. Lập bảng tần số và phần trăm cho `loai_xe`.
+3. Lập bảng tần số cho `danh_gia`. Có bao nhiêu chuyến được 4 sao trở lên? (gợi ý: `sum(trips$danh_gia >= 4)`)
+4. **Câu hỏi mở:** Một hãng xe quảng cáo "hơn 80% chuyến đi được khách đánh giá 4–5 sao". Dữ liệu này có ủng hộ câu quảng cáo không?
+
+## Kiểm tra nhanh
+
+*5 câu, 5 phút. Không dùng AI.*
+
+**Câu 1.** Tần số của một nhóm là:
+
+- A. Phần trăm của nhóm
+- B. Số đơn vị quan sát thuộc nhóm đó
+- C. Trung bình của nhóm
+- D. Số nhóm
+
+**Câu 2.** Lớp có 40 bạn, 12 bạn đi xe máy điện. Tần suất là:
+
+- A. 0,12
+- B. 12
+- C. 0,3 (30%)
+- D. 40
+
+**Câu 3.** Hàm R đổi bảng tần số thành tỉ lệ:
+
+- A. prop.table()
+- B. round()
+- C. sum()
+- D. table()
+
+**Câu 4.** Cộng tất cả tần suất của một biến luôn được:
+
+- A. Số nhóm
+- B. Số đơn vị quan sát
+- C. 0
+- D. 1 (100%)
+
+**Câu 5.** 6/15 bạn nam và 6/25 bạn nữ đi xe máy điện. Nhận xét đúng là:
+
+- A. Hai nhóm như nhau vì đều 6 bạn
+- B. Không so sánh được
+- C. Tỉ lệ ở nữ cao hơn
+- D. Tỉ lệ ở nam (40%) cao hơn ở nữ (24%)
+
+## Tải về
+
+- 🖥️ Slide bài giảng: [M01_L03_bang-tan-so.html](files/M01_L03_bang-tan-so.html)
+- 📜 Script R: [M01_L03_bang-tan-so.R](files/M01_L03_bang-tan-so.R)
+- 📊 Dữ liệu: [class_survey.csv](files/class_survey.csv) *(dữ liệu giả lập)*
+- 📊 Dữ liệu: [ride_trips.csv](files/ride_trips.csv) *(dữ liệu giả lập)*
+
+*Mẹo: để file CSV cùng thư mục với script R.*
+
+## Tham khảo
+- Jarboui, Unit 1: <https://b-jarboui.github.io/statistics-course-videos/>

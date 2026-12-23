@@ -2,8 +2,119 @@
 title: "Cài đặt R và RStudio"
 ---
 
-1. Tải R: <https://cran.r-project.org>
-2. Tải RStudio: <https://posit.co/download/rstudio-desktop/>
-3. Không cài được? Dùng Posit Cloud trên trình duyệt: <https://posit.cloud>
+*Làm ở nhà trước Bài 1.1 · Khoảng 20–30 phút · Cần Internet*
 
-*(Thêm ảnh chụp màn hình từng bước.)*
+## R và RStudio là gì?
+
+![R và RStudio](images/cai-dat/cai-dat-01-r-va-rstudio.png)
+
+- **R** là phần mềm làm thống kê, giống như **động cơ** của xe.
+- **RStudio** là **bảng điều khiển** giúp em dùng R dễ hơn.
+- Hai phần mềm đều **miễn phí**. Em cài **R trước**, rồi **RStudio sau**. Sau đó em chỉ cần mở RStudio.
+
+## Bước 0: Máy của em là loại nào?
+
+![Chọn cách cài](images/cai-dat/cai-dat-02-chon-cach-cai.png)
+
+| Máy của em | Làm theo |
+|---|---|
+| Máy tính Windows | Phần A |
+| Máy Mac | Phần B |
+| Chromebook, máy bảng, điện thoại, hoặc máy không được cài phần mềm (máy ở trường) | Phần C |
+
+> **Nhờ bố mẹ hoặc thầy cô** nếu máy hỏi mật khẩu quản trị (admin).
+
+---
+
+## Phần A: Máy Windows
+
+### A1. Tải R
+1. Mở trình duyệt, vào: **<https://cloud.r-project.org/bin/windows/base/>**
+2. Bấm dòng chữ **Download R-4.x.x for Windows** (số phiên bản có thể khác, không sao).
+
+![Tải R cho Windows](images/cai-dat/cai-dat-03-tai-r-windows.png)
+
+### A2. Cài R
+1. Mở file `R-4.x.x-win.exe` vừa tải (thường nằm trong thư mục **Downloads**).
+2. Nếu Windows hỏi *"Do you want to allow this app to make changes…?"* → bấm **Yes**.
+3. Bấm **Next** liên tục, **giữ nguyên mọi lựa chọn**, cuối cùng bấm **Finish**.
+
+![Bấm Next rồi Finish](images/cai-dat/cai-dat-04-next-finish.png)
+
+### A3. Tải và cài RStudio
+1. Vào: **<https://posit.co/download/rstudio-desktop/>**
+2. Trang web tự nhận ra máy em. Bấm nút **Download RStudio Desktop for Windows**.
+3. Mở file `RStudio-….exe` vừa tải → **Next** → **Next** → **Install** → **Finish**.
+
+![Tải RStudio](images/cai-dat/cai-dat-05-tai-rstudio.png)
+
+> RStudio bản mới chạy trên **Windows 11**. Nếu máy em dùng Windows 10 và không cài được, hãy dùng **Phần C** hoặc báo thầy cô.
+
+Xong! Chuyển xuống phần **Kiểm tra**.
+
+---
+
+## Phần B: Máy Mac
+
+### B1. Xem máy dùng chip gì
+Bấm biểu tượng **quả táo** ở góc trên bên trái → **About This Mac** (Giới thiệu về máy Mac này).
+
+![Kiểm tra chip của Mac](images/cai-dat/cai-dat-06-mac-chip.png)
+
+- Thấy **Chip: Apple M1, M2, M3…** → em cần file có chữ **arm64**.
+- Thấy **Processor: Intel…** → em cần file có chữ **x86_64**.
+
+### B2. Tải và cài R
+1. Vào: **<https://cloud.r-project.org/bin/macosx/>**
+2. Bấm file đúng loại chip: `R-4.x.x-arm64.pkg` **hoặc** `R-4.x.x-x86_64.pkg`.
+3. Mở file vừa tải → **Continue** → **Agree** → **Install**. Nhập mật khẩu máy nếu được hỏi → **Close**.
+
+### B3. Tải và cài RStudio
+1. Vào: **<https://posit.co/download/rstudio-desktop/>** và bấm **Download RStudio Desktop for macOS**.
+2. Mở file `.dmg`, **kéo biểu tượng RStudio vào thư mục Applications**.
+3. Mở RStudio từ Applications. Nếu máy hỏi *"Are you sure you want to open it?"* → bấm **Open**.
+
+> RStudio bản mới cần macOS 15 trở lên. Máy cũ hơn hãy dùng **Phần C**.
+
+---
+
+## Phần C: Không cài được? Dùng Posit Cloud
+
+![Posit Cloud](images/cai-dat/cai-dat-08-posit-cloud.png)
+
+1. Vào **<https://posit.cloud>** → bấm **Sign Up**. Đăng ký bằng tài khoản Google hoặc email (**nhờ bố mẹ** nếu em chưa có email).
+2. Bấm **New Project** → **New RStudio Project**.
+3. Chờ vài giây: RStudio mở ngay trong trình duyệt. Không cần cài gì!
+
+> Gói miễn phí có **giới hạn số giờ dùng mỗi tháng**. Nhớ đóng tab khi học xong để tiết kiệm giờ.
+
+---
+
+## Kiểm tra: em đã cài thành công chưa?
+
+1. Mở **RStudio** (không cần mở R).
+2. Tìm khung **Console** (thường ở bên trái, phía dưới).
+3. Gõ `1 + 1` rồi bấm **Enter**.
+
+![Kiểm tra thành công](images/cai-dat/cai-dat-07-kiem-tra.png)
+
+Thấy `[1] 2` là **thành công**! 🎉
+
+Tiếp theo, tìm hiểu 4 khung của RStudio:
+
+![Bốn khung của RStudio](images/cai-dat/M01_L02_rstudio-4-khung.png)
+
+## Gặp lỗi thường gặp
+
+| Em thấy | Cách xử lý |
+|---|---|
+| Mở RStudio báo *"R not found"* | Em chưa cài R, hoặc cài RStudio trước R. Cài R, rồi mở lại RStudio. |
+| Không tìm thấy file vừa tải | Mở thư mục **Downloads** (Tải xuống). |
+| Máy hỏi mật khẩu admin | Nhờ bố mẹ hoặc thầy cô nhập. |
+| Tên tài khoản Windows có dấu tiếng Việt (vd. `C:\Users\Nguyễn`) và sau này cài gói bị lỗi | Báo thầy cô; đây là lỗi hay gặp và có cách sửa. |
+| Không cài được gì cả | Dùng **Phần C (Posit Cloud)**. |
+
+## Việc cần làm trước buổi học
+- [ ] RStudio mở được và `1 + 1` cho `[1] 2`
+- [ ] Chụp màn hình kết quả gửi thầy cô (tuỳ yêu cầu của lớp)
+- [ ] Tạo một thư mục `ThongKe` trong máy để lưu bài học
