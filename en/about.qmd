@@ -1,0 +1,10 @@
+---
+title: "About"
+---
+
+*(Write about the course and the lecturer here.)*
+
+## References
+
+- Jarboui, B. *Statistics course videos*: <https://b-jarboui.github.io/statistics-course-videos/>
+- Llaudet, E. & Imai, K. *Data Analysis for Social Science*: <https://ellaudet.github.io/dss_instructor_resources/>

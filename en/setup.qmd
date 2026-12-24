@@ -1,0 +1,120 @@
+---
+title: "Installing R and RStudio"
+---
+
+*Do this at home before Lesson 1.1 · About 20–30 minutes · You need Internet*
+
+## What are R and RStudio?
+
+![R and RStudio](images/setup/cai-dat-01-r-va-rstudio.png)
+
+- **R** is the program that does the statistics, like the **engine** of a car.
+- **RStudio** is the **dashboard** that makes R easier to use.
+- Both are **free**. Install **R first**, then **RStudio**. After that, you only need to open RStudio.
+
+## Step 0: What kind of computer do you have?
+
+![Choose how to install](images/setup/cai-dat-02-chon-cach-cai.png)
+
+| Your computer | Follow |
+|---|---|
+| Windows computer | Part A |
+| Mac | Part B |
+| Chromebook, tablet, phone, or a computer you can't install software on (e.g. at school) | Part C |
+
+> **Ask a parent or teacher** if the computer asks for an administrator password.
+
+---
+
+## Part A: Windows
+
+### A1. Download R
+1. Open a browser and go to **<https://cloud.r-project.org/bin/windows/base/>**
+2. Click **Download R-4.x.x for Windows** (the version number may differ; that's fine).
+
+![Download R for Windows](images/setup/cai-dat-03-tai-r-windows.png)
+
+### A2. Install R
+1. Open the `R-4.x.x-win.exe` file you downloaded (usually in your **Downloads** folder).
+2. If Windows asks *"Do you want to allow this app to make changes…?"* → click **Yes**.
+3. Keep clicking **Next**, **keep all default options**, then click **Finish**.
+
+![Click Next, then Finish](images/setup/cai-dat-04-next-finish.png)
+
+### A3. Download and install RStudio
+1. Go to **<https://posit.co/download/rstudio-desktop/>**
+2. The website detects your computer. Click **Download RStudio Desktop for Windows**.
+3. Open the `RStudio-….exe` file → **Next** → **Next** → **Install** → **Finish**.
+
+![Download RStudio](images/setup/cai-dat-05-tai-rstudio.png)
+
+> New versions of RStudio run on **Windows 11**. If your computer uses Windows 10 and the install fails, use **Part C** or tell your teacher.
+
+Done! Go to **Check** below.
+
+---
+
+## Part B: Mac
+
+### B1. Find out which chip your Mac has
+Click the **Apple logo** in the top-left corner → **About This Mac**.
+
+![Check your Mac's chip](images/setup/cai-dat-06-mac-chip.png)
+
+- **Chip: Apple M1, M2, M3…** → you need the file with **arm64** in its name.
+- **Processor: Intel…** → you need the file with **x86_64** in its name.
+
+### B2. Download and install R
+1. Go to **<https://cloud.r-project.org/bin/macosx/>**
+2. Click the file for your chip: `R-4.x.x-arm64.pkg` **or** `R-4.x.x-x86_64.pkg`.
+3. Open the file → **Continue** → **Agree** → **Install**. Enter your computer password if asked → **Close**.
+
+### B3. Download and install RStudio
+1. Go to **<https://posit.co/download/rstudio-desktop/>** and click **Download RStudio Desktop for macOS**.
+2. Open the `.dmg` file and **drag the RStudio icon into the Applications folder**.
+3. Open RStudio from Applications. If your Mac asks *"Are you sure you want to open it?"* → click **Open**.
+
+> New versions of RStudio need macOS 15 or later. On older Macs, use **Part C**.
+
+---
+
+## Part C: Can't install? Use Posit Cloud
+
+![Posit Cloud](images/setup/cai-dat-08-posit-cloud.png)
+
+1. Go to **<https://posit.cloud>** → click **Sign Up**. Register with a Google account or email (**ask a parent** if you don't have an email yet).
+2. Click **New Project** → **New RStudio Project**.
+3. Wait a few seconds: RStudio opens in your browser. Nothing to install!
+
+> The free plan has a **limit on hours per month**. Close the tab when you finish to save hours.
+
+---
+
+## Check: did the installation work?
+
+1. Open **RStudio** (you don't need to open R).
+2. Find the **Console** pane (usually bottom left).
+3. Type `1 + 1` and press **Enter**.
+
+![Successful check](images/setup/cai-dat-07-kiem-tra.png)
+
+If you see `[1] 2`, it **worked**! 🎉
+
+Next, get to know the 4 panes of RStudio:
+
+![The four panes of RStudio](images/setup/M01_L02_rstudio-4-khung.png)
+
+## Common problems
+
+| You see | What to do |
+|---|---|
+| RStudio says *"R not found"* | R isn't installed, or you installed RStudio before R. Install R, then reopen RStudio. |
+| Can't find the downloaded file | Open your **Downloads** folder. |
+| The computer asks for an admin password | Ask a parent or teacher. |
+| Your Windows user name has accents (e.g. `C:\Users\Nguyễn`) and installing packages fails later | Tell your teacher; this is a common problem with a known fix. |
+| Nothing installs at all | Use **Part C (Posit Cloud)**. |
+
+## Before your first class
+- [ ] RStudio opens and `1 + 1` gives `[1] 2`
+- [ ] Take a screenshot of the result for your teacher (if your class asks)
+- [ ] Create a folder called `Statistics` on your computer for your lesson files

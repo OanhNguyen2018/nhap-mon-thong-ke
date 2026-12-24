@@ -1,0 +1,166 @@
+---
+title: "Lesson 1.1: What is statistics? Data and variables"
+---
+
+*Length: 45 minutes (high school) · Script: `M01_L01_data-and-variables.R`*
+
+## Learning goals
+After this lesson, you can:
+
+- **Explain** how statistics answers questions with data.
+- **Tell apart** an observational unit and a variable.
+- **Classify** categorical and numerical variables.
+- **Use** R as a calculator and create your first vector.
+
+## Opening question
+The homeroom teacher of class 10A asks: *"How do students in our class usually get to school? How many hours do they study each day?"*
+We don't guess. We **ask each student, write down the answers**, and summarise them. That is statistics.
+
+## Intuition first, formula later
+Picture an extended class register:
+
+| Student ID | Gender | Study hours | Math score | Transport |
+|---|---|---|---|---|
+| HS01 | Female | 3 | 6 | Bus |
+| HS02 | Female | 1.5 | 6.75 | E-bike |
+| HS03 | Male | 2.5 | 5.5 | Parent drop-off |
+
+- **Each row** is an **observational unit**: here, one student.
+- **Each column** is a **variable**: a feature that changes from student to student.
+- **Data** is the whole table.
+
+![Rows are observational units, columns are variables](images/M01_L01_dong-va-cot.png)
+
+There are two main types of variables:
+
+- **Numerical variable**: the values are numbers, and adding them makes sense (study hours, math score).
+- **Categorical variable**: the values are groups or categories (gender, transport).
+
+![Two types of variables](images/M01_L01_hai-loai-bien.png)
+
+> Tip: ask yourself *"Does an average of this variable make sense?"* If yes, it is usually numerical.
+
+## R practice with your teacher
+Open RStudio. Meet the 4 panes: Source (write scripts), Console (run commands), Environment (objects you created), Files/Plots/Help.
+
+```r
+2 + 3          # [1] 5
+10 / 4         # [1] 2.5   (R uses a dot for decimals)
+
+math_score <- 8.5          # <- means "assign"
+literature_score  <- 7
+(math_score + literature_score) / 2   # [1] 7.75
+
+scores <- c(8.5, 6, 7.25, 9, 5.5)   # a vector: a list of values
+length(scores)  # [1] 5
+sum(scores)     # [1] 36.25
+
+transport <- c("Bicycle", "Bus", "Bicycle", "Parent drop-off", "Walk")
+class(scores)     # [1] "numeric"    -> numerical
+class(transport)  # [1] "character"  -> categorical
+```
+
+> **Note:** Vietnamese writes 7,75 with a decimal comma; in R you must type **7.75**.
+
+## Key ideas
+- Statistics answers questions with data, not guesses.
+- Row = observational unit; column = variable.
+- Numerical variables are measured numbers; categorical variables are groups.
+- In R: `<-` assigns, `c()` creates a vector.
+
+## Common mistakes
+- **"Student ID has digits, so it is numerical."** Wrong: HS01, HS02 are just labels; adding IDs makes no sense.
+- **Typing a decimal comma in R** (`7,5`): R reads two numbers, 7 and 5, and gives an error or a wrong result.
+- **Upper/lower case**: `Scores` and `scores` are two different names in R.
+
+## Learning with AI (10–15 minutes)
+1. Type in R: `Scores <- c(8, 7)` then `mean(scores)`. R gives the error `object 'scores' not found`.
+2. Paste the **exact error message** into an AI assistant (Posit Assistant or a chatbot) and ask: *"What does this error mean and how do I fix it?"*
+3. **Check:** follow the AI's suggestion and run it again. Is the error gone?
+4. Write in your AI-use log: your prompt, the answer, and what you changed.
+
+**Reflection:** Where was the AI right or wrong? Why?
+
+## In-class exercises
+
+1. Use R to calculate the average of three subjects: Math 7, Literature 8.5, English 6.
+   `(7 + ___ + 6) / 3`
+2. Heights (cm) of 6 students in your group (simulated data): 158, 162, 150, 170, 165, 155.
+   a) Create the vector `heights`. b) How many students are there? (`length`) c) Calculate the total and the mean height with `sum()` and `length()`.
+3. For the class 10A survey, sort each variable into **categorical** or **numerical**: `student_id`, `gender`, `study_hours`, `math_score`, `sleep_hours`, `transport`, `pocket_money`.
+4. Fill in the blanks and run:
+   ```r
+   transport <- c("Bus", "Walk", ___)
+   class(___)
+   ```
+   What type of variable does the result tell you this is?
+5. **Draw on paper:** ask 4 classmates 3 questions (gender, hours of sleep, transport to school) and draw the data table. Circle **one row** (an observational unit) in blue and **one column** (a variable) in orange. *Don't write real names; use codes B1, B2…*
+
+## Homework
+
+*Data: 5 ride-hailing trips (simulated data)*
+
+| Trip ID | Vehicle | Payment | Distance (km) | Fare (thousand VND) | Rating (stars) |
+|---|---|---|---|---|---|
+| C01 | Motorbike | Bank card | 2.3 | 23 | 5 |
+| C02 | Motorbike | E-wallet | 3.4 | 31 | 4 |
+| C03 | Motorbike | E-wallet | 4.8 | 38 | 3 |
+| C04 | Motorbike | E-wallet | 4.3 | 37 | 2 |
+| C05 | Motorbike | E-wallet | 8.2 | 48 | 5 |
+
+1. What is the observational unit of this table?
+2. How many variables does the table have? Which are categorical and which are numerical?
+3. Create a vector `fares` with the 5 fares. Calculate the total and the mean fare.
+4. **Open question:** Is "Rating (stars)" from 1 to 5 numerical or categorical? Give a reason for each view.
+
+## Quick quiz
+
+*5 questions, 5 minutes. No AI.*
+
+**Question 1.** In the class survey table, what is each row?
+
+- A. A variable
+- B. A question
+- C. A mean
+- D. An observational unit (one student)
+
+**Question 2.** Which variable is numerical?
+
+- A. Transport to school
+- B. Student ID
+- C. Hours of sleep per night
+- D. Gender
+
+**Question 3.** What type of variable is a student ID like HS01, HS02…?
+
+- A. Categorical (it is just a label)
+- B. Numerical, because it has digits
+- C. Not a variable
+- D. A mean variable
+
+**Question 4.** What does `x <- c(4, 6, 8)` do in R?
+
+- A. Creates a vector x containing 4, 6, 8
+- B. Adds 4 + 6 + 8
+- C. Gives an error
+- D. Compares x with 4, 6, 8
+
+**Question 5.** To write seven and a half in R, you type:
+
+- A. 7.5
+- B. 7,5
+- C. 7'5
+- D. 7;5
+
+## Downloads
+
+- 🖥️ Lesson slides: [M01_L01_data-and-variables.html](files/M01_L01_data-and-variables.html)
+- 📜 R script: [M01_L01_data-and-variables.R](files/M01_L01_data-and-variables.R)
+- 📊 Data: [class_survey.csv](files/class_survey.csv) *(simulated data)*
+
+*Tip: keep the CSV file in the same folder as the R script. Vietnamese versions of all files are on the [Vietnamese pages](../../m1/index.qmd).*
+
+## References
+
+- Jarboui, *Statistics course videos*, Unit 1: <https://b-jarboui.github.io/statistics-course-videos/>
+- Llaudet & Imai, *Data Analysis for Social Science*, Chapter 1.

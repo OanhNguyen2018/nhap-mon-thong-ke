@@ -1,0 +1,40 @@
+---
+title: "M1 Data and descriptive statistics"
+---
+
+![](images/M01_L01_dong-va-cot.png){width=90%}
+
+## Goals
+
+After this module, you can:
+
+- Tell apart observational units, categorical variables and numerical variables.
+- Read and look quickly at a data table in R.
+- Summarise data with frequencies, proportions, the mean, median, mode, IQR and standard deviation.
+- Use AI as a "tutor" and check its answers yourself.
+
+## Before you start
+
+👉 [Lesson 0: Installing R and RStudio](../setup.qmd)
+
+## Lessons
+
+| Lesson | Topic | Length |
+|---|---|---|
+| [1.1](lesson-1-1.qmd) | What is statistics? Data and variables | 45 min |
+| [1.2](lesson-1-2.qmd) | Getting to know data in R | 45 min |
+| [1.3](lesson-1-3.qmd) | Frequency tables and proportions | 45 min |
+| [1.4](lesson-1-4.qmd) | Measures of centre | 45 min |
+| [1.5](lesson-1-5.qmd) | Measures of spread | 45 min |
+| [1.6](lesson-1-6.qmd) | Review and mini project | 45 min |
+
+## Data used in this module
+
+All are **simulated data** (not real figures):
+
+- [class_survey.csv](files/class_survey.csv): survey of 40 students in class 10A
+- [hanoi_weather.csv](files/hanoi_weather.csv): monthly Hà Nội weather, 2024–2025
+- [ride_trips.csv](files/ride_trips.csv): 60 ride-hailing trips
+- [rice_prices.csv](files/rice_prices.csv): rice prices at two markets over 20 weeks
+
+Each lesson page has download links for its slides, R script and data. Vietnamese versions of all materials are on the [Vietnamese pages](../../m1/index.qmd).

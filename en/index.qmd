@@ -1,0 +1,24 @@
+---
+title: "Introductory Statistics with R"
+---
+
+Welcome to our introductory statistics course!
+
+This course is for high school students (grades 10–12) and first- and second-year university students. You **don't need any coding experience**, and only basic maths.
+
+The course was first written in Vietnamese, so the examples use Vietnamese settings: exam scores, rice prices, Hà Nội weather.
+
+## Every lesson has
+
+1. **Watch / read**: the key idea, explained with pictures first
+2. **Key ideas**: a short summary
+3. **Practice**: run R code
+4. **Learning with AI**: ask an AI, then check its answer yourself
+
+## Get started
+
+Read [Installing R and RStudio](setup.qmd), then go to [Module 1](m1/index.qmd).
+
+::: {.callout-note}
+Only Module 1 is available in English so far. Later modules appear in [Vietnamese](../index.qmd) first.
+:::

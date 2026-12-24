@@ -1,0 +1,159 @@
+---
+title: "Lesson 1.5: Measures of spread"
+---
+
+*Length: 45 minutes (high school) · Script: `M01_L05_measures-of-spread.R` · Data: `class_survey.csv` (simulated data)*
+
+## Learning goals
+- **Explain** why one mean is not enough.
+- **Calculate** the range, quartiles and the interquartile range (IQR).
+- **Calculate and interpret** the variance and standard deviation.
+
+## Opening question
+Groups A and B both have a mean score of 7. The teacher says: *"Both groups did equally well."* Is that right?
+
+- Group A: 6; 6.5; 7; 7.5; 8
+- Group B: 4; 5; 7; 9; 10
+
+## Intuition first, formula later
+
+![Same mean, different spread](images/M01_L05_cung-trung-binh.png)
+
+Group A is "close together", group B is "spread out". **Spread** measures how spread out the values are.
+
+- **Range** = largest − smallest. Easy, but it uses only 2 values.
+- **Quartiles** split the sorted data into 4 equal parts. Q1 (25%), Q2 = median (50%), Q3 (75%).
+- **IQR** = Q3 − Q1: the width of the middle 50% of values.
+- **Standard deviation**: on average, **how far** each value is from the mean.
+
+![Quartiles and IQR of math scores](images/M01_L05_tu-phan-vi.png)
+
+Sample variance and standard deviation:
+
+$$s^2 = \frac{\sum (x_i - \bar{x})^2}{n-1}, \qquad s = \sqrt{s^2}$$
+
+- $x_i - \bar{x}$: the distance of each value from the mean
+- we square so negative and positive distances don't cancel out
+- we divide by $n-1$ (explained in M6)
+
+Worked example with 2, 4, 6: the mean is 4, distances −2, 0, 2, squares 4, 0, 4, total 8, divided by 2 gives $s^2 = 4$, so $s = 2$.
+
+![Standard deviation: distances from the mean](images/M01_L05_do-lech-chuan.png)
+
+## R practice with your teacher
+```r
+group_a <- c(6, 6.5, 7, 7.5, 8)
+group_b <- c(4, 5, 7, 9, 10)
+sd(group_a)   # [1] 0.7905694
+sd(group_b)   # [1] 2.54951
+
+survey <- read.csv("class_survey.csv")
+range(survey$math_score)         # [1] 4.25 9.25
+diff(range(survey$math_score))   # [1] 5
+quantile(survey$math_score)      # 4.25  6.00  6.625  7.0625  9.25
+IQR(survey$math_score)           # [1] 1.0625
+var(survey$math_score)           # [1] 0.9788061
+sd(survey$math_score)            # [1] 0.9893463
+summary(survey$math_score)
+```
+
+**Interpretation:** Math scores in the class are typically about 0.99 points from the mean (6.58). The middle 50% of students scored between 6 and about 7.06.
+
+## Key ideas
+- The same mean doesn't mean the same data: you also need a measure of spread.
+- The IQR is barely affected by outliers; the range is affected a lot.
+- The standard deviation has the **same unit** as the data (points, hours, thousand VND); the variance doesn't.
+- Report in pairs: mean + standard deviation, or median + IQR.
+
+## Common mistakes
+- **Thinking a large standard deviation is "bad".** It only says the data is more varied.
+- **Comparing the SDs of two variables with different units** (sleep hours and pocket money): it makes no sense.
+- **Forgetting that `summary()` has no standard deviation**: call `sd()` as well.
+
+## Learning with AI (10–15 minutes)
+1. Ask an AI: *"Why does the sample variance divide by n−1 and not by n?"*
+2. **Check in R** with `x <- c(2, 4, 6)`:
+   - `sum((x - mean(x))^2) / 3` (divide by n)
+   - `sum((x - mean(x))^2) / 2` (divide by n−1)
+   - `var(x)`. Which one does R's `var()` match?
+3. Write in your AI-use log.
+
+**Reflection:** Was the AI's explanation easy to follow? Which parts could you check in R, and which not yet?
+
+## In-class exercises
+
+*Data: `class_survey.csv` (simulated data)*
+
+1. Calculate the range, IQR and standard deviation of `sleep_hours`.
+2. **By hand**, calculate the variance and standard deviation of 2, 4, 6 (the 5 steps in the lesson). Check with `var()` and `sd()`.
+3. Compare the spread of math scores between boys and girls:
+   `tapply(survey$math_score, survey$gender, ___)` (use `sd`, then `IQR`).
+4. **Interpretation:** Which group's math scores are "more even"? Do both measures give the same answer?
+
+## Homework
+
+*Data: `rice_prices.csv`: prices of ordinary rice at two markets over 20 weeks, thousand VND/kg (simulated data)*
+
+1. Calculate the mean price at each market: `tapply(rice$rice_price, rice$market, mean)`.
+2. Calculate the standard deviation and IQR at each market.
+3. Find the lowest and highest price at each market.
+4. **Picture it:** plot both markets on the same axis:
+   ```r
+   stripchart(rice_price ~ market, data = rice, method = "stack", pch = 19,
+              main = "Rice prices at two markets", xlab = "Thousand VND/kg")
+   ```
+   Which market's dots are more spread out?
+5. **Open question:** You buy rice for the school kitchen and want **stable** prices to plan the budget. Which market do you choose? Explain with numbers.
+
+## Quick quiz
+
+*5 questions, 5 minutes. No AI.*
+
+**Question 1.** The range of 4, 9, 6, 12 is:
+
+- A. 8
+- B. 12
+- C. 4
+- D. 7.75
+
+**Question 2.** The IQR is:
+
+- A. The square root of the variance
+- B. Largest − smallest
+- C. Q3 − Q1
+- D. Mean − median
+
+**Question 3.** The variance is 9. The standard deviation is:
+
+- A. 4.5
+- B. 9
+- C. 81
+- D. 3
+
+**Question 4.** Group A: SD = 0.8; group B: SD = 2.5 (both have mean 7). Which is correct?
+
+- A. Group A is better at maths
+- B. Group A's scores are more even
+- C. Group B's scores are more even
+- D. The groups are identical
+
+**Question 5.** Which measure has the same unit as the data?
+
+- A. Variance
+- B. Relative frequency
+- C. None
+- D. Standard deviation
+
+## Downloads
+
+- 🖥️ Lesson slides: [M01_L05_measures-of-spread.html](files/M01_L05_measures-of-spread.html)
+- 📜 R script: [M01_L05_measures-of-spread.R](files/M01_L05_measures-of-spread.R)
+- 📊 Data: [class_survey.csv](files/class_survey.csv) *(simulated data)*
+- 📊 Data: [rice_prices.csv](files/rice_prices.csv) *(simulated data)*
+
+*Tip: keep the CSV file in the same folder as the R script. Vietnamese versions of all files are on the [Vietnamese pages](../../m1/index.qmd).*
+
+## References
+
+- Jarboui, *Statistics course videos*, Unit 1: <https://b-jarboui.github.io/statistics-course-videos/>
+- Llaudet & Imai, *Data Analysis for Social Science*, Chapter 1.

@@ -1,0 +1,145 @@
+---
+title: "Lesson 1.6: Review and mini project"
+---
+
+*Length: 45 minutes (high school) · Script: `M01_L06_review-mini-project.R` · Data: `class_survey.csv` (simulated data)*
+
+## Learning goals
+- **Combine** the tools of M1 to describe a data set.
+- **Choose** the right measure for each type of variable.
+- **Write** a short description in words, based on numbers.
+
+## Opening question
+The homeroom teacher needs a short report about class 10A for the parents' meeting: how many students, how they study and sleep, and how they did in maths.
+
+## Review: which measure?
+
+| Variable type | Centre | Spread | R functions |
+|---|---|---|---|
+| Categorical | mode | (proportions of groups) | `table()`, `prop.table()` |
+| Numerical, no outliers | mean | standard deviation | `mean()`, `sd()` |
+| Numerical, with outliers | median | IQR | `median()`, `IQR()` |
+
+![Which measure should I use?](images/M01_L06_chon-so-do.png)
+
+**New tool:** `tapply(numeric_variable, group_variable, function)` calculates one number for **each group**.
+
+## R practice with your teacher
+```r
+survey <- read.csv("class_survey.csv")
+summary(survey)
+
+round(prop.table(table(survey$gender)) * 100, 1)   # Female 62.5, Male 37.5
+
+mean(survey$study_hours)     # [1] 2.4625
+median(survey$study_hours)   # [1] 2.5
+sd(survey$study_hours)       # [1] 0.8502451
+
+tapply(survey$math_score, survey$gender, mean)   # Female 6.48, Male 6.75
+tapply(survey$math_score, survey$gender, sd)     # Female 1.120, Male 0.726
+```
+
+![Math score by gender](images/M01_L06_diem-theo-gioi-tinh.png)
+
+**Sample description:**
+> Class 10A has 40 students, 62.5% of them girls. On average, each student studies about 2.5 hours a day (standard deviation 0.85 hours). The mean math scores of boys (6.75) and girls (6.48) are close, but girls' scores are more spread out (standard deviation 1.12 vs 0.73).
+
+## Mini project (groups of 3–4, 20 minutes)
+Use `class_survey.csv` (or your own class survey, **without real names**):
+
+1. Choose 1 categorical variable and 2 numerical variables.
+2. Calculate the right measures for each (see the review table).
+3. Compare one numerical variable across groups with `tapply()`.
+4. Write 4–5 sentences, each with at least one number.
+5. Present for 2 minutes to the class.
+
+## Key ideas
+- Describing data = centre + spread + group proportions.
+- Choose the measure by variable type and by whether there are outliers.
+- Every number needs a sentence of interpretation: "This means…"
+- A small difference between two groups is not necessarily a real difference (see M7).
+
+## Common mistakes
+- **Listing numbers without explaining them.**
+- **Concluding "boys are better at maths than girls"** from a 0.27-point difference in one class of 40.
+- **Writing classmates' real names in survey data**: always use codes (HS01, HS02…).
+
+## Learning with AI (10–15 minutes)
+1. Run `summary(survey)`, paste the output into an AI and ask: *"Write 4 sentences describing this data for parents."*
+2. **Check:** underline **every number** in the AI's text and compare with the R output. Mark any wrong or made-up numbers.
+3. Fix the paragraph and write in your AI-use log.
+
+**Reflection:** Did the AI add things the data doesn't say (for example, causes)?
+
+## In-class exercises
+
+*Data: `class_survey.csv` (simulated data)*
+
+1. Calculate the mean self-study hours for each transport group (`tapply`).
+2. Calculate the median math score by transport. Which group is highest?
+3. How many students sleep less than 7 hours? Hint: `sum(survey$sleep_hours < 7)`. What percentage is that?
+4. Do the mini project described in the lesson (groups of 3–4).
+
+**Interpretation question:** Students who cycle have the highest median math score. Can we conclude that "cycling makes you better at maths"? Why?
+
+## Homework
+
+*Data: `hanoi_weather.csv` (simulated data, close to Hà Nội's climate)*
+
+1. Calculate the mean, standard deviation and range of `temperature` (temperature).
+2. Calculate the mean temperature and mean rainfall by season (`tapply`, variable `season`).
+3. Which month had the most rain? Which month was coldest? (hint: `which.max()`, `which.min()`)
+4. **Write a short report (100–150 words)** describing Hà Nội's weather over the two years, with at least 4 numbers and one "This means…" sentence.
+
+## Quick quiz
+
+*5 questions, 5 minutes. No AI.*
+
+**Question 1.** The variable 'gender' should be summarised with:
+
+- A. The range
+- B. Mean and standard deviation
+- C. Median and IQR
+- D. A frequency table and percentages
+
+**Question 2.** Income (with a few very rich people) should be summarised with:
+
+- A. The mode
+- B. Median and IQR
+- C. Mean and standard deviation
+- D. Frequencies
+
+**Question 3.** `tapply(survey$math_score, survey$gender, mean)` gives:
+
+- A. The mean math score of the whole class
+- B. An error
+- C. The number of boys and girls
+- D. The mean math score for each gender
+
+**Question 4.** Mean math score: boys 6.75, girls 6.48 (a class of 40). The best conclusion:
+
+- A. Girls are worse at maths
+- B. In this class, boys' mean is slightly higher; not enough for a general conclusion
+- C. Gender causes the difference
+- D. Boys are better at maths than girls
+
+**Question 5.** When an AI writes a description of your data, the most important thing is:
+
+- A. Copy it as it is
+- B. Paste your friends' real names so the AI understands
+- C. Ask until the AI praises you
+- D. Check every number against the R output
+
+## Downloads
+
+- 🖥️ Lesson slides: [M01_L06_review-mini-project.html](files/M01_L06_review-mini-project.html)
+- 📜 R script: [M01_L06_review-mini-project.R](files/M01_L06_review-mini-project.R)
+- 📊 Data: [class_survey.csv](files/class_survey.csv) *(simulated data)*
+- 📊 Data: [hanoi_weather.csv](files/hanoi_weather.csv) *(simulated data)*
+
+*Tip: keep the CSV file in the same folder as the R script. Vietnamese versions of all files are on the [Vietnamese pages](../../m1/index.qmd).*
+
+## References
+
+- Jarboui, *Statistics course videos*, Unit 1: <https://b-jarboui.github.io/statistics-course-videos/>
+- Llaudet & Imai, *Data Analysis for Social Science*, Chapter 1.

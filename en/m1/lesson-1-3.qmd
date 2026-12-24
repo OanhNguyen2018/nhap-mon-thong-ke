@@ -1,0 +1,142 @@
+---
+title: "Lesson 1.3: Frequency tables and proportions"
+---
+
+*Length: 45 minutes (high school) · Script: `M01_L03_frequency-tables.R` · Data: `class_survey.csv` (simulated data)*
+
+## Learning goals
+- **Make** a frequency table for a categorical variable.
+- **Calculate** relative frequencies and turn them into percentages.
+- **Read** a two-way table (two categorical variables at once).
+
+## Opening question
+The school wants to know whether to add more parking for e-bikes. The question: *In class 10A, which way of getting to school is most common?*
+
+## Intuition first, formula later
+
+![40 students of class 10A by transport](images/M01_L03_40-ban.png)
+
+By hand: read the list of 40 students and **count** how many use each transport. The counts are **frequencies**.
+
+But is "12 students" a lot or a little? It depends on how many students there are. So we divide by the total:
+
+$$\text{relative frequency} = \frac{\text{frequency of the group}}{\text{total number of units}}$$
+
+Multiply by 100 to get a **percentage**. The relative frequencies always add up to 1 (or 100%).
+
+## R practice with your teacher
+```r
+survey <- read.csv("class_survey.csv")
+transport_count <- table(survey$transport)
+transport_count
+#         Bicycle             Bus          E-bike Parent drop-off
+#               9              10              12               9
+
+round(prop.table(transport_count) * 100, 1)
+#         Bicycle             Bus          E-bike Parent drop-off
+#            22.5            25.0            30.0            22.5
+
+sum(transport_count)   # [1] 40  -> check the total
+table(survey$gender, survey$transport)   # two-way table
+barplot(sort(transport_count, decreasing = TRUE))   # quick picture (more in M2)
+```
+
+![Bar chart of transport to school](images/M01_L03_bieu-do-cot-phuong-tien.png)
+
+**Interpretation:** E-bikes are most common: 12 of 40 students, or 30%. This means about 3 in every 10 students ride an e-bike.
+
+## Key ideas
+- Frequency = count; relative frequency = frequency ÷ total.
+- `table()` counts; `prop.table()` gives proportions; `round(..., 1)` rounds.
+- Always check: total frequency = number of units; total percentage ≈ 100%.
+- A two-way table shows how two categorical variables combine.
+
+## Common mistakes
+- **Comparing frequencies between groups of different sizes.** With 25 girls and 15 boys: 6 boys and 6 girls ride e-bikes, but that is 40% of boys and 24% of girls.
+- **Percentages adding to 99.9% or 100.1%** because of rounding: not a calculation error.
+- **Using a frequency table for a numerical variable with many values** (e.g. pocket money): the table gets very long. We learn to group values in M2.
+
+## Learning with AI (10–15 minutes)
+1. Ask an AI: *"Write R code to calculate the percentage of students by gender from data frame `survey`, column `gender`."*
+2. **Check:** run the AI's code. Compare with hand calculation: 15/40 and 25/40. Does it add to 100%?
+3. Mark AI code with `# (AI-suggested, checked)` and write in your log.
+
+**Reflection:** Did the AI use different functions from the lesson? Are the results the same?
+
+## In-class exercises
+
+*Data: `class_survey.csv` (simulated data)*
+
+1. Make a frequency table for `gender`, then convert it to percentages (1 decimal place).
+2. Make a frequency table for `sleep_hours`. Which number of sleep hours is most common?
+3. From the two-way table `table(survey$gender, survey$transport)`:
+   a) How many girls take the bus?
+   b) What percentage of boys cycle?
+4. **Draw a bar chart** for gender:
+   ```r
+   barplot(table(survey$___), main = "Gender in class 10A", ylab = "Number of students")
+   ```
+   Which group is larger? About how many times taller is its bar?
+5. **Interpretation:** 6 boys and 6 girls ride e-bikes. Can we say "boys and girls ride e-bikes equally"? Why?
+
+## Homework
+
+*Data: `ride_trips.csv`: 60 ride-hailing trips (simulated data)*
+
+1. Make a frequency table and percentages for `payment` (payment). Which payment method is most common?
+2. Make a frequency table and percentages for `vehicle` (vehicle).
+3. Make a frequency table for `rating` (rating). How many trips got 4 stars or more? (hint: `sum(trips$rating >= 4)`)
+4. **Open question:** A company advertises "more than 80% of trips are rated 4–5 stars". Does this data support the claim?
+
+## Quick quiz
+
+*5 questions, 5 minutes. No AI.*
+
+**Question 1.** The frequency of a group is:
+
+- A. The percentage of the group
+- B. The number of units in that group
+- C. The group's mean
+- D. The number of groups
+
+**Question 2.** A class has 40 students; 12 ride an e-bike. The relative frequency is:
+
+- A. 0.12
+- B. 12
+- C. 0.3 (30%)
+- D. 40
+
+**Question 3.** Which R function turns a frequency table into proportions?
+
+- A. prop.table()
+- B. round()
+- C. sum()
+- D. table()
+
+**Question 4.** All relative frequencies of a variable always add up to:
+
+- A. The number of groups
+- B. The number of units
+- C. 0
+- D. 1 (100%)
+
+**Question 5.** 6 of 15 boys and 6 of 25 girls ride an e-bike. Which is correct?
+
+- A. The groups are the same because both have 6
+- B. They can't be compared
+- C. The proportion is higher for girls
+- D. The proportion is higher for boys (40%) than girls (24%)
+
+## Downloads
+
+- 🖥️ Lesson slides: [M01_L03_frequency-tables.html](files/M01_L03_frequency-tables.html)
+- 📜 R script: [M01_L03_frequency-tables.R](files/M01_L03_frequency-tables.R)
+- 📊 Data: [class_survey.csv](files/class_survey.csv) *(simulated data)*
+- 📊 Data: [ride_trips.csv](files/ride_trips.csv) *(simulated data)*
+
+*Tip: keep the CSV file in the same folder as the R script. Vietnamese versions of all files are on the [Vietnamese pages](../../m1/index.qmd).*
+
+## References
+
+- Jarboui, *Statistics course videos*, Unit 1: <https://b-jarboui.github.io/statistics-course-videos/>
+- Llaudet & Imai, *Data Analysis for Social Science*, Chapter 1.

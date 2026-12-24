@@ -3,52 +3,70 @@ project:
   output-dir: _site
   resources:
     - "m1/files/*"
+    - "en/m1/files/*"
 
 website:
-  title: "Thống kê nhập môn với R"
+  title: "Thống kê nhập môn với R · Introductory Statistics with R"
   description: "Khoá học thống kê nhập môn bằng tiếng Việt, dùng R và AI"
   navbar:
-    left:
+    right:
       - href: index.qmd
-        text: "Trang chủ"
-      - href: gioi-thieu.qmd
-        text: "Giới thiệu"
-      - href: cai-dat.qmd
-        text: "Cài đặt R"
+        text: "🇻🇳 Tiếng Việt"
+      - href: en/index.qmd
+        text: "🇬🇧 English"
   sidebar:
-    style: docked
-    search: true
-    contents:
-      - index.qmd
-      - section: "M1 Dữ liệu & thống kê mô tả"
-        contents:
-          - m1/index.qmd
-          - m1/bai-1-1.qmd
-          - m1/bai-1-2.qmd
-          - m1/bai-1-3.qmd
-          - m1/bai-1-4.qmd
-          - m1/bai-1-5.qmd
-          - m1/bai-1-6.qmd
-      - section: "M2 Biểu đồ + R Markdown"
-        contents: [m2/index.qmd]
-      - section: "M3 Thu thập & làm sạch dữ liệu"
-        contents: [m3/index.qmd]
-      - section: "M4 Xác suất"
-        contents: [m4/index.qmd]
-      - section: "M5 Phân phối & mô phỏng + Quarto"
-        contents: [m5/index.qmd]
-      - section: "M6 Ước lượng & khoảng tin cậy"
-        contents: [m6/index.qmd]
-      - section: "M7 Kiểm định giả thuyết"
-        contents: [m7/index.qmd]
-      - section: "M8 Thực nghiệm & nhân quả"
-        contents: [m8/index.qmd]
-      - section: "M9 Hồi quy tuyến tính"
-        contents: [m9/index.qmd]
-      - section: "Dự án cuối khoá"
-        contents: [du-an-cuoi-khoa.qmd]
+    - id: vi
+      style: docked
+      search: true
+      contents:
+        - index.qmd
+        - gioi-thieu.qmd
+        - cai-dat.qmd
+        - section: "M1 Dữ liệu & thống kê mô tả"
+          contents:
+            - m1/index.qmd
+            - m1/bai-1-1.qmd
+            - m1/bai-1-2.qmd
+            - m1/bai-1-3.qmd
+            - m1/bai-1-4.qmd
+            - m1/bai-1-5.qmd
+            - m1/bai-1-6.qmd
+        - section: "M2 Biểu đồ + R Markdown"
+          contents: [m2/index.qmd]
+        - section: "M3 Thu thập & làm sạch dữ liệu"
+          contents: [m3/index.qmd]
+        - section: "M4 Xác suất"
+          contents: [m4/index.qmd]
+        - section: "M5 Phân phối & mô phỏng + Quarto"
+          contents: [m5/index.qmd]
+        - section: "M6 Ước lượng & khoảng tin cậy"
+          contents: [m6/index.qmd]
+        - section: "M7 Kiểm định giả thuyết"
+          contents: [m7/index.qmd]
+        - section: "M8 Thực nghiệm & nhân quả"
+          contents: [m8/index.qmd]
+        - section: "M9 Hồi quy tuyến tính"
+          contents: [m9/index.qmd]
+        - section: "Dự án cuối khoá"
+          contents: [du-an-cuoi-khoa.qmd]
+    - id: en
+      style: docked
+      search: true
+      contents:
+        - en/index.qmd
+        - en/about.qmd
+        - en/setup.qmd
+        - section: "M1 Data and descriptive statistics"
+          contents:
+            - en/m1/index.qmd
+            - en/m1/lesson-1-1.qmd
+            - en/m1/lesson-1-2.qmd
+            - en/m1/lesson-1-3.qmd
+            - en/m1/lesson-1-4.qmd
+            - en/m1/lesson-1-5.qmd
+            - en/m1/lesson-1-6.qmd
   page-footer:
-    center: "© 2026 Oanh · Thống kê nhập môn với R"
+    center: "© 2026 Oanh"
 
 format:
   html:

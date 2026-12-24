@@ -1,0 +1,144 @@
+---
+title: "Lesson 1.4: Measures of centre"
+---
+
+*Length: 45 minutes (high school) · Script: `M01_L04_measures-of-centre.R` · Data: `class_survey.csv` (simulated data)*
+
+## Learning goals
+- **Calculate** the mean, median and mode.
+- **Compare** when to use the mean and when to use the median.
+- **Explain** the effect of an outlier.
+
+## Opening question
+Parents ask: *"How much pocket money do your classmates get each week?"* If you answer with **one number**, which number best describes a "typical student"?
+
+## Intuition first, formula later
+- **Mean**: put everyone's money together and **share it equally**.
+- **Median**: line students up from least to most money and pick the **one in the middle**.
+- **Mode**: the value that **appears most often**.
+
+![The median is the one in the middle](images/M01_L04_trung-vi-xep-hang.png)
+
+The mean of $n$ values $x_1, x_2, \dots, x_n$:
+
+$$\bar{x} = \frac{x_1 + x_2 + \dots + x_n}{n}$$
+
+- $\bar{x}$ (read "x bar"): the mean
+- $n$: the number of observational units
+
+![The mean is the balance point](images/M01_L04_can-bang.png)
+
+Median: sort the values. If $n$ is odd, take the middle value. If $n$ is even, average the two middle values.
+
+## R practice with your teacher
+```r
+survey <- read.csv("class_survey.csv")
+mean(survey$math_score)     # [1] 6.58125
+median(survey$math_score)   # [1] 6.625
+
+sort(c(7, 5.5, 9, 6, 8))   # [1] 5.5 6.0 7.0 8.0 9.0 -> the median is 7
+
+names(which.max(table(survey$sleep_hours)))   # [1] "7.5"  -> the mode
+
+mean(survey$pocket_money)     # [1] 149.5
+median(survey$pocket_money)   # [1] 130
+max(survey$pocket_money)      # [1] 1000  (student HS17)
+```
+
+![One outlier pulls the mean up](images/M01_L04_ngoai-lai.png)
+
+Without student HS17: the mean drops to **127.7**, the median stays at **130**.
+
+**Interpretation:** One student with 1,000 thousand VND pulled the mean up by almost 22 thousand. This means that when there is an outlier, the median describes the "typical student" better.
+
+## Key ideas
+- The mean uses **every** value, so outliers pull it.
+- The median only cares about the middle position, so it is **barely affected**.
+- The mode also works for categorical variables (e.g. the most common transport).
+- When the mean and median differ a lot, look for outliers.
+
+## Common mistakes
+- **Forgetting to sort before finding the median by hand.**
+- **Thinking the mean is always the "typical value".** Incomes, house prices and pocket money often have a few very large values; report the median instead.
+- **Finding the mode with `mode()` in R:** that function tells you the data *type*, not the mode.
+
+## Learning with AI (10–15 minutes)
+1. Ask an AI: *"Calculate the mean and median of: 120, 80, 150, 90, 1000, 130, 110."* (simulated numbers, not personal data)
+2. **Check:** recalculate in R with `mean()` and `median()`, and find the median by hand (sort, pick the middle).
+3. Ask the AI: *"Which number describes a typical student better? Why?"* Compare with the lesson.
+
+**Reflection:** Was the AI right? Chatbots sometimes make arithmetic mistakes, so always check with R.
+
+## In-class exercises
+
+*Data: `class_survey.csv` (simulated data)*
+
+1. Calculate the mean and median of `sleep_hours`.
+2. Calculate the mean and median of `study_hours`.
+3. Find the mode of `transport`.
+4. **By hand**, find the median of 6 numbers: 5, 7, 6, 9, 8, 10 (hint: even count). Check with `median()`.
+5. **Interpretation:** For `sleep_hours`, the mean and median are close. What does this suggest about outliers?
+6. **Draw on paper:** draw a number line from 0 to 10 and plot 5 numbers: 2, 3, 3, 4, 8. Mark the mean with a triangle (the balance point) and the median with a dashed line. If 8 becomes 18, where does the triangle move? Does the dashed line move?
+
+## Homework
+
+*Data: `ride_trips.csv` (simulated data)*
+
+1. Calculate the mean and median of `fare` (fare).
+2. Calculate the mean and median of `distance` (distance).
+3. Find the mode of `rating` (rating).
+4. What is the highest fare? How does it affect the mean?
+5. **Open question:** If you write about "how much a typical trip costs", would you choose the mean or the median? Why?
+
+## Quick quiz
+
+*5 questions, 5 minutes. No AI.*
+
+**Question 1.** The median of 3, 8, 5, 10, 4 is:
+
+- A. 8
+- B. 6
+- C. 5
+- D. 4
+
+**Question 2.** The mean of 2, 4, 9 is:
+
+- A. 9
+- B. 5
+- C. 4
+- D. 15
+
+**Question 3.** Which measure is least affected by outliers?
+
+- A. The mean
+- B. The maximum
+- C. The sum
+- D. The median
+
+**Question 4.** For the categorical variable 'transport to school', the right measure of centre is:
+
+- A. The mode
+- B. The standard deviation
+- C. The median
+- D. The mean
+
+**Question 5.** Pocket money: mean 149.5, median 130 (thousand VND). This suggests:
+
+- A. The data is wrong
+- B. A few very small values
+- C. The median is always smaller than the mean
+- D. A few very large values pull the mean up
+
+## Downloads
+
+- 🖥️ Lesson slides: [M01_L04_measures-of-centre.html](files/M01_L04_measures-of-centre.html)
+- 📜 R script: [M01_L04_measures-of-centre.R](files/M01_L04_measures-of-centre.R)
+- 📊 Data: [class_survey.csv](files/class_survey.csv) *(simulated data)*
+- 📊 Data: [ride_trips.csv](files/ride_trips.csv) *(simulated data)*
+
+*Tip: keep the CSV file in the same folder as the R script. Vietnamese versions of all files are on the [Vietnamese pages](../../m1/index.qmd).*
+
+## References
+
+- Jarboui, *Statistics course videos*, Unit 1: <https://b-jarboui.github.io/statistics-course-videos/>
+- Llaudet & Imai, *Data Analysis for Social Science*, Chapter 1.
