@@ -266,6 +266,59 @@ window.Quarto = {
 </li>
       </ul>
   </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">M2 Charts + R Markdown</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../en/m2/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">M2 Charts + R Markdown</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../en/m2/lesson-2-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 2.1: Charts for categorical variables</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../en/m2/lesson-2-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 2.2: Histograms and the shape of data</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../en/m2/lesson-2-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 2.3: Boxplots and comparing groups</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../en/m2/lesson-2-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 2.4: Scatter plots and line charts</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../en/m2/lesson-2-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 2.5: The grammar of ggplot2 and misleading charts</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../en/m2/lesson-2-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lesson 2.6: My first report with R Markdown</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
     </ul>
     </div>
 </nav>
@@ -365,6 +418,13 @@ window.Quarto = {
 <figcaption>Standard deviation: distances from the mean</figcaption>
 </figure>
 </div>
+<p><strong>Game: eye test.</strong> All four groups below have a mean of 7. Rank them from <strong>most even</strong> to <strong>most spread out</strong>, using only your eyes. After the lesson, check with <code>sd()</code> (In-class exercise 5).</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/M01_L05_thu-tai-mat.png" class="img-fluid figure-img"></p>
+<figcaption>Eye test</figcaption>
+</figure>
+</div>
 </section>
 <section id="r-practice-with-your-teacher" class="level2">
 <h2 class="anchored" data-anchor-id="r-practice-with-your-teacher">R practice with your teacher</h2>
@@ -382,6 +442,13 @@ window.Quarto = {
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="fu">sd</span>(survey<span class="sc">$</span>math_score)            <span class="co"># [1] 0.9893463</span></span>
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(survey<span class="sc">$</span>math_score)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>Interpretation:</strong> Math scores in the class are typically about 0.99 points from the mean (6.58). The middle 50% of students scored between 6 and about 7.06.</p>
+<p><strong>The ±1 standard deviation band:</strong> shade the area from (mean − SD) to (mean + SD): 27 of 40 students (67.5%) fall inside it. The standard deviation tells you how far “most” students are from the mean.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/M01_L05_khoang-1-sd.png" class="img-fluid figure-img"></p>
+<figcaption>The ±1 SD band</figcaption>
+</figure>
+</div>
 </section>
 <section id="key-ideas" class="level2">
 <h2 class="anchored" data-anchor-id="key-ideas">Key ideas</h2>
@@ -418,10 +485,17 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="in-class-exercises">In-class exercises</h2>
 <p><em>Data: <code>class_survey.csv</code> (simulated data)</em></p>
 <ol type="1">
-<li>Calculate the range, IQR and standard deviation of <code>sleep_hours</code>.</li>
-<li><strong>By hand</strong>, calculate the variance and standard deviation of 2, 4, 6 (the 5 steps in the lesson). Check with <code>var()</code> and <code>sd()</code>.</li>
-<li>Compare the spread of math scores between boys and girls: <code>tapply(survey$math_score, survey$gender, ___)</code> (use <code>sd</code>, then <code>IQR</code>).</li>
-<li><strong>Interpretation:</strong> Which group’s math scores are “more even”? Do both measures give the same answer?</li>
+<li><p>Calculate the range, IQR and standard deviation of <code>sleep_hours</code>.</p></li>
+<li><p><strong>By hand</strong>, calculate the variance and standard deviation of 2, 4, 6 (the 5 steps in the lesson). Check with <code>var()</code> and <code>sd()</code>.</p></li>
+<li><p>Compare the spread of math scores between boys and girls: <code>tapply(survey$math_score, survey$gender, ___)</code> (use <code>sd</code>, then <code>IQR</code>).</p></li>
+<li><p><strong>Interpretation:</strong> Which group’s math scores are “more even”? Do both measures give the same answer?</p></li>
+<li><p><strong>Check the “eye test” game:</strong> run the code below and rank the 4 groups by <code>sd()</code>. Was your ranking by eye right?</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>dev <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">3</span>, <span class="sc">-</span><span class="dv">2</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>group_a <span class="ot">&lt;-</span> <span class="dv">7</span> <span class="sc">+</span> dev <span class="sc">*</span> <span class="fl">0.75</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>group_b <span class="ot">&lt;-</span> <span class="dv">7</span> <span class="sc">+</span> dev <span class="sc">*</span> <span class="fl">0.25</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>group_c <span class="ot">&lt;-</span> <span class="dv">7</span> <span class="sc">+</span> dev <span class="sc">*</span> <span class="dv">1</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>group_d <span class="ot">&lt;-</span> <span class="dv">7</span> <span class="sc">+</span> dev <span class="sc">*</span> <span class="fl">0.5</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">sd</span>(group_a); <span class="fu">sd</span>(group_b); <span class="fu">sd</span>(group_c); <span class="fu">sd</span>(group_d)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 </ol>
 </section>
 <section id="homework" class="level2">
@@ -432,8 +506,8 @@ window.Quarto = {
 <li><p>Calculate the standard deviation and IQR at each market.</p></li>
 <li><p>Find the lowest and highest price at each market.</p></li>
 <li><p><strong>Picture it:</strong> plot both markets on the same axis:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">stripchart</span>(rice_price <span class="sc">~</span> market, <span class="at">data =</span> rice, <span class="at">method =</span> <span class="st">"stack"</span>, <span class="at">pch =</span> <span class="dv">19</span>,</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>           <span class="at">main =</span> <span class="st">"Rice prices at two markets"</span>, <span class="at">xlab =</span> <span class="st">"Thousand VND/kg"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">stripchart</span>(rice_price <span class="sc">~</span> market, <span class="at">data =</span> rice, <span class="at">method =</span> <span class="st">"stack"</span>, <span class="at">pch =</span> <span class="dv">19</span>,</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>           <span class="at">main =</span> <span class="st">"Rice prices at two markets"</span>, <span class="at">xlab =</span> <span class="st">"Thousand VND/kg"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Which market’s dots are more spread out?</p></li>
 <li><p><strong>Open question:</strong> You buy rice for the school kitchen and want <strong>stable</strong> prices to plan the budget. Which market do you choose? Explain with numbers.</p></li>
 </ol>

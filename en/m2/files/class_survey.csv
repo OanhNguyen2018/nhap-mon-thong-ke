@@ -1,0 +1,41 @@
+"student_id","gender","study_hours","math_score","sleep_hours","transport","pocket_money"
+"HS01","Female",3,6,8,"Bus",190
+"HS02","Female",1.5,6.75,6.5,"E-bike",120
+"HS03","Male",2.5,5.5,7,"Parent drop-off",80
+"HS04","Female",2.5,7,6,"Bus",190
+"HS05","Male",2,5.5,8,"E-bike",80
+"HS06","Female",0.5,6.25,7.5,"Parent drop-off",150
+"HS07","Male",2,7,5.5,"Bicycle",170
+"HS08","Female",1.5,5.5,8,"Bicycle",150
+"HS09","Male",2.5,7.5,6,"E-bike",100
+"HS10","Male",2,6.75,6,"E-bike",160
+"HS11","Female",2,5.25,6,"Bicycle",110
+"HS12","Female",2,6,6,"E-bike",160
+"HS13","Female",2.5,5.75,6.5,"Bus",160
+"HS14","Male",2.5,7.25,7.5,"E-bike",180
+"HS15","Female",0.5,4.25,6.5,"E-bike",90
+"HS16","Female",3.5,7.5,7,"Bus",180
+"HS17","Male",3,6,7,"Parent drop-off",1000
+"HS18","Female",2.5,5.75,8,"Parent drop-off",130
+"HS19","Female",2,6.5,9,"Bicycle",110
+"HS20","Female",3,6.25,6,"Parent drop-off",140
+"HS21","Female",2,6.25,8.5,"Parent drop-off",100
+"HS22","Male",2.5,7,8.5,"Parent drop-off",130
+"HS23","Female",1,5.25,7,"Bus",90
+"HS24","Male",4,7.75,7.5,"Bicycle",60
+"HS25","Female",2.5,5,5.5,"E-bike",170
+"HS26","Male",4,7.75,7.5,"Bicycle",60
+"HS27","Male",4,6.25,6.5,"Bus",100
+"HS28","Female",2.5,8,7,"Bicycle",100
+"HS29","Female",3,6.25,7.5,"Bus",130
+"HS30","Female",4,8.25,8,"E-bike",90
+"HS31","Male",2,6.75,7,"E-bike",130
+"HS32","Male",2.5,6.75,9,"Bus",200
+"HS33","Female",2.5,8,7.5,"Bicycle",50
+"HS34","Male",3,6.25,7,"E-bike",60
+"HS35","Male",2.5,7.25,7.5,"Bicycle",150
+"HS36","Female",3.5,6.75,7,"E-bike",180
+"HS37","Female",3,9.25,6,"Parent drop-off",190
+"HS38","Female",1.5,6.5,7.5,"Parent drop-off",60
+"HS39","Female",3,6.75,8,"Bus",120
+"HS40","Female",2,7,7.5,"Bus",160

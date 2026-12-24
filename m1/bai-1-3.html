@@ -281,6 +281,42 @@ window.Quarto = {
  <span class="menu-text">M2 Biểu đồ + R Markdown</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m2/bai-2-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bài 2.1: Biểu đồ cho biến định tính</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m2/bai-2-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bài 2.2: Biểu đồ tần số (histogram) và hình dạng dữ liệu</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m2/bai-2-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bài 2.3: Biểu đồ hộp (boxplot) và so sánh nhóm</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m2/bai-2-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bài 2.4: Biểu đồ phân tán và biểu đồ đường</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m2/bai-2-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bài 2.5: Ngữ pháp ggplot2 và biểu đồ gây hiểu lầm</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m2/bai-2-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bài 2.6: Báo cáo đầu tiên với R Markdown</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -491,6 +527,13 @@ window.Quarto = {
 <p>Nhưng “12 bạn” là nhiều hay ít? Còn tuỳ lớp có bao nhiêu bạn. Vì vậy ta chia cho tổng số:</p>
 <p><span class="math display">\[\text{tần suất} = \frac{\text{tần số của nhóm}}{\text{tổng số đơn vị quan sát}}\]</span></p>
 <p>Nhân với 100 ta được <strong>phần trăm</strong>. Tổng các tần suất luôn bằng 1 (hay 100%).</p>
+<p><strong>Biểu đồ ô vuông:</strong> vẽ 100 ô, mỗi ô là 1%. Ví dụ với 60 chuyến xe công nghệ (dùng ở bài tập về nhà): 50% trả bằng ví điện tử, 40% tiền mặt, 10% thẻ ngân hàng. Đếm ô là biết phần trăm!</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/M01_L03_bieu-do-o-vuong.png" class="img-fluid figure-img"></p>
+<figcaption>Biểu đồ ô vuông</figcaption>
+</figure>
+</div>
 </section>
 <section id="thực-hành-r-cùng-giảng-viên" class="level2">
 <h2 class="anchored" data-anchor-id="thực-hành-r-cùng-giảng-viên">Thực hành R cùng giảng viên</h2>
@@ -514,6 +557,14 @@ window.Quarto = {
 </figure>
 </div>
 <p><strong>Diễn giải:</strong> Xe máy điện phổ biến nhất: 12/40 bạn, tức 30%. Điều này có nghĩa là cứ 10 bạn thì khoảng 3 bạn đi xe máy điện.</p>
+<p><strong>Bảng hai chiều tô màu:</strong> thay vì đọc từng con số, ta tô màu ô: ô càng đậm, càng nhiều bạn. Mắt nhìn ra ngay ô nổi bật nhất.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/M01_L03_bang-mau.png" class="img-fluid figure-img"></p>
+<figcaption>Bảng hai chiều tô màu</figcaption>
+</figure>
+</div>
+<p><strong>Kiểm tra lời đoán ở Bài 1.1:</strong> lớp có <strong>9</strong> bạn đi xe đạp. Em đoán gần đúng không?</p>
 </section>
 <section id="ý-chính" class="level2">
 <h2 class="anchored" data-anchor-id="ý-chính">Ý chính</h2>

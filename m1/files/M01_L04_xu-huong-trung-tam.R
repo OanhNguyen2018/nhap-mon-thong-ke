@@ -39,6 +39,16 @@ pocket_no_outlier <- survey$tien_tieu_vat[survey$tien_tieu_vat < 1000]
 mean(pocket_no_outlier)     # [1] 127.6923
 median(pocket_no_outlier)   # [1] 130
 
+# 5b. Thử nghiệm: đổi tiền của HS17, xem trung bình "chạy" đi đâu ----
+pocket <- survey$tien_tieu_vat   # tạo một bản sao để thử, không sửa dữ liệu gốc
+pocket[17] <- 200
+mean(pocket); median(pocket)     # [1] 129.5   [1] 130
+pocket[17] <- 500
+mean(pocket); median(pocket)     # [1] 137     [1] 130
+pocket[17] <- 1000
+mean(pocket); median(pocket)     # [1] 149.5   [1] 130
+# Trung bình tăng dần theo HS17, trung vị đứng yên ở 130.
+
 # 6. Diễn giải ----
 # Một bạn có 1.000 nghìn đồng kéo số trung bình lên gần 22 nghìn,
 # còn trung vị không đổi. Khi có giá trị ngoại lai, trung vị mô tả "bạn điển hình" tốt hơn.

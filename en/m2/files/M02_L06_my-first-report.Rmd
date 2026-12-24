@@ -1,0 +1,60 @@
+---
+title: "Hà Nội weather 2024–2025"
+author: "Your name"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+# Setup chunk: include=FALSE means it runs but doesn't show in the report
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+library(ggplot2)
+weather <- read.csv("hanoi_weather.csv")
+```
+
+## Introduction
+
+This report describes the monthly temperature and rainfall in Hà Nội in 2024 and 2025.
+The data are **simulated**, close to Hà Nội's climate.
+
+## Data
+
+```{r}
+# A quick look at the first 6 rows
+head(weather)
+```
+
+The data set has `r nrow(weather)` months and `r ncol(weather)` variables.
+
+## Temperature
+
+```{r}
+summary(weather$temperature)
+```
+
+The mean temperature over the two years is **`r round(mean(weather$temperature), 1)` °C**.
+
+```{r temperature, fig.width=7, fig.height=4}
+ggplot(weather, aes(x = month, y = temperature, colour = factor(year))) +
+  geom_line(linewidth = 1.2) +
+  geom_point(size = 2.5) +
+  scale_x_continuous(breaks = 1:12) +
+  scale_colour_manual(values = c("2024" = "#1C9C8C", "2025" = "#F08A24")) +
+  labs(title = "Mean monthly temperature",
+       x = "Month", y = "Temperature (°C)", colour = "Year") +
+  theme_minimal(base_size = 13)
+```
+
+## Rainfall by season
+
+```{r rainfall, fig.width=7, fig.height=4}
+ggplot(weather, aes(x = season, y = rainfall, fill = season)) +
+  geom_boxplot(show.legend = FALSE, alpha = 0.7) +
+  labs(title = "Monthly rainfall by season", x = "Season", y = "Rainfall (mm)") +
+  theme_minimal(base_size = 13)
+```
+
+## Conclusion
+
+Hà Nội is hottest around June–August and has the most rain in summer and autumn.
+This means that for outdoor activities, spring and late autumn are usually more pleasant.

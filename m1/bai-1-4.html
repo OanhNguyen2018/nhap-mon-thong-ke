@@ -281,6 +281,42 @@ window.Quarto = {
  <span class="menu-text">M2 Biểu đồ + R Markdown</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m2/bai-2-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bài 2.1: Biểu đồ cho biến định tính</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m2/bai-2-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bài 2.2: Biểu đồ tần số (histogram) và hình dạng dữ liệu</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m2/bai-2-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bài 2.3: Biểu đồ hộp (boxplot) và so sánh nhóm</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m2/bai-2-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bài 2.4: Biểu đồ phân tán và biểu đồ đường</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m2/bai-2-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bài 2.5: Ngữ pháp ggplot2 và biểu đồ gây hiểu lầm</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m2/bai-2-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bài 2.6: Báo cáo đầu tiên với R Markdown</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -527,6 +563,16 @@ window.Quarto = {
 </div>
 <p>Bỏ bạn HS17 ra: trung bình còn <strong>127,7</strong>, trung vị vẫn là <strong>130</strong>.</p>
 <p><strong>Diễn giải:</strong> Chỉ một bạn có 1.000 nghìn đồng đã kéo số trung bình lên thêm gần 22 nghìn. Điều này có nghĩa là khi có giá trị ngoại lai, trung vị mô tả “bạn điển hình” tốt hơn.</p>
+<p><strong>Thí nghiệm: xem trung bình “chạy”.</strong> Giả sử tiền của HS17 tăng dần: 200, rồi 500, rồi 1.000 nghìn đồng. Trung bình chạy theo (129,5 → 137 → 149,5), còn trung vị đứng yên ở 130.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/M01_L04_trung-binh-chay.png" class="img-fluid figure-img"></p>
+<figcaption>Xem số trung bình chạy đi đâu</figcaption>
+</figure>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>pocket <span class="ot">&lt;-</span> survey<span class="sc">$</span>tien_tieu_vat   <span class="co"># bản sao để thử</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>pocket[<span class="dv">17</span>] <span class="ot">&lt;-</span> <span class="dv">500</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(pocket); <span class="fu">median</span>(pocket)     <span class="co"># [1] 137   [1] 130</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="ý-chính" class="level2">
 <h2 class="anchored" data-anchor-id="ý-chính">Ý chính</h2>

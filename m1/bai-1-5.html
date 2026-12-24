@@ -281,6 +281,42 @@ window.Quarto = {
  <span class="menu-text">M2 Biểu đồ + R Markdown</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m2/bai-2-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bài 2.1: Biểu đồ cho biến định tính</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m2/bai-2-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bài 2.2: Biểu đồ tần số (histogram) và hình dạng dữ liệu</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m2/bai-2-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bài 2.3: Biểu đồ hộp (boxplot) và so sánh nhóm</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m2/bai-2-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bài 2.4: Biểu đồ phân tán và biểu đồ đường</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m2/bai-2-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bài 2.5: Ngữ pháp ggplot2 và biểu đồ gây hiểu lầm</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../m2/bai-2-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bài 2.6: Báo cáo đầu tiên với R Markdown</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -518,6 +554,13 @@ window.Quarto = {
 <figcaption>Độ lệch chuẩn: khoảng cách đến trung bình</figcaption>
 </figure>
 </div>
+<p><strong>Trò chơi: thử tài mắt.</strong> Bốn nhóm dưới đây đều có trung bình 7. Hãy xếp chúng từ <strong>đồng đều nhất</strong> đến <strong>phân tán nhất</strong> chỉ bằng mắt. Sau bài học, em sẽ kiểm tra bằng <code>sd()</code> (Bài tập trên lớp, câu 5).</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/M01_L05_thu-tai-mat.png" class="img-fluid figure-img"></p>
+<figcaption>Thử tài mắt</figcaption>
+</figure>
+</div>
 </section>
 <section id="thực-hành-r-cùng-giảng-viên" class="level2">
 <h2 class="anchored" data-anchor-id="thực-hành-r-cùng-giảng-viên">Thực hành R cùng giảng viên</h2>
@@ -535,6 +578,13 @@ window.Quarto = {
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="fu">sd</span>(survey<span class="sc">$</span>diem_toan)            <span class="co"># [1] 0.9893463</span></span>
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(survey<span class="sc">$</span>diem_toan)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>Diễn giải:</strong> Điểm Toán của lớp thường cách trung bình (6,58) khoảng 0,99 điểm. 50% bạn ở giữa có điểm từ 6 đến khoảng 7,06.</p>
+<p><strong>Khoảng ±1 độ lệch chuẩn:</strong> tô màu vùng từ (trung bình − SD) đến (trung bình + SD): 27 trên 40 bạn (67,5%) nằm trong vùng này. Độ lệch chuẩn cho biết “phần lớn” các bạn cách trung bình bao xa.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/M01_L05_khoang-1-sd.png" class="img-fluid figure-img"></p>
+<figcaption>Khoảng ±1 độ lệch chuẩn</figcaption>
+</figure>
+</div>
 </section>
 <section id="ý-chính" class="level2">
 <h2 class="anchored" data-anchor-id="ý-chính">Ý chính</h2>
@@ -571,10 +621,17 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="bài-tập-trên-lớp">Bài tập trên lớp</h2>
 <p><em>Dữ liệu: <code>class_survey.csv</code> (dữ liệu giả lập)</em></p>
 <ol type="1">
-<li>Tính khoảng biến thiên, IQR và độ lệch chuẩn của <code>gio_ngu</code>.</li>
-<li><strong>Tính tay</strong> phương sai và độ lệch chuẩn của 2, 4, 6 (theo 5 bước trong bài). Kiểm tra bằng <code>var()</code> và <code>sd()</code>.</li>
-<li>So sánh độ phân tán điểm Toán giữa nam và nữ: <code>tapply(survey$diem_toan, survey$gioi_tinh, ___)</code> (dùng <code>sd</code>, rồi <code>IQR</code>).</li>
-<li><strong>Diễn giải:</strong> Nhóm nào có điểm Toán “đồng đều” hơn? Hai số đo có cho cùng kết luận không?</li>
+<li><p>Tính khoảng biến thiên, IQR và độ lệch chuẩn của <code>gio_ngu</code>.</p></li>
+<li><p><strong>Tính tay</strong> phương sai và độ lệch chuẩn của 2, 4, 6 (theo 5 bước trong bài). Kiểm tra bằng <code>var()</code> và <code>sd()</code>.</p></li>
+<li><p>So sánh độ phân tán điểm Toán giữa nam và nữ: <code>tapply(survey$diem_toan, survey$gioi_tinh, ___)</code> (dùng <code>sd</code>, rồi <code>IQR</code>).</p></li>
+<li><p><strong>Diễn giải:</strong> Nhóm nào có điểm Toán “đồng đều” hơn? Hai số đo có cho cùng kết luận không?</p></li>
+<li><p><strong>Kiểm tra trò chơi “thử tài mắt”:</strong> chạy code dưới đây và xếp 4 nhóm theo <code>sd()</code>. Em xếp bằng mắt có đúng không?</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>dev <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">3</span>, <span class="sc">-</span><span class="dv">2</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>group_a <span class="ot">&lt;-</span> <span class="dv">7</span> <span class="sc">+</span> dev <span class="sc">*</span> <span class="fl">0.75</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>group_b <span class="ot">&lt;-</span> <span class="dv">7</span> <span class="sc">+</span> dev <span class="sc">*</span> <span class="fl">0.25</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>group_c <span class="ot">&lt;-</span> <span class="dv">7</span> <span class="sc">+</span> dev <span class="sc">*</span> <span class="dv">1</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>group_d <span class="ot">&lt;-</span> <span class="dv">7</span> <span class="sc">+</span> dev <span class="sc">*</span> <span class="fl">0.5</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">sd</span>(group_a); <span class="fu">sd</span>(group_b); <span class="fu">sd</span>(group_c); <span class="fu">sd</span>(group_d)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 </ol>
 </section>
 <section id="bài-tập-về-nhà" class="level2">
@@ -585,8 +642,8 @@ window.Quarto = {
 <li><p>Tính độ lệch chuẩn và IQR ở mỗi chợ.</p></li>
 <li><p>Tìm giá thấp nhất và cao nhất ở mỗi chợ.</p></li>
 <li><p><strong>Hình dung:</strong> vẽ giá gạo của hai chợ trên cùng một trục:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">stripchart</span>(gia_gao <span class="sc">~</span> cho, <span class="at">data =</span> rice, <span class="at">method =</span> <span class="st">"stack"</span>, <span class="at">pch =</span> <span class="dv">19</span>,</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>           <span class="at">main =</span> <span class="st">"Giá gạo ở hai chợ"</span>, <span class="at">xlab =</span> <span class="st">"Nghìn đồng/kg"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">stripchart</span>(gia_gao <span class="sc">~</span> cho, <span class="at">data =</span> rice, <span class="at">method =</span> <span class="st">"stack"</span>, <span class="at">pch =</span> <span class="dv">19</span>,</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>           <span class="at">main =</span> <span class="st">"Giá gạo ở hai chợ"</span>, <span class="at">xlab =</span> <span class="st">"Nghìn đồng/kg"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Chấm của chợ nào “tản ra” rộng hơn?</p></li>
 <li><p><strong>Câu hỏi mở:</strong> Em là người mua gạo cho bếp ăn của trường và muốn giá <strong>ổn định</strong> để lập ngân sách. Em chọn chợ nào? Giải thích bằng con số.</p></li>
 </ol>

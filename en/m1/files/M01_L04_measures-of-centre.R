@@ -39,6 +39,16 @@ pocket_no_outlier <- survey$pocket_money[survey$pocket_money < 1000]
 mean(pocket_no_outlier)     # [1] 127.6923
 median(pocket_no_outlier)   # [1] 130
 
+# 5b. Experiment: change HS17's money and watch where the mean "moves" ----
+pocket <- survey$pocket_money   # a copy to play with; the original data stays the same
+pocket[17] <- 200
+mean(pocket); median(pocket)    # [1] 129.5   [1] 130
+pocket[17] <- 500
+mean(pocket); median(pocket)    # [1] 137     [1] 130
+pocket[17] <- 1000
+mean(pocket); median(pocket)    # [1] 149.5   [1] 130
+# The mean grows with HS17's money; the median stays at 130.
+
 # 6. Interpretation ----
 # One student with 1,000 thousand VND pulls the mean up by almost 22 thousand,
 # while the median stays the same. With an outlier, the median describes the

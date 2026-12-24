@@ -37,6 +37,17 @@ sqrt(var(survey$math_score))     # same as sd: the SD is the square root of the 
 # 5. Quick summary with summary() ----
 summary(survey$math_score)
 
+# 5b. Picture it: the band of ±1 standard deviation around the mean ----
+m <- mean(survey$math_score)
+s <- sd(survey$math_score)
+c(m - s, m + s)     # [1] 5.591904 7.570596
+# Count the students inside the band (& means "and")
+sum(survey$math_score >= m - s & survey$math_score <= m + s)   # [1] 27
+hist(survey$math_score, breaks = seq(4, 9.5, 0.5), col = "lightblue",
+     main = "Math scores and the ±1 SD band", xlab = "Math score", ylab = "Number of students")
+abline(v = m, col = "orange", lwd = 3)                         # mean
+abline(v = c(m - s, m + s), col = "navy", lwd = 3, lty = 2)    # mean ± 1 SD
+
 # 6. Interpretation ----
 # Math scores in the class are typically about 0.99 points from the mean (6.58).
 # The middle 50% of students scored between 6 and about 7.06 (7.0625).
