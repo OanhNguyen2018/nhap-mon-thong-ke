@@ -1,0 +1,151 @@
+---
+title: "Bài 2.3: Biểu đồ hộp (boxplot) và so sánh nhóm"
+---
+
+*Thời lượng: 45 phút (THPT) · Script: `M02_L03_bieu-do-hop.R` · Dữ liệu: `class_survey.csv` (dữ liệu giả lập)*
+
+## Mục tiêu bài học
+- **Đọc** biểu đồ hộp (boxplot): năm con số tóm tắt.
+- **Tìm** giá trị ngoại lai bằng quy tắc 1,5 × IQR.
+- **So sánh** một biến định lượng giữa các nhóm.
+
+## Tình huống mở đầu
+Điểm Toán của nam và nữ khác nhau thế nào? Hai histogram đặt cạnh nhau khá rối. Biểu đồ hộp gói cả nhóm vào **một cái hộp** nhỏ gọn, dễ đặt cạnh nhau.
+
+## Trực giác trước, công thức sau
+Biểu đồ hộp là "bản tóm tắt" của các chấm dữ liệu:
+
+![Đọc biểu đồ hộp](images/M02_L03_doc-bieu-do-hop.png)
+
+- **Hộp** đi từ Q1 đến Q3: chứa **50% học sinh ở giữa**. Độ dài hộp = IQR.
+- **Vạch trong hộp** là trung vị.
+- **Râu** kéo dài tới giá trị xa nhất **không phải** ngoại lai.
+- **Chấm riêng** là giá trị ngoại lai.
+
+Ngoại lai được xác định bằng "hàng rào":
+
+$$\text{hàng rào dưới} = Q_1 - 1{,}5 \times IQR, \qquad \text{hàng rào trên} = Q_3 + 1{,}5 \times IQR$$
+
+![Quy tắc 1,5 × IQR](images/M02_L03_hang-rao-ngoai-lai.png)
+
+## Thực hành R cùng giảng viên
+```r
+library(ggplot2)
+survey <- read.csv("class_survey.csv")
+
+quantile(survey$diem_toan)     # 4.25  6.00  6.625  7.0625  9.25
+q1 <- quantile(survey$diem_toan, 0.25)
+q3 <- quantile(survey$diem_toan, 0.75)
+iqr <- q3 - q1                 # 1.0625
+q1 - 1.5 * iqr                 # 4.40625
+q3 + 1.5 * iqr                 # 8.65625  -> 4,25 và 9,25 là ngoại lai
+
+# Bước 1: một hộp
+ggplot(survey, aes(x = diem_toan)) + geom_boxplot()
+# Bước 2: so sánh hai nhóm
+ggplot(survey, aes(x = gioi_tinh, y = diem_toan)) + geom_boxplot()
+# Bước 3: tô màu theo nhóm   -> aes(fill = gioi_tinh), scale_fill_manual(...)
+# Bước 4: rắc thêm từng chấm -> + geom_jitter(width = 0.1)
+# Bước 5: tiêu đề + giao diện
+```
+
+![Năm bước vẽ biểu đồ hộp](images/M02_L03_cac-buoc.png)
+
+*(Ở bước 1, trục dọc không có ý nghĩa: chỉ có một hộp.)*
+
+**Diễn giải:** Trung vị điểm Toán của nam (6,75) cao hơn nữ (6,25) một chút, nhưng hộp và râu của nữ dài hơn: điểm của nữ **phân tán hơn**. Cả hai điểm 4,25 và 9,25 đều là của bạn nữ. Trong hộp riêng của nữ, chỉ 9,25 là ngoại lai: hộp của nữ rộng hơn nên hàng rào xa hơn.
+
+### Ngoại lai rất rõ: tiền tiêu vặt
+![Tiền tiêu vặt: ngoại lai](images/M02_L03_r07.png)
+
+Q1 = 97,5; Q3 = 162,5; IQR = 65 → hàng rào trên = 162,5 + 97,5 = **260**. Bạn HS17 (1.000 nghìn) vượt xa hàng rào.
+
+## Ý chính
+- Boxplot = 5 con số: nhỏ nhất, Q1, trung vị, Q3, lớn nhất (không tính ngoại lai).
+- Hộp = 50% ở giữa; hộp dài = dữ liệu phân tán.
+- Ngoại lai: cách hộp hơn 1,5 × IQR.
+- Boxplot rất hợp để **so sánh nhiều nhóm**; rắc thêm chấm để không "giấu" dữ liệu.
+
+## Lỗi hay gặp
+- **Nghĩ hộp chứa một nửa số giá trị *nhỏ*:** hộp chứa 50% ở **giữa**.
+- **Nghĩ ngoại lai là "sai":** ngoại lai có thể là thật (một bạn được nhiều tiền tiêu vặt). Cần kiểm tra, không tự xoá.
+- **Thấy Q3 hơi khác giữa `boxplot()` và `quantile()`:** hai cách tính hơi khác nhau với dữ liệu nhỏ (7,125 và 7,0625). Cả hai đều đúng.
+
+## AI cùng học (10–15 phút)
+1. Hỏi AI: *"Với dữ liệu 3, 5, 6, 8, 12, 30 thì 30 có phải giá trị ngoại lai không? Giải thích theo quy tắc 1,5 × IQR."*
+2. **Kiểm tra:** tính bằng R: `x <- c(3, 5, 6, 8, 12, 30); quantile(x); IQR(x)`, rồi tự tính hàng rào trên.
+3. So sánh: AI có dùng cùng cách tính tứ phân vị với R không?
+
+**Câu hỏi suy ngẫm:** Nếu AI và R cho Q1, Q3 hơi khác nhau, kết luận về ngoại lai có thay đổi không?
+
+## Bài tập trên lớp
+
+*Dữ liệu: `class_survey.csv` (dữ liệu giả lập)*
+
+1. Tính `quantile(survey$gio_ngu)`, rồi tính hai hàng rào. Có bạn nào ngủ "ngoại lai" không?
+2. Vẽ boxplot `gio_tu_hoc` theo `gioi_tinh`, tô màu, rắc chấm. Nhóm nào có trung vị cao hơn?
+3. Vẽ boxplot `diem_toan` theo `phuong_tien` (4 hộp). Nhóm nào có trung vị cao nhất?
+4. **Vẽ trên giấy:** với 5 số 3, 5, 6, 8, 12, tìm Q1, trung vị, Q3 (dùng `quantile()` để kiểm tra) và vẽ boxplot trên trục số.
+
+## Bài tập về nhà
+
+*Dữ liệu: `rice_prices.csv`, `ride_trips.csv` (dữ liệu giả lập)*
+
+1. Vẽ boxplot `gia_gao` theo `cho`, tô màu, rắc chấm. Chợ nào giá ổn định hơn? Nhìn vào phần nào của hộp để trả lời?
+2. Vẽ boxplot `gia_cuoc` theo `loai_xe`. So sánh trung vị hai loại xe.
+3. Biểu đồ của câu 2 có giá trị ngoại lai không? Đó là chuyến nào? (gợi ý: `trips[trips$gia_cuoc == ___, ]`)
+4. **Câu hỏi mở:** Có nên xoá chuyến ngoại lai đó khỏi dữ liệu không? Vì sao?
+
+## Kiểm tra nhanh
+
+*5 câu, 5 phút. Không dùng AI.*
+
+**Câu 1.** Vạch ở giữa hộp của boxplot là:
+
+- A. Mốt
+- B. Trung vị
+- C. Q3
+- D. Trung bình
+
+**Câu 2.** Hộp của boxplot chứa:
+
+- A. 50% giá trị ở giữa
+- B. Chỉ ngoại lai
+- C. 50% giá trị nhỏ nhất
+- D. Tất cả giá trị
+
+**Câu 3.** Q1 = 10, Q3 = 20. Hàng rào trên là:
+
+- A. 40
+- B. 25
+- C. 35
+- D. 30
+
+**Câu 4.** Hai nhóm có trung vị gần bằng nhau, nhưng hộp nhóm B dài gấp đôi. Nghĩa là:
+
+- A. Nhóm B có ngoại lai
+- B. Nhóm B có trung bình cao hơn
+- C. Dữ liệu nhóm B phân tán hơn
+- D. Nhóm B có ít người hơn
+
+**Câu 5.** Thấy một giá trị ngoại lai, việc nên làm đầu tiên là:
+
+- A. Kiểm tra xem nó có thật không
+- B. Xoá ngay
+- C. Bỏ cả biến
+- D. Đổi thành trung bình
+
+## Tải về
+
+- 🖥️ Slide bài giảng: [M02_L03_bieu-do-hop.html](files/M02_L03_bieu-do-hop.html)
+- 📜 Script R: [M02_L03_bieu-do-hop.R](files/M02_L03_bieu-do-hop.R)
+- 📊 Dữ liệu: [class_survey.csv](files/class_survey.csv) *(dữ liệu giả lập)*
+- 📊 Dữ liệu: [rice_prices.csv](files/rice_prices.csv) *(dữ liệu giả lập)*
+- 📊 Dữ liệu: [ride_trips.csv](files/ride_trips.csv) *(dữ liệu giả lập)*
+
+*Mẹo: để file CSV cùng thư mục với script R hoặc file .Rmd.*
+
+## Tham khảo
+
+- Jarboui, *Statistics course videos*, Unit 2: <https://b-jarboui.github.io/statistics-course-videos/>
+- ggplot2: <https://ggplot2.tidyverse.org>

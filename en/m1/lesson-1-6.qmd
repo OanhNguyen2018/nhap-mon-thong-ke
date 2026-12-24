@@ -44,6 +44,10 @@ tapply(survey$math_score, survey$gender, sd)     # Female 1.120, Male 0.726
 **Sample description:**
 > Class 10A has 40 students, 62.5% of them girls. On average, each student studies about 2.5 hours a day (standard deviation 0.85 hours). The mean math scores of boys (6.75) and girls (6.48) are close, but girls' scores are more spread out (standard deviation 1.12 vs 0.73).
 
+**Example product: "Portrait of class 10A".** An infographic page with a few big numbers, icons and small charts. Your group's project can look like this, on A3 paper or on a computer.
+
+![Portrait of class 10A](images/M01_L06_chan-dung-lop.png)
+
 ## Mini project (groups of 3–4, 20 minutes)
 Use `class_survey.csv` (or your own class survey, **without real names**):
 

@@ -1,0 +1,157 @@
+---
+title: "Lesson 2.6: My first report with R Markdown"
+engine: markdown
+---
+
+*Length: 45 minutes (high school) · File: `M02_L06_my-first-report.Rmd` · Data: `hanoi_weather.csv` (simulated data)*
+
+## Learning goals
+- **Explain** the three parts of an R Markdown file: header, text, code chunks.
+- **Create and knit** an HTML report with text, numbers and charts.
+- **Insert** numbers calculated in R into a sentence.
+
+## Opening question
+So far, code is in one place, charts in another, and explanations somewhere else. If the data changes, you must redo everything. **R Markdown** puts text, code and results into **one file**: click one button and you get a new report.
+
+## Intuition first, formula later
+R Markdown is like a **recipe**: you write the introduction and steps (code); when you click **Knit**, R "cooks" and serves the finished dish (an HTML report).
+
+![R Markdown: text + code → report](images/M02_L06_cong-thuc-rmarkdown.png)
+
+An `.Rmd` file has three parts:
+
+1. **The header (YAML)** between two `---` lines: title, author, date, report type.
+2. **Text** written in Markdown: `## Heading`, `**bold**`, `*italic*`, `- bullet`.
+3. **Code chunks** between ```` ```{r} ```` and ```` ``` ````: R runs them and puts the results into the report.
+
+## R practice with your teacher
+1. In RStudio: **File › New File › R Markdown…** (the first time, RStudio may ask to install packages: click **Yes**).
+2. Or open the sample file `M02_L06_my-first-report.Rmd` (keep `hanoi_weather.csv` in the same folder).
+3. Click **Knit** (the ball-of-yarn icon) → the HTML report opens.
+
+The header of the sample file:
+
+```yaml
+---
+title: "Hà Nội weather 2024–2025"
+author: "Your name"
+output: html_document
+---
+```
+
+A code chunk that draws a chart:
+
+````markdown
+```{r temperature, fig.width=7, fig.height=4}
+ggplot(weather, aes(x = month, y = temperature, colour = factor(year))) +
+  geom_line(linewidth = 1.2) +
+  geom_point(size = 2.5) +
+  labs(x = "Month", y = "Temperature (°C)", colour = "Year") +
+  theme_minimal(base_size = 13)
+```
+````
+
+**Numbers inside sentences (inline code):** write `` `r round(mean(weather$temperature), 1)` `` in a sentence; when knitted it becomes **23.9**. If the data changes, the number updates by itself.
+
+![A chart in the report](images/M02_L04_r08.png)
+
+### Useful chunk options
+| Option | Meaning |
+|---|---|
+| `echo = FALSE` | hide the code, show only the results |
+| `include = FALSE` | run it but show nothing (for setup chunks) |
+| `message = FALSE, warning = FALSE` | hide messages |
+| `fig.width = 7, fig.height = 4` | chart size |
+
+## Key ideas
+- `.Rmd` = header (YAML) + text (Markdown) + code chunks (R).
+- **Knit** runs all the code from the top and creates an HTML report.
+- Inline code `` `r ...` `` puts numbers into sentences.
+- From now on, homework is handed in as an `.Rmd` file + its HTML file.
+
+## Common mistakes
+- **Knit says "object not found" even though running line by line works:** when knitting, R starts **from the top, in a fresh session**. Everything (including `library()` and `read.csv()`) must be in the file.
+- **The CSV file can't be found:** keep the `.Rmd` file and the CSV file **in the same folder**.
+- **Missing `---` or the three backticks that close a chunk:** the report breaks.
+
+## Learning with AI (10–15 minutes)
+1. Knit the sample file. Delete the `library(ggplot2)` line on purpose and knit again; paste the error into an AI and ask why.
+2. **Check:** fix it as the AI says. Does it knit now?
+3. Ask the AI to write a 3-sentence "Conclusion" from the report. **Check every number** against the report.
+
+**Reflection:** Why does an R Markdown report help you catch an AI that makes up numbers?
+
+## Mini project (homework)
+Open `M02_L06_homework.Rmd`, fill in the blanks, draw 4 charts about ride-hailing trips, write a conclusion and knit it to HTML.
+
+## In-class exercises
+
+*File: `M02_L06_my-first-report.Rmd`, data `hanoi_weather.csv` (simulated data)*
+
+1. Open the sample file, change `author` to your name, click **Knit**. How many charts does the report have?
+2. Add a new section `## Rainfall by month` with a code chunk that draws a line chart of `rainfall` by `month`.
+3. Add a sentence with inline code giving the largest rainfall: `` `r max(weather$rainfall)` `` mm.
+4. Set the temperature chart chunk to `echo = FALSE`. Knit again: what changes?
+
+## Homework
+
+*File: `M02_L06_homework.Rmd`, data `ride_trips.csv` (simulated data)*
+
+1. Fill in the `___` blanks in the template and complete 4 charts: bar (payment), histogram (fare), boxplot (fare by vehicle), scatter (distance – fare).
+2. Under each chart, write 1–2 sentences of interpretation.
+3. Write a 3–4 sentence conclusion with at least 2 numbers using inline code.
+4. Knit to HTML. Hand in both the `.Rmd` file and the `.html` file.
+
+## Quick quiz
+
+*5 questions, 5 minutes. No AI.*
+
+**Question 1.** The header (YAML) of an .Rmd file sits between:
+
+- A. Two ## signs
+- B. Two ``` signs
+- C. Two --- lines
+- D. Two ** signs
+
+**Question 2.** Clicking Knit will:
+
+- A. Only save the file
+- B. Run all the code from the top and create a report
+- C. Install ggplot2
+- D. Delete the charts
+
+**Question 3.** Which chunk option hides the code but still shows the results?
+
+- A. include = FALSE
+- B. eval = FALSE
+- C. echo = FALSE
+- D. fig.width = 7
+
+**Question 4.** Knit says 'could not find function ggplot'. The most common reason:
+
+- A. The computer is slow
+- B. library(ggplot2) is missing from the file
+- C. The title is wrong
+- D. The data is too big
+
+**Question 5.** The main benefit of inline code `` `r mean(x)` `` is:
+
+- A. Bolder text
+- B. It hides code
+- C. Numbers update by themselves when the data changes
+- D. It draws charts
+
+## Downloads
+
+- 🖥️ Lesson slides: [M02_L06_my-first-report.html](files/M02_L06_my-first-report.html)
+- 📝 R Markdown file: [M02_L06_my-first-report.Rmd](files/M02_L06_my-first-report.Rmd)
+- 📝 R Markdown file: [M02_L06_homework.Rmd](files/M02_L06_homework.Rmd)
+- 📊 Data: [hanoi_weather.csv](files/hanoi_weather.csv) *(simulated data)*
+- 📊 Data: [ride_trips.csv](files/ride_trips.csv) *(simulated data)*
+
+*Tip: keep the CSV file in the same folder as the R script or .Rmd file.*
+
+## References
+
+- Jarboui, *Statistics course videos*, Unit 2: <https://b-jarboui.github.io/statistics-course-videos/>
+- ggplot2: <https://ggplot2.tidyverse.org>

@@ -24,6 +24,10 @@ $$\text{relative frequency} = \frac{\text{frequency of the group}}{\text{total n
 
 Multiply by 100 to get a **percentage**. The relative frequencies always add up to 1 (or 100%).
 
+**Waffle chart:** draw 100 squares, each one is 1%. For example, for the 60 ride-hailing trips (used in the homework): 50% paid by e-wallet, 40% by cash, 10% by bank card. Count the squares to get the percentage!
+
+![Waffle chart](images/M01_L03_bieu-do-o-vuong.png)
+
 ## R practice with your teacher
 ```r
 survey <- read.csv("class_survey.csv")
@@ -44,6 +48,12 @@ barplot(sort(transport_count, decreasing = TRUE))   # quick picture (more in M2)
 ![Bar chart of transport to school](images/M01_L03_bieu-do-cot-phuong-tien.png)
 
 **Interpretation:** E-bikes are most common: 12 of 40 students, or 30%. This means about 3 in every 10 students ride an e-bike.
+
+**A coloured two-way table:** instead of reading every number, colour the cells: the darker the cell, the more students. Your eyes find the biggest cell at once.
+
+![Coloured two-way table](images/M01_L03_bang-mau.png)
+
+**Check your guess from Lesson 1.1:** **9** students cycle. Was your guess close?
 
 ## Key ideas
 - Frequency = count; relative frequency = frequency ÷ total.

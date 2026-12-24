@@ -1,0 +1,152 @@
+---
+title: "Lesson 2.4: Scatter plots and line charts"
+---
+
+*Length: 45 minutes (high school) · Script: `M02_L04_scatter-and-line.R` · Data: `class_survey.csv`, `hanoi_weather.csv` (simulated data)*
+
+## Learning goals
+- **Draw** a scatter plot for two numerical variables.
+- **Describe** a relationship: positive, negative, or none.
+- **Draw** a line chart for data over time.
+- **Tell apart** a relationship and a cause.
+
+## Opening question
+Do students who study more hours get higher math scores? To answer, we need to look at **two variables at once**.
+
+## Intuition first, formula later
+Each student is **one dot**: across = study hours, up = math score. Looking at the cloud of dots, we see a trend:
+
+![Three kinds of relationship](images/M02_L04_ba-kieu-lien-he.png)
+
+But be careful: two things rising together **doesn't necessarily** mean one causes the other.
+
+![A relationship is not always a cause](images/M02_L04_lien-he-va-nhan-qua.png)
+
+## R practice with your teacher
+### Scatter plot
+```r
+library(ggplot2)
+survey <- read.csv("class_survey.csv")
+
+# Step 1: each student is one dot
+ggplot(survey, aes(x = study_hours, y = math_score)) +
+  geom_point()
+
+# Step 2: bigger, coloured, see-through dots -> geom_point(size = 3, colour = "#1C9C8C", alpha = 0.7)
+# Step 3: trend line -> + geom_smooth(method = "lm", formula = y ~ x, se = FALSE)
+# Step 4: titles + theme
+```
+
+![Four steps to a scatter plot](images/M02_L04_cac-buoc.png)
+
+**Interpretation:** The dots go up from left to right: students who study more **usually** score higher (a **positive** relationship). But some students study 3 hours and score 6: a relationship is not an absolute rule.
+
+![Sleep and math score](images/M02_L04_r06.png)
+
+For sleep, the dots are spread evenly with no trend: **no clear relationship**.
+
+### Line chart: change over time
+```r
+weather <- read.csv("hanoi_weather.csv")
+ggplot(weather, aes(x = month, y = temperature, colour = factor(year))) +
+  geom_line(linewidth = 1.2) +
+  geom_point(size = 2.5) +
+  scale_x_continuous(breaks = 1:12) +     # show all 12 months
+  labs(x = "Month", y = "Temperature (°C)", colour = "Year") +
+  theme_minimal(base_size = 14)
+```
+
+![Temperature by month](images/M02_L04_r08.png)
+
+**Interpretation:** Temperature rises from January, peaks around June–August (close to 30 °C), then falls. The two years have almost the same shape.
+
+## Key ideas
+- Two numerical variables → scatter plot; each dot is one observational unit.
+- Positive (both go up), negative (one up, one down), or no relationship.
+- Time on the x axis → line chart; connect points in time order.
+- **A relationship ≠ a cause.**
+
+## Common mistakes
+- **Connecting the dots of a scatter plot with a line**: only connect when the x axis is time.
+- **Forgetting `factor(year)`**: R treats the year as a continuous number and uses a colour gradient, which is hard to read.
+- **Concluding "self-study raises scores"** from a chart alone: hard-working students may differ in other ways too (extra classes, enough sleep…).
+
+## Learning with AI (10–15 minutes)
+1. Describe the study hours – math score chart to an AI and ask: *"Can we conclude that studying more raises scores?"*
+2. **Check:** does the AI's answer separate relationship and cause? Does it mention confounders?
+3. Ask the AI to write code for a line chart of rainfall by month. Run it; fix it if it fails. Mark it `# (AI-suggested, checked)`.
+
+**Reflection:** Was the AI "too confident" about causes?
+
+## In-class exercises
+
+*Data: `class_survey.csv`, `hanoi_weather.csv` (simulated data)*
+
+1. Draw a scatter plot of `study_hours` (x) and `sleep_hours` (y). Is there a relationship? (hint: use `geom_jitter(width = 0.05, height = 0.05)` because many dots overlap)
+2. Draw a scatter plot of `pocket_money` and `math_score`. Which dot sits far away? How does it affect the picture?
+3. Draw a line chart of `rainfall` by `month`, one colour per year. Which month has the most rain?
+4. **Draw on paper:** think of a real-life example for each kind: positive, negative, no relationship. Sketch a scatter plot for each.
+
+## Homework
+
+*Data: `ride_trips.csv`, `rice_prices.csv` (simulated data)*
+
+1. Draw a scatter plot of `distance` (x) and `fare` (y), coloured by `vehicle`, and add `geom_smooth(method = "lm", formula = y ~ x, se = FALSE)`. Describe the relationship.
+2. Do the two trend lines have different slopes? What does that say about the price per km of motorbikes and cars?
+3. Draw a line chart of `rice_price` by `week`, one colour per market. Which market's price goes "up and down" more?
+4. **Open question:** Find an example in the news or on social media claiming "A increases B" only because A and B rose together. Do you agree? Is there a confounder?
+
+## Quick quiz
+
+*5 questions, 5 minutes. No AI.*
+
+**Question 1.** A scatter plot is for:
+
+- A. One variable by group
+- B. Percentages
+- C. Two numerical variables
+- D. One categorical variable
+
+**Question 2.** Dots going down from left to right show a relationship that is:
+
+- A. Two-peaked
+- B. Negative
+- C. Positive
+- D. None
+
+**Question 3.** When should you connect points with a line?
+
+- A. When there are outliers
+- B. Always
+- C. When the x axis is time
+- D. When there are many dots
+
+**Question 4.** Ice-cream sales and the number of swimmers both rise in summer. The right conclusion:
+
+- A. Eating ice cream makes people swim
+- B. Both may be caused by hot weather
+- C. Swimming makes people eat ice cream
+- D. There is no relationship
+
+**Question 5.** In `aes(colour = factor(year))`, `factor()` helps by:
+
+- A. Calculating the mean year
+- B. Sorting the data
+- C. Removing missing years
+- D. Treating the year as a group, one colour per year
+
+## Downloads
+
+- 🖥️ Lesson slides: [M02_L04_scatter-and-line.html](files/M02_L04_scatter-and-line.html)
+- 📜 R script: [M02_L04_scatter-and-line.R](files/M02_L04_scatter-and-line.R)
+- 📊 Data: [class_survey.csv](files/class_survey.csv) *(simulated data)*
+- 📊 Data: [hanoi_weather.csv](files/hanoi_weather.csv) *(simulated data)*
+- 📊 Data: [ride_trips.csv](files/ride_trips.csv) *(simulated data)*
+- 📊 Data: [rice_prices.csv](files/rice_prices.csv) *(simulated data)*
+
+*Tip: keep the CSV file in the same folder as the R script or .Rmd file.*
+
+## References
+
+- Jarboui, *Statistics course videos*, Unit 2: <https://b-jarboui.github.io/statistics-course-videos/>
+- ggplot2: <https://ggplot2.tidyverse.org>

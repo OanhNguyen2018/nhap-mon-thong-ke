@@ -1,0 +1,55 @@
+---
+title: "Bài tập về nhà M2: Chuyến xe công nghệ"
+author: "Tên của em"
+date: "`r Sys.Date()`"
+output: html_document
+lang: vi
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+library(ggplot2)
+trips <- read.csv("ride_trips.csv")
+```
+
+## 1. Giới thiệu
+
+*(Viết 1–2 câu: dữ liệu này là gì? Có bao nhiêu chuyến xe?)*
+
+Bộ dữ liệu có `r nrow(trips)` chuyến xe.
+
+## 2. Cách thanh toán
+
+```{r}
+# Vẽ biểu đồ cột cho thanh_toan (điền vào chỗ trống)
+ggplot(trips, aes(x = ___)) +
+  geom_bar(fill = "#1C9C8C") +
+  labs(title = "___", x = "___", y = "Số chuyến") +
+  theme_minimal()
+```
+
+*(Viết 1 câu diễn giải.)*
+
+## 3. Giá cước
+
+```{r}
+# Vẽ histogram cho gia_cuoc, độ rộng thùng 20 nghìn đồng
+```
+
+*(Hình dạng phân phối là gì: đối xứng, lệch phải hay hai đỉnh?)*
+
+## 4. Giá cước theo loại xe
+
+```{r}
+# Vẽ biểu đồ hộp gia_cuoc theo loai_xe
+```
+
+## 5. Quãng đường và giá cước
+
+```{r}
+# Vẽ biểu đồ phân tán quang_duong (trục x) và gia_cuoc (trục y), tô màu theo loai_xe
+```
+
+## 6. Kết luận
+
+*(3–4 câu, có ít nhất 2 con số và một câu "Điều này có nghĩa là...")*

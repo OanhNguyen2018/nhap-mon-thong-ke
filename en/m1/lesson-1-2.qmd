@@ -20,6 +20,12 @@ Class 10A surveyed 40 students and saved the results in `class_survey.csv`. The 
 
 ![Take a column with $ and a row with [row, column]](images/M01_L02_lay-cot-lay-dong.png)
 
+**Treasure map game:** `[row, column]` works like map coordinates. The cell in row 2, column 4 is HS02's math score.
+
+![Treasure map](images/M01_L02_ban-do-kho-bau.png)
+
+Challenge: what are `survey[3, 2]` and `survey[4, 6]`? Guess first, then run them in R to check.
+
 The data set has 7 variables:
 
 | Variable | Meaning | Type |

@@ -1,0 +1,159 @@
+---
+title: "Bài 2.6: Báo cáo đầu tiên với R Markdown"
+engine: markdown
+---
+
+*Thời lượng: 45 phút (THPT) · File: `M02_L06_bao-cao-dau-tien.Rmd` · Dữ liệu: `hanoi_weather.csv` (dữ liệu giả lập)*
+
+## Mục tiêu bài học
+- **Giải thích** ba phần của một file R Markdown: phần đầu, chữ, khối code.
+- **Tạo và "đan" (knit)** một báo cáo HTML có chữ, con số và biểu đồ.
+- **Chèn** con số tính bằng R vào giữa câu văn.
+
+## Tình huống mở đầu
+Đến giờ, code ở một nơi, biểu đồ ở một nơi, lời giải thích lại ở một nơi khác. Nếu dữ liệu thay đổi, em phải làm lại tất cả. **R Markdown** gói chữ, code và kết quả vào **một file**: bấm một nút là có báo cáo mới.
+
+## Trực giác trước, công thức sau
+R Markdown giống một **công thức nấu ăn**: em viết lời dẫn và các bước (code); khi bấm **Knit**, R "nấu" và bày ra món ăn hoàn chỉnh (báo cáo HTML).
+
+![R Markdown: chữ + code → báo cáo](images/M02_L06_cong-thuc-rmarkdown.png)
+
+Một file `.Rmd` có ba phần:
+
+1. **Phần đầu (YAML)** nằm giữa hai dòng `---`: tiêu đề, tác giả, ngày, loại báo cáo.
+2. **Chữ** viết bằng Markdown: `## Tiêu đề`, `**in đậm**`, `*in nghiêng*`, `- gạch đầu dòng`.
+3. **Khối code (chunk)** nằm giữa ```` ```{r} ```` và ```` ``` ````: R chạy và chèn kết quả vào báo cáo.
+
+## Thực hành R cùng giảng viên
+1. Trong RStudio: **File › New File › R Markdown…** (lần đầu RStudio có thể hỏi cài thêm gói: bấm **Yes**).
+2. Hoặc mở file mẫu `M02_L06_bao-cao-dau-tien.Rmd` (để `hanoi_weather.csv` cùng thư mục).
+3. Bấm nút **Knit** (hình cuộn len) → báo cáo HTML mở ra.
+
+Phần đầu của file mẫu:
+
+```yaml
+---
+title: "Thời tiết Hà Nội 2024–2025"
+author: "Tên của em"
+output: html_document
+lang: vi
+---
+```
+
+Một khối code vẽ biểu đồ:
+
+````markdown
+```{r nhiet-do, fig.width=7, fig.height=4}
+ggplot(weather, aes(x = thang, y = nhiet_do, colour = factor(nam))) +
+  geom_line(linewidth = 1.2) +
+  geom_point(size = 2.5) +
+  labs(x = "Tháng", y = "Nhiệt độ (°C)", colour = "Năm") +
+  theme_minimal(base_size = 13)
+```
+````
+
+**Con số trong câu văn (inline code):** viết `` `r round(mean(weather$nhiet_do), 1)` `` trong câu, khi knit sẽ thành **23.9**. Nếu dữ liệu thay đổi, con số tự cập nhật.
+
+![Biểu đồ trong báo cáo](images/M02_L04_r08.png)
+
+### Tuỳ chọn hay dùng cho khối code
+| Tuỳ chọn | Ý nghĩa |
+|---|---|
+| `echo = FALSE` | ẩn code, chỉ hiện kết quả |
+| `include = FALSE` | chạy nhưng không hiện gì (dùng cho khối chuẩn bị) |
+| `message = FALSE, warning = FALSE` | ẩn thông báo |
+| `fig.width = 7, fig.height = 4` | kích thước biểu đồ |
+
+## Ý chính
+- `.Rmd` = phần đầu (YAML) + chữ (Markdown) + khối code (R).
+- **Knit** chạy toàn bộ code từ đầu và tạo báo cáo HTML.
+- Inline code `` `r ...` `` đưa con số vào câu văn.
+- Từ nay, bài tập về nhà nộp dưới dạng `.Rmd` + file HTML.
+
+## Lỗi hay gặp
+- **Knit báo lỗi "object not found" dù chạy từng dòng thì được:** khi knit, R bắt đầu **từ đầu, phiên mới**. Mọi thứ (kể cả `library()`, `read.csv()`) phải có trong file.
+- **Không tìm thấy file CSV:** để file `.Rmd` và file CSV **cùng thư mục**.
+- **Thiếu dấu `---` hoặc ba dấu ``` ` ``` đóng khối:** báo cáo bị vỡ.
+- **Inline code ra số kiểu 23.9 (dấu chấm):** R dùng dấu chấm thập phân; có thể dùng `format(x, decimal.mark = ",")` để ra 23,9.
+
+## AI cùng học (10–15 phút)
+1. Knit file mẫu. Cố ý xoá dòng `library(ggplot2)` và knit lại; dán lỗi vào AI hỏi nguyên nhân.
+2. **Kiểm tra:** sửa theo AI, knit lại thành công chưa?
+3. Nhờ AI viết đoạn "Kết luận" 3 câu từ báo cáo. **Đối chiếu mọi con số** với kết quả trong báo cáo.
+
+**Câu hỏi suy ngẫm:** Vì sao báo cáo R Markdown giúp phát hiện khi AI "bịa" con số?
+
+## Dự án nhỏ (bài tập về nhà)
+Mở `M02_L06_bai-tap-ve-nha.Rmd`, điền vào chỗ trống, vẽ 4 biểu đồ về chuyến xe công nghệ, viết kết luận và knit ra HTML.
+
+## Bài tập trên lớp
+
+*File: `M02_L06_bao-cao-dau-tien.Rmd`, dữ liệu `hanoi_weather.csv` (dữ liệu giả lập)*
+
+1. Mở file mẫu, đổi `author` thành tên em, bấm **Knit**. Báo cáo có mấy biểu đồ?
+2. Thêm một phần mới `## Lượng mưa theo tháng` với một khối code vẽ biểu đồ đường `luong_mua` theo `thang`.
+3. Thêm một câu có inline code cho biết lượng mưa lớn nhất: `` `r max(weather$luong_mua)` `` mm.
+4. Đổi khối code biểu đồ nhiệt độ thành `echo = FALSE`. Knit lại: điều gì thay đổi?
+
+## Bài tập về nhà
+
+*File: `M02_L06_bai-tap-ve-nha.Rmd`, dữ liệu `ride_trips.csv` (dữ liệu giả lập)*
+
+1. Điền các chỗ trống `___` trong file mẫu và hoàn thành 4 biểu đồ: cột (thanh toán), histogram (giá cước), boxplot (giá cước theo loại xe), phân tán (quãng đường – giá cước).
+2. Dưới mỗi biểu đồ, viết 1–2 câu diễn giải.
+3. Viết phần kết luận 3–4 câu, có ít nhất 2 con số bằng inline code.
+4. Knit ra HTML. Nộp cả file `.Rmd` và file `.html`.
+
+## Kiểm tra nhanh
+
+*5 câu, 5 phút. Không dùng AI.*
+
+**Câu 1.** Phần đầu (YAML) của file .Rmd nằm giữa:
+
+- A. Hai dấu ##
+- B. Hai dấu ```
+- C. Hai dòng ---
+- D. Hai dấu **
+
+**Câu 2.** Bấm Knit sẽ:
+
+- A. Chỉ lưu file
+- B. Chạy toàn bộ code từ đầu và tạo báo cáo
+- C. Cài gói ggplot2
+- D. Xoá biểu đồ
+
+**Câu 3.** Tuỳ chọn khối code nào ẩn code nhưng vẫn hiện kết quả?
+
+- A. include = FALSE
+- B. eval = FALSE
+- C. echo = FALSE
+- D. fig.width = 7
+
+**Câu 4.** Knit báo lỗi 'could not find function ggplot'. Nguyên nhân hay gặp nhất:
+
+- A. Máy tính chậm
+- B. Thiếu library(ggplot2) trong file
+- C. Sai tiêu đề
+- D. Dữ liệu quá lớn
+
+**Câu 5.** Lợi ích chính của inline code `` `r mean(x)` `` là:
+
+- A. Làm chữ đậm hơn
+- B. Ẩn code
+- C. Con số tự cập nhật khi dữ liệu thay đổi
+- D. Vẽ biểu đồ
+
+## Tải về
+
+- 🖥️ Slide bài giảng: [M02_L06_bao-cao-dau-tien.html](files/M02_L06_bao-cao-dau-tien.html)
+- 📝 File R Markdown: [M02_L06_bao-cao-dau-tien.Rmd](files/M02_L06_bao-cao-dau-tien.Rmd)
+- 📝 File R Markdown: [M02_L06_bai-tap-ve-nha.Rmd](files/M02_L06_bai-tap-ve-nha.Rmd)
+- 📊 Dữ liệu: [hanoi_weather.csv](files/hanoi_weather.csv) *(dữ liệu giả lập)*
+- 📊 Dữ liệu: [ride_trips.csv](files/ride_trips.csv) *(dữ liệu giả lập)*
+
+*Mẹo: để file CSV cùng thư mục với script R hoặc file .Rmd.*
+
+## Tham khảo
+
+- Jarboui, *Statistics course videos*, Unit 2: <https://b-jarboui.github.io/statistics-course-videos/>
+- ggplot2: <https://ggplot2.tidyverse.org>

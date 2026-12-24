@@ -1,0 +1,151 @@
+---
+title: "Bài 2.2: Biểu đồ tần số (histogram) và hình dạng dữ liệu"
+---
+
+*Thời lượng: 45 phút (THPT) · Script: `M02_L02_bieu-do-tan-so.R` · Dữ liệu: `class_survey.csv`, `hanoi_weather.csv` (dữ liệu giả lập)*
+
+## Mục tiêu bài học
+- **Vẽ** biểu đồ tần số (histogram) cho một biến định lượng.
+- **Chọn** độ rộng thùng (bin width) phù hợp.
+- **Nhận ra** hình dạng phân phối: đối xứng, lệch phải, lệch trái, hai đỉnh.
+
+## Tình huống mở đầu
+Cô có 40 điểm Toán. Phần lớn các bạn được bao nhiêu điểm? Có bạn nào điểm rất khác biệt không? Biểu đồ cột không dùng được, vì điểm Toán là **số**, có rất nhiều giá trị khác nhau.
+
+## Trực giác trước, công thức sau
+Hãy tưởng tượng: chia trục số thành các **thùng** bằng nhau (4–5 điểm, 5–6 điểm…), rồi thả mỗi học sinh như một viên bi vào đúng thùng của mình. Chiều cao mỗi chồng bi chính là cột của histogram.
+
+![Histogram: thả bi vào thùng](images/M02_L02_tha-bi-vao-thung.png)
+
+Khác với biểu đồ cột, các cột của histogram **đứng sát nhau**, vì trục x là một dãy số liên tục.
+
+Sau khi vẽ, ta nhìn **hình dạng**:
+
+![Bốn hình dạng của dữ liệu](images/M02_L02_hinh-dang.png)
+
+## Thực hành R cùng giảng viên
+```r
+library(ggplot2)
+survey <- read.csv("class_survey.csv")
+
+# Bước 1: histogram mặc định (R tự chọn 30 thùng)
+ggplot(survey, aes(x = diem_toan)) +
+  geom_histogram()
+
+# Bước 2: thùng rộng 0,5 điểm, bắt đầu ở số tròn
+ggplot(survey, aes(x = diem_toan)) +
+  geom_histogram(binwidth = 0.5, boundary = 0)
+
+# Bước 3: màu + viền trắng    -> fill = "#1C9C8C", colour = "white"
+# Bước 4: đường trung bình và trung vị -> + geom_vline(xintercept = mean(survey$diem_toan), ...)
+# Bước 5: tiêu đề + giao diện -> + labs(...) + theme_minimal(base_size = 14)
+```
+
+![Năm bước vẽ histogram](images/M02_L02_cac-buoc.png)
+
+### Độ rộng thùng thay đổi bức tranh
+Thùng quá hẹp: biểu đồ lởm chởm. Thùng quá rộng: mất chi tiết. Hãy thử vài độ rộng và chọn cái cho thấy hình dạng rõ nhất.
+
+![Thùng quá hẹp](images/M02_L02_r07.png)
+
+![Thùng quá rộng](images/M02_L02_r08.png)
+
+### Các hình dạng trong dữ liệu của lớp
+- **Điểm Toán:** gần **đối xứng**, nhiều bạn ở khoảng 6–7 điểm; trung bình (6,58) và trung vị (6,625) gần nhau.
+- **Tiền tiêu vặt:** **lệch phải**: phần lớn dưới 200 nghìn, một bạn 1.000 nghìn kéo "đuôi" dài sang phải.
+- **Nhiệt độ tháng ở Hà Nội:** **hai đỉnh**: một nhóm tháng lạnh (16–22 °C), một nhóm tháng nóng (24–30 °C), không có tháng nào 22–24 °C.
+
+![Tiền tiêu vặt lệch phải](images/M02_L02_r09.png)
+
+![Nhiệt độ hai đỉnh](images/M02_L02_r10.png)
+
+## Ý chính
+- Histogram dùng cho **một biến định lượng**; cột đứng sát nhau.
+- `binwidth` quyết định độ rộng thùng: hãy thử vài giá trị.
+- Bốn hình dạng hay gặp: đối xứng, lệch phải, lệch trái, hai đỉnh.
+- Lệch phải → trung bình lớn hơn trung vị; hai đỉnh → có thể có hai nhóm khác nhau trong dữ liệu.
+
+## Lỗi hay gặp
+- **Nhầm histogram với biểu đồ cột**: biểu đồ cột cho nhóm (định tính), histogram cho số (định lượng).
+- **Để mặc định 30 thùng** với dữ liệu nhỏ: biểu đồ đầy lỗ hổng, khó đọc.
+- **Nghĩ "hai đỉnh" là lỗi**: thường là dấu hiệu có hai nhóm (mùa lạnh / mùa nóng).
+- **Thắc mắc số ở biên rơi vào thùng nào**: ggplot xếp số nằm đúng ở biên (ví dụ 2,5) vào thùng bên **trái** (2–2,5).
+
+## AI cùng học (10–15 phút)
+1. Hỏi AI: *"Histogram của nhiệt độ tháng ở Hà Nội có hai đỉnh. Vì sao có thể như vậy?"*
+2. **Kiểm tra:** chạy `table(weather$mua, weather$nhiet_do > 23)`. Các tháng nóng có thuộc mùa hè, mùa thu không?
+3. Hỏi tiếp: *"Nên chọn binwidth bao nhiêu cho điểm Toán từ 4 đến 10?"* Thử gợi ý của AI trong R và nhận xét.
+
+**Câu hỏi suy ngẫm:** Gợi ý của AI có làm biểu đồ dễ đọc hơn không?
+
+## Bài tập trên lớp
+
+*Dữ liệu: `class_survey.csv` (dữ liệu giả lập)*
+
+1. Vẽ histogram cho `gio_tu_hoc` với `binwidth = 0.5, boundary = 0`, màu tuỳ em, viền trắng. Khoảng nào có nhiều bạn nhất?
+2. Vẽ histogram cho `gio_ngu` (thùng 0,5 giờ). Hình dạng gần với loại nào?
+3. Vẽ lại câu 2 với `binwidth = 0.25` và `binwidth = 2`. Độ rộng nào cho hình rõ nhất?
+4. **Vẽ trên giấy:** với 12 số 3, 4, 4, 5, 5, 5, 6, 6, 7, 8, 9, 12, vẽ các "thùng" rộng 2 (2–4, 4–6…) và thả bi. Hình dạng là gì?
+
+## Bài tập về nhà
+
+*Dữ liệu: `ride_trips.csv` (dữ liệu giả lập)*
+
+1. Vẽ histogram cho `gia_cuoc` với `binwidth = 20, boundary = 0`. Thêm đường trung bình và trung vị.
+2. Hình dạng giá cước là gì? Trung bình lớn hơn hay nhỏ hơn trung vị? Vì sao?
+3. Vẽ histogram cho `quang_duong` (thùng 2 km). Có chuyến nào rất khác biệt không?
+4. **Câu hỏi mở:** Nếu tô màu histogram giá cước theo `loai_xe` (`aes(fill = loai_xe)`), em đoán sẽ thấy gì? Thử và kiểm tra.
+
+## Kiểm tra nhanh
+
+*5 câu, 5 phút. Không dùng AI.*
+
+**Câu 1.** Histogram dùng cho loại biến nào?
+
+- A. Hai biến định tính
+- B. Một biến định tính
+- C. Chỉ dữ liệu theo thời gian
+- D. Một biến định lượng
+
+**Câu 2.** Trong histogram, chiều cao mỗi cột cho biết:
+
+- A. Giá trị lớn nhất
+- B. Số đơn vị quan sát rơi vào thùng đó
+- C. Tên nhóm
+- D. Giá trị trung bình
+
+**Câu 3.** Tham số nào đổi độ rộng thùng trong `geom_histogram()`?
+
+- A. binwidth
+- B. size
+- C. fill
+- D. colour
+
+**Câu 4.** Dữ liệu lệch phải thường có:
+
+- A. Trung bình = 0
+- B. Trung bình > trung vị
+- C. Không có trung vị
+- D. Trung bình < trung vị
+
+**Câu 5.** Histogram nhiệt độ tháng ở Hà Nội có hai đỉnh. Lý do hợp lý nhất:
+
+- A. Thùng quá hẹp
+- B. R vẽ sai
+- C. Dữ liệu bị lỗi
+- D. Có hai nhóm: tháng lạnh và tháng nóng
+
+## Tải về
+
+- 🖥️ Slide bài giảng: [M02_L02_bieu-do-tan-so.html](files/M02_L02_bieu-do-tan-so.html)
+- 📜 Script R: [M02_L02_bieu-do-tan-so.R](files/M02_L02_bieu-do-tan-so.R)
+- 📊 Dữ liệu: [class_survey.csv](files/class_survey.csv) *(dữ liệu giả lập)*
+- 📊 Dữ liệu: [hanoi_weather.csv](files/hanoi_weather.csv) *(dữ liệu giả lập)*
+- 📊 Dữ liệu: [ride_trips.csv](files/ride_trips.csv) *(dữ liệu giả lập)*
+
+*Mẹo: để file CSV cùng thư mục với script R hoặc file .Rmd.*
+
+## Tham khảo
+
+- Jarboui, *Statistics course videos*, Unit 2: <https://b-jarboui.github.io/statistics-course-videos/>
+- ggplot2: <https://ggplot2.tidyverse.org>

@@ -1,9 +1,13 @@
 project:
   type: website
   output-dir: _site
+  render:
+    - "*.qmd"
   resources:
     - "m1/files/*"
     - "en/m1/files/*"
+    - "m2/files/*"
+    - "en/m2/files/*"
 
 website:
   title: "Thống kê nhập môn với R · Introductory Statistics with R"
@@ -32,7 +36,14 @@ website:
             - m1/bai-1-5.qmd
             - m1/bai-1-6.qmd
         - section: "M2 Biểu đồ + R Markdown"
-          contents: [m2/index.qmd]
+          contents:
+            - m2/index.qmd
+            - m2/bai-2-1.qmd
+            - m2/bai-2-2.qmd
+            - m2/bai-2-3.qmd
+            - m2/bai-2-4.qmd
+            - m2/bai-2-5.qmd
+            - m2/bai-2-6.qmd
         - section: "M3 Thu thập & làm sạch dữ liệu"
           contents: [m3/index.qmd]
         - section: "M4 Xác suất"
@@ -65,6 +76,15 @@ website:
             - en/m1/lesson-1-4.qmd
             - en/m1/lesson-1-5.qmd
             - en/m1/lesson-1-6.qmd
+        - section: "M2 Charts + R Markdown"
+          contents:
+            - en/m2/index.qmd
+            - en/m2/lesson-2-1.qmd
+            - en/m2/lesson-2-2.qmd
+            - en/m2/lesson-2-3.qmd
+            - en/m2/lesson-2-4.qmd
+            - en/m2/lesson-2-5.qmd
+            - en/m2/lesson-2-6.qmd
   page-footer:
     center: "© 2026 Oanh"
 

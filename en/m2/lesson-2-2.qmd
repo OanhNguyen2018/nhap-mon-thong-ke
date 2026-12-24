@@ -1,0 +1,151 @@
+---
+title: "Lesson 2.2: Histograms and the shape of data"
+---
+
+*Length: 45 minutes (high school) · Script: `M02_L02_histograms.R` · Data: `class_survey.csv`, `hanoi_weather.csv` (simulated data)*
+
+## Learning goals
+- **Draw** a histogram for a numerical variable.
+- **Choose** a suitable bin width.
+- **Recognise** the shape of a distribution: symmetric, right-skewed, left-skewed, two peaks.
+
+## Opening question
+We have 40 math scores. What did most students score? Did anyone score very differently? A bar chart won't work, because math score is a **number** with many different values.
+
+## Intuition first, formula later
+Imagine splitting the number line into equal **buckets** (4–5 points, 5–6 points…) and dropping each student like a ball into the right bucket. The height of each pile of balls is a bar of the histogram.
+
+![A histogram: drop balls into buckets](images/M02_L02_tha-bi-vao-thung.png)
+
+Unlike a bar chart, histogram bars **touch each other**, because the x axis is a continuous number line.
+
+After drawing it, we look at the **shape**:
+
+![Four shapes of data](images/M02_L02_hinh-dang.png)
+
+## R practice with your teacher
+```r
+library(ggplot2)
+survey <- read.csv("class_survey.csv")
+
+# Step 1: default histogram (R picks 30 bins)
+ggplot(survey, aes(x = math_score)) +
+  geom_histogram()
+
+# Step 2: bins 0.5 points wide, starting at round numbers
+ggplot(survey, aes(x = math_score)) +
+  geom_histogram(binwidth = 0.5, boundary = 0)
+
+# Step 3: colour + white borders     -> fill = "#1C9C8C", colour = "white"
+# Step 4: mean and median lines      -> + geom_vline(xintercept = mean(survey$math_score), ...)
+# Step 5: titles + theme             -> + labs(...) + theme_minimal(base_size = 14)
+```
+
+![Five steps to a histogram](images/M02_L02_cac-buoc.png)
+
+### The bin width changes the picture
+Bins too narrow: the chart looks spiky. Bins too wide: details are lost. Try a few widths and choose the one that shows the shape most clearly.
+
+![Bins too narrow](images/M02_L02_r07.png)
+
+![Bins too wide](images/M02_L02_r08.png)
+
+### Shapes in our class data
+- **Math scores:** roughly **symmetric**, with many students around 6–7 points; the mean (6.58) and median (6.625) are close.
+- **Pocket money:** **right-skewed**: most students get under 200 thousand, and one student with 1,000 thousand makes a long "tail" to the right.
+- **Monthly temperature in Hà Nội:** **two peaks**: a group of cold months (16–22 °C) and a group of hot months (24–30 °C), with no months at 22–24 °C.
+
+![Right-skewed pocket money](images/M02_L02_r09.png)
+
+![Two-peaked temperature](images/M02_L02_r10.png)
+
+## Key ideas
+- A histogram is for **one numerical variable**; its bars touch.
+- `binwidth` sets the width of the buckets: try a few values.
+- Four common shapes: symmetric, right-skewed, left-skewed, two peaks.
+- Right-skewed → mean bigger than median; two peaks → there may be two different groups in the data.
+
+## Common mistakes
+- **Mixing up histograms and bar charts**: bar charts are for groups (categorical), histograms for numbers (numerical).
+- **Keeping the default 30 bins** with small data: the chart is full of gaps and hard to read.
+- **Thinking "two peaks" is an error**: it usually signals two groups (cold / hot season).
+- **Wondering which bucket a value on the edge goes into**: ggplot puts a value exactly on an edge (e.g. 2.5) into the bucket on the **left** (2–2.5).
+
+## Learning with AI (10–15 minutes)
+1. Ask an AI: *"The histogram of monthly temperature in Hà Nội has two peaks. Why might that be?"*
+2. **Check:** run `table(weather$season, weather$temperature > 23)`. Are the hot months in summer and autumn?
+3. Then ask: *"What binwidth should I use for math scores from 4 to 10?"* Try the AI's suggestion in R and comment.
+
+**Reflection:** Did the AI's suggestion make the chart easier to read?
+
+## In-class exercises
+
+*Data: `class_survey.csv` (simulated data)*
+
+1. Draw a histogram of `study_hours` with `binwidth = 0.5, boundary = 0`, any colour, white borders. Which range has the most students?
+2. Draw a histogram of `sleep_hours` (0.5-hour bins). Which shape is it closest to?
+3. Redraw question 2 with `binwidth = 0.25` and `binwidth = 2`. Which width shows the shape most clearly?
+4. **Draw on paper:** for the 12 numbers 3, 4, 4, 5, 5, 5, 6, 6, 7, 8, 9, 12, draw buckets 2 wide (2–4, 4–6…) and drop the balls. What is the shape?
+
+## Homework
+
+*Data: `ride_trips.csv` (simulated data)*
+
+1. Draw a histogram of `fare` with `binwidth = 20, boundary = 0`. Add lines for the mean and median.
+2. What is the shape of the fares? Is the mean bigger or smaller than the median? Why?
+3. Draw a histogram of `distance` (2-km bins). Is there any trip that is very different?
+4. **Open question:** If you colour the fare histogram by `vehicle` (`aes(fill = vehicle)`), what do you expect to see? Try it and check.
+
+## Quick quiz
+
+*5 questions, 5 minutes. No AI.*
+
+**Question 1.** A histogram is for which kind of variable?
+
+- A. Two categorical variables
+- B. One categorical variable
+- C. Only data over time
+- D. One numerical variable
+
+**Question 2.** In a histogram, the height of each bar shows:
+
+- A. The largest value
+- B. The number of units in that bucket
+- C. The group name
+- D. The mean
+
+**Question 3.** Which argument changes the bucket width in `geom_histogram()`?
+
+- A. binwidth
+- B. size
+- C. fill
+- D. colour
+
+**Question 4.** Right-skewed data usually has:
+
+- A. Mean = 0
+- B. Mean > median
+- C. No median
+- D. Mean < median
+
+**Question 5.** The histogram of Hà Nội's monthly temperature has two peaks. The most sensible reason:
+
+- A. The bins are too narrow
+- B. R drew it wrong
+- C. The data is wrong
+- D. There are two groups: cold months and hot months
+
+## Downloads
+
+- 🖥️ Lesson slides: [M02_L02_histograms.html](files/M02_L02_histograms.html)
+- 📜 R script: [M02_L02_histograms.R](files/M02_L02_histograms.R)
+- 📊 Data: [class_survey.csv](files/class_survey.csv) *(simulated data)*
+- 📊 Data: [hanoi_weather.csv](files/hanoi_weather.csv) *(simulated data)*
+- 📊 Data: [ride_trips.csv](files/ride_trips.csv) *(simulated data)*
+
+*Tip: keep the CSV file in the same folder as the R script or .Rmd file.*
+
+## References
+
+- Jarboui, *Statistics course videos*, Unit 2: <https://b-jarboui.github.io/statistics-course-videos/>
+- ggplot2: <https://ggplot2.tidyverse.org>

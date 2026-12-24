@@ -1,0 +1,54 @@
+---
+title: "M2 homework: Ride-hailing trips"
+author: "Your name"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+library(ggplot2)
+trips <- read.csv("ride_trips.csv")
+```
+
+## 1. Introduction
+
+*(Write 1–2 sentences: what is this data? How many trips are there?)*
+
+The data set has `r nrow(trips)` trips.
+
+## 2. Payment methods
+
+```{r}
+# Draw a bar chart of payment (fill in the blanks)
+ggplot(trips, aes(x = ___)) +
+  geom_bar(fill = "#1C9C8C") +
+  labs(title = "___", x = "___", y = "Number of trips") +
+  theme_minimal()
+```
+
+*(Write 1 sentence of interpretation.)*
+
+## 3. Fares
+
+```{r}
+# Draw a histogram of fare, bin width 20 thousand VND
+```
+
+*(What is the shape: symmetric, right-skewed or two peaks?)*
+
+## 4. Fare by vehicle
+
+```{r}
+# Draw a boxplot of fare by vehicle
+```
+
+## 5. Distance and fare
+
+```{r}
+# Draw a scatter plot of distance (x axis) and fare (y axis), coloured by vehicle
+```
+
+## 6. Conclusion
+
+*(3–4 sentences, with at least 2 numbers and one "This means…" sentence)*

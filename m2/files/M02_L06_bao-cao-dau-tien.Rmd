@@ -1,0 +1,61 @@
+---
+title: "Thời tiết Hà Nội 2024–2025"
+author: "Tên của em"
+date: "`r Sys.Date()`"
+output: html_document
+lang: vi
+---
+
+```{r setup, include=FALSE}
+# Khối thiết lập: include=FALSE nghĩa là chạy nhưng không hiện trong báo cáo
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+library(ggplot2)
+weather <- read.csv("hanoi_weather.csv")
+```
+
+## Giới thiệu
+
+Báo cáo này mô tả nhiệt độ và lượng mưa theo tháng ở Hà Nội trong hai năm 2024 và 2025.
+Đây là **dữ liệu giả lập**, gần với khí hậu Hà Nội.
+
+## Dữ liệu
+
+```{r}
+# Xem nhanh 6 dòng đầu
+head(weather)
+```
+
+Bộ dữ liệu có `r nrow(weather)` tháng và `r ncol(weather)` biến.
+
+## Nhiệt độ
+
+```{r}
+summary(weather$nhiet_do)
+```
+
+Nhiệt độ trung bình của hai năm là **`r round(mean(weather$nhiet_do), 1)` °C**.
+
+```{r nhiet-do, fig.width=7, fig.height=4}
+ggplot(weather, aes(x = thang, y = nhiet_do, colour = factor(nam))) +
+  geom_line(linewidth = 1.2) +
+  geom_point(size = 2.5) +
+  scale_x_continuous(breaks = 1:12) +
+  scale_colour_manual(values = c("2024" = "#1C9C8C", "2025" = "#F08A24")) +
+  labs(title = "Nhiệt độ trung bình tháng",
+       x = "Tháng", y = "Nhiệt độ (°C)", colour = "Năm") +
+  theme_minimal(base_size = 13)
+```
+
+## Lượng mưa theo mùa
+
+```{r mua, fig.width=7, fig.height=4}
+ggplot(weather, aes(x = mua, y = luong_mua, fill = mua)) +
+  geom_boxplot(show.legend = FALSE, alpha = 0.7) +
+  labs(title = "Lượng mưa tháng theo mùa", x = "Mùa", y = "Lượng mưa (mm)") +
+  theme_minimal(base_size = 13)
+```
+
+## Kết luận
+
+Hà Nội nóng nhất vào khoảng tháng 6–8 và mưa nhiều nhất vào mùa hè và mùa thu.
+Điều này có nghĩa là nếu tổ chức hoạt động ngoài trời, mùa xuân và cuối thu thường dễ chịu hơn.

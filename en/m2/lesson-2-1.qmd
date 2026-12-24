@@ -1,0 +1,169 @@
+---
+title: "Lesson 2.1: Charts for categorical variables"
+---
+
+*Length: 45 minutes (high school) · Script: `M02_L01_categorical-charts.R` · Data: `class_survey.csv` (simulated data)*
+
+## Learning goals
+- **Choose** the right type of chart for the type of variable.
+- **Draw** a bar chart and a grouped bar chart.
+- **Improve** a chart step by step with ggplot2.
+- **Explain** why bar charts are usually better than pie charts.
+
+## Opening question
+In M1 you made a frequency table: 12 students ride an e-bike, 10 take the bus… But a table of numbers is hard to "see" at once. A picture can show the answer in one second.
+
+## Intuition first, formula later
+Each kind of question has a chart that fits it best:
+
+![Which chart should I use?](images/M02_L01_chon-bieu-do.png)
+
+For a **categorical variable**, we use a **bar chart**: one bar per group, bar height = frequency.
+
+Why not a pie chart? Our eyes compare **heights** better than **angles**:
+
+![Pie chart and bar chart](images/M02_L01_tron-va-cot.png)
+
+## R practice with your teacher
+
+### Meet ggplot2
+The **ggplot2** package draws charts with a recipe:
+
+```r
+ggplot(data, aes(x = variable)) + geom_bar()
+```
+
+- `ggplot(...)`: choose the data.
+- `aes(...)` (aesthetics): which variable goes on which axis.
+- `geom_bar()`: which shape to draw (here, bars).
+- The `+` sign adds a new **layer**. We add layers one at a time to make the chart nicer.
+
+Install once: `install.packages("ggplot2")`, then each time: `library(ggplot2)`.
+
+### From simple to beautiful: 6 steps
+```r
+library(ggplot2)
+survey <- read.csv("class_survey.csv")
+
+# Step 1: data + axis + bars
+ggplot(survey, aes(x = transport)) +
+  geom_bar()
+
+# Step 2: sort the bars from tallest to shortest
+transport_order <- names(sort(table(survey$transport), decreasing = TRUE))
+survey$transport <- factor(survey$transport, levels = transport_order)
+
+# Step 3: colour     -> geom_bar(fill = "#1C9C8C")
+# Step 4: titles     -> + labs(title = ..., x = ..., y = ...)
+# Step 5: counts     -> + geom_text(stat = "count", aes(label = after_stat(count)), vjust = -0.5)
+# Step 6: theme      -> + theme_minimal(base_size = 14)
+```
+
+![Six steps to a better bar chart](images/M02_L01_cac-buoc.png)
+
+### Grouped bar chart: two categorical variables
+```r
+ggplot(survey, aes(x = transport, fill = gender)) +
+  geom_bar(position = "dodge") +       # "dodge": bars side by side
+  labs(x = "Transport", y = "Number of students", fill = "Gender") +
+  theme_minimal(base_size = 14)
+```
+
+![Grouped bar chart](images/M02_L01_r08.png)
+
+To compare **proportions** (there are more girls than boys), use `position = "fill"`: every bar is 100% tall.
+
+![100% bar chart](images/M02_L01_r09.png)
+
+**Interpretation:** Among girls, the bus is the most common (8/25 = 32%). Among boys, the e-bike is most common (6/15 = 40%).
+
+## Key ideas
+- Categorical variable → bar chart; bar height = frequency.
+- Sorting bars from tallest to shortest makes comparison faster.
+- ggplot2 = data + `aes()` + `geom_...()`, with layers added by `+`.
+- Two categorical variables: grouped bars (`dodge`) to compare counts, 100% bars (`fill`) to compare proportions.
+
+## Common mistakes
+- **Forgetting the `+` at the end of a line**, or putting `+` at the start of the next line: R thinks the command has ended.
+- **Writing `aes(x = "transport")` with quotes**: R draws one bar called "transport". Variable names have **no** quotes.
+- **Using a pie chart when many groups are similar in size**: very hard to compare.
+
+## Learning with AI (10–15 minutes)
+1. Take a screenshot of (or describe) the grouped bar chart and ask an AI: *"What does this chart show?"*
+2. **Check:** compare every number the AI gives with `table(survey$gender, survey$transport)`.
+3. Delete a `+` on purpose, run the code, paste the error into the AI and ask how to fix it. Run again to check.
+4. Write in your AI-use log.
+
+**Reflection:** Did the AI misread a bar height or mix up the colours?
+
+## In-class exercises
+
+*Data: `class_survey.csv` (simulated data)*
+
+1. Draw a quick bar chart of `gender` with base R: `barplot(table(survey$___))`.
+2. Redraw it with ggplot2, following the 6 steps: orange `"#F08A24"`, title "Gender in class 10A", counts on the bars, `theme_minimal()`.
+3. Swap the two variables: draw `x = gender`, `fill = transport`, `position = "dodge"`. Among girls, which transport is most common?
+4. **Draw on paper:** ask 8 classmates "What is your favourite subject?" and draw a bar chart by hand, with bars sorted from tallest to shortest.
+5. **Interpretation:** Why does a 100% bar chart (`position = "fill"`) compare boys and girls more fairly?
+
+## Homework
+
+*Data: `ride_trips.csv`: 60 ride-hailing trips (simulated data)*
+
+1. Draw a bar chart of `payment`, sorted from tallest to shortest, with counts on the bars, a title and axis labels.
+2. Draw a grouped bar chart: `x = vehicle`, `fill = payment`, `position = "dodge"`.
+3. Redraw question 2 with `position = "fill"`. Is the share of cash payments very different for motorbikes and cars?
+4. **Open question:** A friend draws a pie chart of `payment`. What advice would you give, and why?
+
+## Quick quiz
+
+*5 questions, 5 minutes. No AI.*
+
+**Question 1.** Which chart should you use for 'transport to school'?
+
+- A. Histogram
+- B. Bar chart
+- C. Line chart
+- D. Scatter plot
+
+**Question 2.** In `ggplot(survey, aes(x = transport)) + geom_bar()`, `aes()` is used to:
+
+- A. Choose which variable goes on an axis
+- B. Choose the background colour
+- C. Save the chart
+- D. Calculate the mean
+
+**Question 3.** In ggplot2, the `+` sign means:
+
+- A. Delete the chart
+- B. Add two numbers
+- C. Join two data sets
+- D. Add a layer to the chart
+
+**Question 4.** To compare the share of each transport between boys (15) and girls (25), use:
+
+- A. position = "dodge"
+- B. A table, no chart
+- C. position = "fill"
+- D. A 3D pie chart
+
+**Question 5.** Why are bar charts usually better than pie charts?
+
+- A. Bars have more colours
+- B. Our eyes compare heights better than angles
+- C. R can't draw circles
+- D. They look nicer
+
+## Downloads
+
+- 🖥️ Lesson slides: [M02_L01_categorical-charts.html](files/M02_L01_categorical-charts.html)
+- 📜 R script: [M02_L01_categorical-charts.R](files/M02_L01_categorical-charts.R)
+- 📊 Data: [class_survey.csv](files/class_survey.csv) *(simulated data)*
+- 📊 Data: [ride_trips.csv](files/ride_trips.csv) *(simulated data)*
+
+*Tip: keep the CSV file in the same folder as the R script or .Rmd file.*
+
+## References
+
+- Jarboui, *Statistics course videos*, Unit 2: <https://b-jarboui.github.io/statistics-course-videos/>
+- ggplot2: <https://ggplot2.tidyverse.org>

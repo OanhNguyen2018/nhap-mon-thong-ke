@@ -1,0 +1,169 @@
+---
+title: "Bài 2.1: Biểu đồ cho biến định tính"
+---
+
+*Thời lượng: 45 phút (THPT) · Script: `M02_L01_bieu-do-dinh-tinh.R` · Dữ liệu: `class_survey.csv` (dữ liệu giả lập)*
+
+## Mục tiêu bài học
+- **Chọn** loại biểu đồ phù hợp với loại biến.
+- **Vẽ** biểu đồ cột (bar chart) và biểu đồ cột nhóm.
+- **Làm đẹp** biểu đồ từng bước với ggplot2.
+- **Giải thích** vì sao biểu đồ cột thường tốt hơn biểu đồ tròn.
+
+## Tình huống mở đầu
+Ở M1, các em đã có bảng tần số: 12 bạn đi xe máy điện, 10 bạn đi xe buýt... Nhưng một bảng số rất khó "nhìn" ngay. Một bức hình có thể cho thấy câu trả lời chỉ trong 1 giây.
+
+## Trực giác trước, công thức sau
+Mỗi loại câu hỏi có một loại biểu đồ hợp nhất:
+
+![Chọn biểu đồ nào?](images/M02_L01_chon-bieu-do.png)
+
+Với **biến định tính**, ta dùng **biểu đồ cột**: mỗi nhóm một cột, chiều cao cột = tần số.
+
+Vì sao không dùng biểu đồ tròn? Mắt người so sánh **chiều cao** tốt hơn so sánh **góc**:
+
+![Biểu đồ tròn và biểu đồ cột](images/M02_L01_tron-va-cot.png)
+
+## Thực hành R cùng giảng viên
+
+### Làm quen với ggplot2
+Gói **ggplot2** vẽ biểu đồ theo công thức:
+
+```r
+ggplot(dữ_liệu, aes(x = biến)) + geom_bar()
+```
+
+- `ggplot(...)`: chọn dữ liệu.
+- `aes(...)` (aesthetics): biến nào nằm trên trục nào.
+- `geom_bar()`: vẽ hình gì (ở đây là cột).
+- Dấu `+` thêm một **lớp** mới. Ta sẽ thêm từng lớp để biểu đồ đẹp dần.
+
+Cài một lần: `install.packages("ggplot2")`, rồi mỗi lần dùng: `library(ggplot2)`.
+
+### Từ đơn giản đến đẹp: 6 bước
+```r
+library(ggplot2)
+survey <- read.csv("class_survey.csv")
+
+# Bước 1: dữ liệu + trục + cột
+ggplot(survey, aes(x = phuong_tien)) +
+  geom_bar()
+
+# Bước 2: sắp xếp cột từ cao đến thấp
+transport_order <- names(sort(table(survey$phuong_tien), decreasing = TRUE))
+survey$phuong_tien <- factor(survey$phuong_tien, levels = transport_order)
+
+# Bước 3: tô màu      -> geom_bar(fill = "#1C9C8C")
+# Bước 4: tiêu đề     -> + labs(title = ..., x = ..., y = ...)
+# Bước 5: ghi số      -> + geom_text(stat = "count", aes(label = after_stat(count)), vjust = -0.5)
+# Bước 6: giao diện   -> + theme_minimal(base_size = 14)
+```
+
+![Sáu bước làm đẹp biểu đồ cột](images/M02_L01_cac-buoc.png)
+
+### Biểu đồ cột nhóm: hai biến định tính
+```r
+ggplot(survey, aes(x = phuong_tien, fill = gioi_tinh)) +
+  geom_bar(position = "dodge") +       # "dodge": cột đứng cạnh nhau
+  labs(x = "Phương tiện", y = "Số học sinh", fill = "Giới tính") +
+  theme_minimal(base_size = 14)
+```
+
+![Biểu đồ cột nhóm](images/M02_L01_r08.png)
+
+Muốn so sánh **tỉ lệ** (vì số nam và nữ khác nhau), dùng `position = "fill"`: mỗi cột cao 100%.
+
+![Biểu đồ cột 100%](images/M02_L01_r09.png)
+
+**Diễn giải:** Trong số các bạn nữ, xe buýt chiếm tỉ lệ lớn nhất (8/25 = 32%). Ở các bạn nam, xe máy điện phổ biến nhất (6/15 = 40%).
+
+## Ý chính
+- Biến định tính → biểu đồ cột; chiều cao cột = tần số.
+- Sắp xếp cột từ cao đến thấp giúp so sánh nhanh hơn.
+- ggplot2 = dữ liệu + `aes()` + `geom_...()`, thêm từng lớp bằng dấu `+`.
+- Hai biến định tính: cột nhóm (`dodge`) để so số lượng, cột 100% (`fill`) để so tỉ lệ.
+
+## Lỗi hay gặp
+- **Quên dấu `+` ở cuối dòng**, hoặc đặt `+` ở đầu dòng mới: R nghĩ lệnh đã kết thúc.
+- **Viết `aes(x = "phuong_tien")` có ngoặc kép**: R vẽ một cột duy nhất tên "phuong_tien". Tên biến **không** có ngoặc kép.
+- **Dùng biểu đồ tròn khi có nhiều nhóm gần bằng nhau**: rất khó so sánh.
+
+## AI cùng học (10–15 phút)
+1. Chụp (hoặc tả) biểu đồ cột nhóm ở trên và hỏi AI: *"Biểu đồ này cho thấy điều gì?"*
+2. **Kiểm tra:** đối chiếu từng con số AI nói với `table(survey$gioi_tinh, survey$phuong_tien)`.
+3. Cố ý bỏ một dấu `+`, chạy code, dán lỗi vào AI và hỏi cách sửa. Chạy lại để kiểm tra.
+4. Ghi nhật ký dùng AI.
+
+**Câu hỏi suy ngẫm:** AI có đọc nhầm chiều cao cột hay nhầm màu không?
+
+## Bài tập trên lớp
+
+*Dữ liệu: `class_survey.csv` (dữ liệu giả lập)*
+
+1. Vẽ nhanh biểu đồ cột cho `gioi_tinh` bằng base R: `barplot(table(survey$___))`.
+2. Vẽ lại bằng ggplot2, làm theo 6 bước: màu cam `"#F08A24"`, tiêu đề "Giới tính lớp 10A", ghi số trên cột, `theme_minimal()`.
+3. Đổi vai trò hai biến: vẽ `x = gioi_tinh`, `fill = phuong_tien`, `position = "dodge"`. Trong các bạn nữ, phương tiện nào phổ biến nhất?
+4. **Vẽ trên giấy:** hỏi 8 bạn "Em thích môn nào nhất?" rồi vẽ biểu đồ cột bằng bút, cột sắp xếp từ cao đến thấp.
+5. **Diễn giải:** Vì sao biểu đồ cột 100% (`position = "fill"`) giúp so sánh nam và nữ công bằng hơn?
+
+## Bài tập về nhà
+
+*Dữ liệu: `ride_trips.csv` – 60 chuyến xe công nghệ (dữ liệu giả lập)*
+
+1. Vẽ biểu đồ cột cho `thanh_toan`, sắp xếp từ cao đến thấp, có số trên cột, tiêu đề và tên trục tiếng Việt.
+2. Vẽ biểu đồ cột nhóm: `x = loai_xe`, `fill = thanh_toan`, `position = "dodge"`.
+3. Vẽ lại câu 2 với `position = "fill"`. Tỉ lệ trả tiền mặt ở xe máy và ô tô có khác nhau nhiều không?
+4. **Câu hỏi mở:** Một bạn vẽ biểu đồ tròn cho `thanh_toan`. Em sẽ góp ý gì và vì sao?
+
+## Kiểm tra nhanh
+
+*5 câu, 5 phút. Không dùng AI.*
+
+**Câu 1.** Biến 'phương tiện đến trường' nên vẽ bằng biểu đồ nào?
+
+- A. Histogram
+- B. Biểu đồ cột
+- C. Biểu đồ đường
+- D. Biểu đồ phân tán
+
+**Câu 2.** Trong `ggplot(survey, aes(x = phuong_tien)) + geom_bar()`, phần `aes()` dùng để:
+
+- A. Chọn biến nằm trên trục
+- B. Chọn màu nền
+- C. Lưu biểu đồ
+- D. Tính trung bình
+
+**Câu 3.** Dấu `+` trong ggplot2 có nghĩa là:
+
+- A. Xoá biểu đồ
+- B. Cộng hai con số
+- C. Nối hai bộ dữ liệu
+- D. Thêm một lớp vào biểu đồ
+
+**Câu 4.** Muốn so sánh tỉ lệ phương tiện giữa nam (15 bạn) và nữ (25 bạn), nên dùng:
+
+- A. position = "dodge"
+- B. Bảng số không vẽ
+- C. position = "fill"
+- D. Biểu đồ tròn 3D
+
+**Câu 5.** Vì sao biểu đồ cột thường tốt hơn biểu đồ tròn?
+
+- A. Vì cột có nhiều màu hơn
+- B. Vì mắt so sánh chiều cao tốt hơn so sánh góc
+- C. Vì R không vẽ được hình tròn
+- D. Vì đẹp hơn
+
+## Tải về
+
+- 🖥️ Slide bài giảng: [M02_L01_bieu-do-dinh-tinh.html](files/M02_L01_bieu-do-dinh-tinh.html)
+- 📜 Script R: [M02_L01_bieu-do-dinh-tinh.R](files/M02_L01_bieu-do-dinh-tinh.R)
+- 📊 Dữ liệu: [class_survey.csv](files/class_survey.csv) *(dữ liệu giả lập)*
+- 📊 Dữ liệu: [ride_trips.csv](files/ride_trips.csv) *(dữ liệu giả lập)*
+
+*Mẹo: để file CSV cùng thư mục với script R hoặc file .Rmd.*
+
+## Tham khảo
+
+- Jarboui, *Statistics course videos*, Unit 2: <https://b-jarboui.github.io/statistics-course-videos/>
+- ggplot2: <https://ggplot2.tidyverse.org>

@@ -42,6 +42,11 @@ Ví dụ tay với 2; 4; 6: trung bình 4, các khoảng cách −2; 0; 2, bình
 ![Độ lệch chuẩn: khoảng cách đến trung bình](images/M01_L05_do-lech-chuan.png)
 
 
+**Trò chơi: thử tài mắt.** Bốn nhóm dưới đây đều có trung bình 7. Hãy xếp chúng từ **đồng đều nhất** đến **phân tán nhất** chỉ bằng mắt. Sau bài học, em sẽ kiểm tra bằng `sd()` (Bài tập trên lớp, câu 5).
+
+![Thử tài mắt](images/M01_L05_thu-tai-mat.png)
+
+
 ## Thực hành R cùng giảng viên
 ```r
 group_a <- c(6, 6.5, 7, 7.5, 8)
@@ -60,6 +65,11 @@ summary(survey$diem_toan)
 ```
 
 **Diễn giải:** Điểm Toán của lớp thường cách trung bình (6,58) khoảng 0,99 điểm. 50% bạn ở giữa có điểm từ 6 đến khoảng 7,06.
+
+**Khoảng ±1 độ lệch chuẩn:** tô màu vùng từ (trung bình − SD) đến (trung bình + SD): 27 trên 40 bạn (67,5%) nằm trong vùng này. Độ lệch chuẩn cho biết "phần lớn" các bạn cách trung bình bao xa.
+
+![Khoảng ±1 độ lệch chuẩn](images/M01_L05_khoang-1-sd.png)
+
 
 ## Ý chính
 - Cùng trung bình chưa chắc giống nhau: cần thêm số đo độ phân tán.
@@ -91,6 +101,15 @@ summary(survey$diem_toan)
 3. So sánh độ phân tán điểm Toán giữa nam và nữ:
    `tapply(survey$diem_toan, survey$gioi_tinh, ___)` (dùng `sd`, rồi `IQR`).
 4. **Diễn giải:** Nhóm nào có điểm Toán "đồng đều" hơn? Hai số đo có cho cùng kết luận không?
+5. **Kiểm tra trò chơi "thử tài mắt":** chạy code dưới đây và xếp 4 nhóm theo `sd()`. Em xếp bằng mắt có đúng không?
+   ```r
+   dev <- c(-3, -2, -1, -1, 0, 0, 0, 0, 1, 1, 2, 3)
+   group_a <- 7 + dev * 0.75
+   group_b <- 7 + dev * 0.25
+   group_c <- 7 + dev * 1
+   group_d <- 7 + dev * 0.5
+   sd(group_a); sd(group_b); sd(group_c); sd(group_d)
+   ```
 
 ## Bài tập về nhà
 

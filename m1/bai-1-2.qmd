@@ -20,6 +20,13 @@ Lớp 10A đã làm khảo sát 40 bạn và lưu kết quả vào file `class_s
 
 ![Lấy một cột bằng $ và một dòng bằng [dòng, cột]](images/M01_L02_lay-cot-lay-dong.png)
 
+**Trò chơi bản đồ kho báu:** `[dòng, cột]` giống toạ độ trên bản đồ. Ô ở dòng 2, cột 4 là điểm Toán của HS02.
+
+![Bản đồ kho báu](images/M01_L02_ban-do-kho-bau.png)
+
+Thử thách: `survey[3, 2]` và `survey[4, 6]` là gì? Đoán trước, rồi chạy trong R để kiểm tra.
+
+
 
 Bộ dữ liệu có 7 biến:
 

@@ -1,0 +1,30 @@
+---
+title: "M2 Charts + R Markdown"
+---
+
+![](images/M02_L01_chon-bieu-do.png){width=90%}
+
+## Goals
+
+After this module, you can:
+
+- Choose the right chart for the type of variable and the question.
+- Draw bar charts, histograms, boxplots, scatter plots and line charts.
+- Improve charts step by step with ggplot2: start simple, then add layers.
+- Spot misleading charts and redraw them honestly.
+- Write your first report with R Markdown.
+
+## Before you start
+
+Install the ggplot2 package (once): `install.packages("ggplot2")`. The data comes from [Module 1](../m1/index.qmd).
+
+## Lessons
+
+| Lesson | Topic | Length |
+|---|---|---|
+| [2.1](lesson-2-1.qmd) | Charts for categorical variables | 45 min |
+| [2.2](lesson-2-2.qmd) | Histograms and the shape of data | 45 min |
+| [2.3](lesson-2-3.qmd) | Boxplots and comparing groups | 45 min |
+| [2.4](lesson-2-4.qmd) | Scatter plots and line charts | 45 min |
+| [2.5](lesson-2-5.qmd) | The grammar of ggplot2 and misleading charts | 45 min |
+| [2.6](lesson-2-6.qmd) | My first report with R Markdown | 45 min |

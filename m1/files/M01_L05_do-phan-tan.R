@@ -37,6 +37,17 @@ sqrt(var(survey$diem_toan))     # bằng sd: độ lệch chuẩn là căn bậc
 # 5. Tóm tắt nhanh bằng summary() ----
 summary(survey$diem_toan)
 
+# 5b. Hình dung: khoảng ±1 độ lệch chuẩn quanh trung bình ----
+m <- mean(survey$diem_toan)
+s <- sd(survey$diem_toan)
+c(m - s, m + s)     # [1] 5.591904 7.570596
+# Đếm số bạn nằm trong khoảng (dấu & nghĩa là "và")
+sum(survey$diem_toan >= m - s & survey$diem_toan <= m + s)   # [1] 27
+hist(survey$diem_toan, breaks = seq(4, 9.5, 0.5), col = "lightblue",
+     main = "Điểm Toán và khoảng ±1 độ lệch chuẩn", xlab = "Điểm Toán", ylab = "Số học sinh")
+abline(v = m, col = "orange", lwd = 3)                  # trung bình
+abline(v = c(m - s, m + s), col = "navy", lwd = 3, lty = 2)   # trung bình ± 1 SD
+
 # 6. Diễn giải ----
 # Điểm Toán của lớp thường cách trung bình (6,58) khoảng 0,99 điểm.
 # 50% bạn ở giữa có điểm từ 6 đến khoảng 7,06 (7,0625).

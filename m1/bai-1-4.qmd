@@ -54,6 +54,17 @@ Bỏ bạn HS17 ra: trung bình còn **127,7**, trung vị vẫn là **130**.
 
 **Diễn giải:** Chỉ một bạn có 1.000 nghìn đồng đã kéo số trung bình lên thêm gần 22 nghìn. Điều này có nghĩa là khi có giá trị ngoại lai, trung vị mô tả "bạn điển hình" tốt hơn.
 
+**Thí nghiệm: xem trung bình "chạy".** Giả sử tiền của HS17 tăng dần: 200, rồi 500, rồi 1.000 nghìn đồng. Trung bình chạy theo (129,5 → 137 → 149,5), còn trung vị đứng yên ở 130.
+
+![Xem số trung bình chạy đi đâu](images/M01_L04_trung-binh-chay.png)
+
+```r
+pocket <- survey$tien_tieu_vat   # bản sao để thử
+pocket[17] <- 500
+mean(pocket); median(pocket)     # [1] 137   [1] 130
+```
+
+
 ## Ý chính
 - Trung bình dùng **mọi** giá trị nên bị giá trị ngoại lai kéo lệch.
 - Trung vị chỉ quan tâm vị trí ở giữa nên **ít bị ảnh hưởng**.

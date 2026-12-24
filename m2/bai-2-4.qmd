@@ -1,0 +1,152 @@
+---
+title: "Bài 2.4: Biểu đồ phân tán và biểu đồ đường"
+---
+
+*Thời lượng: 45 phút (THPT) · Script: `M02_L04_phan-tan-va-duong.R` · Dữ liệu: `class_survey.csv`, `hanoi_weather.csv` (dữ liệu giả lập)*
+
+## Mục tiêu bài học
+- **Vẽ** biểu đồ phân tán (scatter plot) cho hai biến định lượng.
+- **Mô tả** mối liên hệ: thuận, nghịch, không liên hệ.
+- **Vẽ** biểu đồ đường cho dữ liệu theo thời gian.
+- **Phân biệt** liên hệ và nguyên nhân.
+
+## Tình huống mở đầu
+Các bạn tự học nhiều giờ hơn có điểm Toán cao hơn không? Để trả lời, ta cần nhìn **hai biến cùng lúc**.
+
+## Trực giác trước, công thức sau
+Mỗi học sinh là **một chấm**: vị trí ngang = giờ tự học, vị trí dọc = điểm Toán. Nhìn đám chấm, ta thấy xu hướng:
+
+![Ba kiểu liên hệ](images/M02_L04_ba-kieu-lien-he.png)
+
+Nhưng cẩn thận: hai thứ cùng tăng **chưa chắc** cái này gây ra cái kia.
+
+![Liên hệ chưa chắc là nguyên nhân](images/M02_L04_lien-he-va-nhan-qua.png)
+
+## Thực hành R cùng giảng viên
+### Biểu đồ phân tán
+```r
+library(ggplot2)
+survey <- read.csv("class_survey.csv")
+
+# Bước 1: mỗi học sinh là một chấm
+ggplot(survey, aes(x = gio_tu_hoc, y = diem_toan)) +
+  geom_point()
+
+# Bước 2: chấm to, có màu, hơi trong suốt -> geom_point(size = 3, colour = "#1C9C8C", alpha = 0.7)
+# Bước 3: đường xu hướng -> + geom_smooth(method = "lm", formula = y ~ x, se = FALSE)
+# Bước 4: tiêu đề + giao diện
+```
+
+![Bốn bước vẽ biểu đồ phân tán](images/M02_L04_cac-buoc.png)
+
+**Diễn giải:** Đám chấm đi lên từ trái sang phải: bạn tự học nhiều hơn **thường** có điểm cao hơn (liên hệ **thuận**). Nhưng vẫn có bạn học 3 giờ mà được 6 điểm: liên hệ không phải là quy luật tuyệt đối.
+
+![Giờ ngủ và điểm Toán](images/M02_L04_r06.png)
+
+Với giờ ngủ, các chấm rải đều, không có xu hướng: **không liên hệ** rõ.
+
+### Biểu đồ đường: thay đổi theo thời gian
+```r
+weather <- read.csv("hanoi_weather.csv")
+ggplot(weather, aes(x = thang, y = nhiet_do, colour = factor(nam))) +
+  geom_line(linewidth = 1.2) +
+  geom_point(size = 2.5) +
+  scale_x_continuous(breaks = 1:12) +     # hiện đủ 12 tháng
+  labs(x = "Tháng", y = "Nhiệt độ (°C)", colour = "Năm") +
+  theme_minimal(base_size = 14)
+```
+
+![Nhiệt độ theo tháng](images/M02_L04_r08.png)
+
+**Diễn giải:** Nhiệt độ tăng từ tháng 1, cao nhất khoảng tháng 6–8 (gần 30 °C), rồi giảm. Hai năm có hình dạng gần giống nhau.
+
+## Ý chính
+- Hai biến định lượng → biểu đồ phân tán; mỗi chấm là một đơn vị quan sát.
+- Liên hệ thuận (cùng tăng), nghịch (một tăng một giảm), hoặc không liên hệ.
+- Thời gian trên trục x → biểu đồ đường; nối các điểm theo thứ tự thời gian.
+- **Liên hệ ≠ nguyên nhân.**
+
+## Lỗi hay gặp
+- **Nối các chấm của biểu đồ phân tán thành đường**: chỉ nối khi trục x là thời gian.
+- **Quên `factor(nam)`**: R coi năm là số liên tục và tô màu chuyển dần, khó đọc.
+- **Kết luận "tự học làm tăng điểm"** chỉ từ biểu đồ: có thể bạn chăm học cũng có nhiều yếu tố khác (học thêm, ngủ đủ…).
+
+## AI cùng học (10–15 phút)
+1. Mô tả biểu đồ giờ tự học – điểm Toán cho AI và hỏi: *"Có thể kết luận tự học nhiều làm điểm cao hơn không?"*
+2. **Kiểm tra:** câu trả lời của AI có phân biệt liên hệ và nguyên nhân không? Có nêu biến gây nhiễu không?
+3. Nhờ AI viết code vẽ lượng mưa theo tháng (biểu đồ đường). Chạy code; sửa nếu lỗi. Đánh dấu `# (AI gợi ý, đã kiểm tra)`.
+
+**Câu hỏi suy ngẫm:** AI có "quá tự tin" khi nói về nguyên nhân không?
+
+## Bài tập trên lớp
+
+*Dữ liệu: `class_survey.csv`, `hanoi_weather.csv` (dữ liệu giả lập)*
+
+1. Vẽ biểu đồ phân tán `gio_tu_hoc` (x) và `gio_ngu` (y). Có liên hệ không? (gợi ý: dùng `geom_jitter(width = 0.05, height = 0.05)` vì nhiều chấm trùng nhau)
+2. Vẽ biểu đồ phân tán `tien_tieu_vat` và `diem_toan`. Chấm nào nằm tách hẳn ra? Nó ảnh hưởng thế nào đến bức tranh?
+3. Vẽ biểu đồ đường cho `luong_mua` theo `thang`, mỗi năm một màu. Tháng nào mưa nhiều nhất?
+4. **Vẽ trên giấy:** nghĩ ra một ví dụ trong cuộc sống cho mỗi kiểu: thuận, nghịch, không liên hệ. Vẽ phác một biểu đồ phân tán cho mỗi ví dụ.
+
+## Bài tập về nhà
+
+*Dữ liệu: `ride_trips.csv`, `rice_prices.csv` (dữ liệu giả lập)*
+
+1. Vẽ biểu đồ phân tán `quang_duong` (x) và `gia_cuoc` (y), tô màu theo `loai_xe`, thêm `geom_smooth(method = "lm", formula = y ~ x, se = FALSE)`. Mô tả liên hệ.
+2. Hai đường xu hướng có độ dốc khác nhau không? Điều đó nói gì về giá mỗi km của xe máy và ô tô?
+3. Vẽ biểu đồ đường `gia_gao` theo `tuan`, mỗi chợ một màu. Chợ nào giá "lên xuống" nhiều hơn?
+4. **Câu hỏi mở:** Tìm một ví dụ trên báo hoặc mạng xã hội nói "A làm tăng B" chỉ dựa trên việc A và B cùng tăng. Em có đồng ý không? Có biến gây nhiễu nào không?
+
+## Kiểm tra nhanh
+
+*5 câu, 5 phút. Không dùng AI.*
+
+**Câu 1.** Biểu đồ phân tán dùng cho:
+
+- A. Một biến theo nhóm
+- B. Tỉ lệ phần trăm
+- C. Hai biến định lượng
+- D. Một biến định tính
+
+**Câu 2.** Đám chấm đi xuống từ trái sang phải cho thấy liên hệ:
+
+- A. Hai đỉnh
+- B. Nghịch
+- C. Thuận
+- D. Không liên hệ
+
+**Câu 3.** Khi nào nên nối các điểm thành đường?
+
+- A. Khi có ngoại lai
+- B. Luôn luôn
+- C. Khi trục x là thời gian
+- D. Khi có nhiều chấm
+
+**Câu 4.** Số kem bán ra và số người đi bơi cùng tăng vào mùa hè. Kết luận đúng:
+
+- A. Ăn kem làm người ta đi bơi
+- B. Cả hai có thể cùng do trời nóng
+- C. Đi bơi làm người ta ăn kem
+- D. Không có liên hệ
+
+**Câu 5.** Trong `aes(colour = factor(nam))`, `factor()` giúp:
+
+- A. Tính trung bình năm
+- B. Sắp xếp dữ liệu
+- C. Xoá năm thiếu
+- D. Coi năm là nhóm, mỗi năm một màu riêng
+
+## Tải về
+
+- 🖥️ Slide bài giảng: [M02_L04_phan-tan-va-duong.html](files/M02_L04_phan-tan-va-duong.html)
+- 📜 Script R: [M02_L04_phan-tan-va-duong.R](files/M02_L04_phan-tan-va-duong.R)
+- 📊 Dữ liệu: [class_survey.csv](files/class_survey.csv) *(dữ liệu giả lập)*
+- 📊 Dữ liệu: [hanoi_weather.csv](files/hanoi_weather.csv) *(dữ liệu giả lập)*
+- 📊 Dữ liệu: [ride_trips.csv](files/ride_trips.csv) *(dữ liệu giả lập)*
+- 📊 Dữ liệu: [rice_prices.csv](files/rice_prices.csv) *(dữ liệu giả lập)*
+
+*Mẹo: để file CSV cùng thư mục với script R hoặc file .Rmd.*
+
+## Tham khảo
+
+- Jarboui, *Statistics course videos*, Unit 2: <https://b-jarboui.github.io/statistics-course-videos/>
+- ggplot2: <https://ggplot2.tidyverse.org>

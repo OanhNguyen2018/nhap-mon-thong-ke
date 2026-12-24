@@ -2,10 +2,29 @@
 title: "M2 Biểu đồ + R Markdown"
 ---
 
+![](images/M02_L01_chon-bieu-do.png){width=90%}
+
 ## Mục tiêu
 
-*(Sẽ bổ sung.)*
+Sau mô-đun này, các em có thể:
+
+- Chọn biểu đồ phù hợp với loại biến và câu hỏi.
+- Vẽ biểu đồ cột, histogram, biểu đồ hộp, biểu đồ phân tán và biểu đồ đường.
+- Làm đẹp biểu đồ từng bước với ggplot2: bắt đầu đơn giản, thêm dần từng lớp.
+- Nhận ra biểu đồ gây hiểu lầm và vẽ lại cho trung thực.
+- Viết báo cáo đầu tiên bằng R Markdown.
+
+## Trước khi bắt đầu
+
+Cài gói ggplot2 (một lần): `install.packages("ggplot2")`. Dữ liệu dùng lại từ [Mô-đun 1](../m1/index.qmd).
 
 ## Các bài học
 
-*(Danh sách bài học sẽ được thêm sau khi duyệt đề cương.)*
+| Bài | Nội dung | Thời lượng |
+|---|---|---|
+| [2.1](bai-2-1.qmd) | Biểu đồ cho biến định tính | 45 phút |
+| [2.2](bai-2-2.qmd) | Biểu đồ tần số (histogram) và hình dạng dữ liệu | 45 phút |
+| [2.3](bai-2-3.qmd) | Biểu đồ hộp (boxplot) và so sánh nhóm | 45 phút |
+| [2.4](bai-2-4.qmd) | Biểu đồ phân tán và biểu đồ đường | 45 phút |
+| [2.5](bai-2-5.qmd) | Ngữ pháp ggplot2 và biểu đồ gây hiểu lầm | 45 phút |
+| [2.6](bai-2-6.qmd) | Báo cáo đầu tiên với R Markdown | 45 phút |

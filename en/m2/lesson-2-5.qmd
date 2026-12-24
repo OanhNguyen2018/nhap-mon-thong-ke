@@ -1,0 +1,159 @@
+---
+title: "Lesson 2.5: The grammar of ggplot2 and misleading charts"
+---
+
+*Length: 45 minutes (high school) · Script: `M02_L05_ggplot2-and-misleading-charts.R` · Data: `ride_trips.csv`, `rice_prices.csv` (simulated data)*
+
+## Learning goals
+- **Explain** the layers of a ggplot2 chart.
+- **Use** `facet_wrap()` to split a chart into panels and `ggsave()` to save it.
+- **Spot** misleading charts (cut-off axes, enlarged pictures) and **fix** them.
+
+## Opening question
+An advert shows: "Rice at Market B is many times more expensive than at Market A!" Is that true? Today you learn both to draw beautiful charts and **not to be fooled by charts**.
+
+## Intuition first, formula later
+Every ggplot2 chart is several **layers** stacked on top of each other, like see-through sheets:
+
+![The layers of ggplot2](images/M02_L05_cac-lop-ggplot.png)
+
+## R practice with your teacher
+### Build layer by layer
+```r
+library(ggplot2)
+trips <- read.csv("ride_trips.csv")
+
+p <- ggplot(trips, aes(x = distance, y = fare))     # layer 1: no shapes yet
+p + geom_point()                                    # layer 2: dots
+p + geom_point(aes(colour = vehicle), size = 3)     # layer 3: colour by group
+# layer 4: + labs(...)    layer 5: + theme_minimal(base_size = 14)
+```
+
+![Five layers of a chart](images/M02_L05_cac-buoc.png)
+
+Tip: save the chart under a name (`p`, `chart`) and add layers one at a time, without retyping everything.
+
+### Panels and saving charts
+```r
+chart + facet_wrap(~ vehicle)        # one panel per vehicle
+ggsave("fare-chart.png", chart, width = 8, height = 5, dpi = 150)
+```
+
+![Panels by vehicle](images/M02_L05_r06.png)
+
+### Misleading charts
+**1. A cut-off axis.** Mean rice price: Market A 15.84; Market B 16.48 thousand VND/kg: a difference of only about **4%**.
+
+![Same numbers, two pictures](images/M02_L05_truc-bi-cat.png)
+
+```r
+rice <- read.csv("rice_prices.csv")
+rice_mean <- aggregate(rice_price ~ market, data = rice, FUN = mean)
+
+ggplot(rice_mean, aes(x = market, y = rice_price)) +
+  geom_col() +
+  coord_cartesian(ylim = c(15.7, 16.5))   # cut-off axis: MISLEADING
+
+ggplot(rice_mean, aes(x = market, y = rice_price)) +
+  geom_col()                               # axis from 0: HONEST
+```
+
+**2. Enlarged pictures.** Double the height of a picture and its area becomes **four** times bigger, so it looks "much bigger".
+
+![Enlarged pictures](images/M02_L05_hinh-phong-to.png)
+
+**Three questions to check any chart:**
+1. Where does the axis start? (bar charts must start at 0)
+2. What are the units? Is the data source given?
+3. Are the picture sizes in proportion to the numbers?
+
+## Key ideas
+- ggplot2 = data + `aes()` + `geom` + `labs` + `theme`, stacked layer by layer.
+- `facet_wrap(~ group)` splits a chart into panels; `ggsave()` saves it as an image file.
+- Bar charts must start at 0.
+- Pictures must have areas in proportion to the numbers.
+
+## Common mistakes
+- **Using `geom_bar()` when you already have the means:** `geom_bar()` counts by itself; for ready-made numbers, use `geom_col()`.
+- **Thinking a cut-off axis is always wrong:** for **line** charts (e.g. temperature), the axis doesn't need to start at 0. The "start at 0" rule is for **bar** charts.
+- **Forgetting that `ggsave()` saves into the working directory:** look for the file in the Files pane.
+
+## Learning with AI (10–15 minutes)
+1. Draw the "misleading" rice chart, describe it to an AI and ask: *"Is this chart honest?"*
+2. **Check:** did the AI notice the cut-off axis? Work out the percentage difference yourself: `(16.475 - 15.84) / 15.84 * 100`.
+3. Ask the AI for a more honest way to draw it. Try it.
+
+**Reflection:** If the AI didn't notice, how would you ask again so it pays attention to the axis?
+
+## In-class exercises
+
+*Data: `hanoi_weather.csv` (simulated data)*
+
+1. Build a scatter plot of `temperature` (x) and `rainfall` (y) layer by layer: save `p <- ggplot(...)`, then add `geom_point()`, colour by `season`, labels and `theme_minimal()`. Describe the relationship.
+2. Draw a line chart of temperature by month, split into panels by year: `+ facet_wrap(~ year)`.
+3. Save the chart from question 1 as `temperature-and-rain.png` with `ggsave()`. Find the file in the Files pane.
+4. **Chart detective:** look at the "Same numbers, two pictures" figure. Write 2 sentences explaining why the left chart is misleading.
+
+## Homework
+
+*Data: `class_survey.csv` (simulated data)*
+
+1. Calculate the mean math score by gender: `aggregate(math_score ~ gender, data = survey, FUN = mean)`.
+2. Draw two bar charts: one **misleading** (`coord_cartesian(ylim = c(6.4, 6.8))`) and one **honest**. Give each a fitting title.
+3. What is the real percentage difference between boys and girls?
+4. **Open question:** Find a chart in the news, an advert or on social media that you think is misleading. Take a screenshot and use the "three questions" to explain.
+
+## Quick quiz
+
+*5 questions, 5 minutes. No AI.*
+
+**Question 1.** In ggplot2, which layer sets the overall look (background, text size)?
+
+- A. geom_point()
+- B. labs()
+- C. theme_minimal()
+- D. aes()
+
+**Question 2.** What does `facet_wrap(~ vehicle)` do?
+
+- A. Sorts vehicles
+- B. Splits the chart into panels, one per vehicle
+- C. Removes vehicles
+- D. Changes colours by vehicle
+
+**Question 3.** A bar chart whose y axis starts at 15.7 instead of 0 will:
+
+- A. Change nothing
+- B. Be more honest
+- C. Make a small difference look huge
+- D. Make all bars equal
+
+**Question 4.** With means already calculated in a table, you should use:
+
+- A. geom_bar()
+- B. geom_col()
+- C. geom_boxplot()
+- D. geom_histogram()
+
+**Question 5.** If one picture of a rice bag is twice as tall as another, its area is:
+
+- A. the same
+- B. 8 times
+- C. 4 times
+- D. 2 times
+
+## Downloads
+
+- 🖥️ Lesson slides: [M02_L05_ggplot2-and-misleading-charts.html](files/M02_L05_ggplot2-and-misleading-charts.html)
+- 📜 R script: [M02_L05_ggplot2-and-misleading-charts.R](files/M02_L05_ggplot2-and-misleading-charts.R)
+- 📊 Data: [ride_trips.csv](files/ride_trips.csv) *(simulated data)*
+- 📊 Data: [rice_prices.csv](files/rice_prices.csv) *(simulated data)*
+- 📊 Data: [hanoi_weather.csv](files/hanoi_weather.csv) *(simulated data)*
+- 📊 Data: [class_survey.csv](files/class_survey.csv) *(simulated data)*
+
+*Tip: keep the CSV file in the same folder as the R script or .Rmd file.*
+
+## References
+
+- Jarboui, *Statistics course videos*, Unit 2: <https://b-jarboui.github.io/statistics-course-videos/>
+- ggplot2: <https://ggplot2.tidyverse.org>

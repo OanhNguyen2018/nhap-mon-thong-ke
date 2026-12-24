@@ -51,6 +51,16 @@ Without student HS17: the mean drops to **127.7**, the median stays at **130**.
 
 **Interpretation:** One student with 1,000 thousand VND pulled the mean up by almost 22 thousand. This means that when there is an outlier, the median describes the "typical student" better.
 
+**Experiment: watch the mean "move".** Suppose HS17's pocket money grows: 200, then 500, then 1,000 thousand VND. The mean follows it (129.5 → 137 → 149.5), but the median stays at 130.
+
+![Watch the mean move](images/M01_L04_trung-binh-chay.png)
+
+```r
+pocket <- survey$pocket_money   # a copy to play with
+pocket[17] <- 500
+mean(pocket); median(pocket)    # [1] 137   [1] 130
+```
+
 ## Key ideas
 - The mean uses **every** value, so outliers pull it.
 - The median only cares about the middle position, so it is **barely affected**.

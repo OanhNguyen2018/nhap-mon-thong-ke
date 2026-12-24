@@ -1,0 +1,151 @@
+---
+title: "Lesson 2.3: Boxplots and comparing groups"
+---
+
+*Length: 45 minutes (high school) · Script: `M02_L03_boxplots.R` · Data: `class_survey.csv` (simulated data)*
+
+## Learning goals
+- **Read** a boxplot: the five-number summary.
+- **Find** outliers with the 1.5 × IQR rule.
+- **Compare** a numerical variable across groups.
+
+## Opening question
+How do boys' and girls' math scores differ? Two histograms side by side are messy. A boxplot packs each group into **one small box** that is easy to put side by side.
+
+## Intuition first, formula later
+A boxplot is a "summary" of the data dots:
+
+![How to read a boxplot](images/M02_L03_doc-bieu-do-hop.png)
+
+- The **box** goes from Q1 to Q3: it holds the **middle 50% of students**. The box length = IQR.
+- The **line inside the box** is the median.
+- The **whiskers** reach the furthest values that are **not** outliers.
+- **Separate dots** are outliers.
+
+Outliers are found with "fences":
+
+$$\text{lower fence} = Q_1 - 1.5 \times IQR, \qquad \text{upper fence} = Q_3 + 1.5 \times IQR$$
+
+![The 1.5 × IQR rule](images/M02_L03_hang-rao-ngoai-lai.png)
+
+## R practice with your teacher
+```r
+library(ggplot2)
+survey <- read.csv("class_survey.csv")
+
+quantile(survey$math_score)     # 4.25  6.00  6.625  7.0625  9.25
+q1 <- quantile(survey$math_score, 0.25)
+q3 <- quantile(survey$math_score, 0.75)
+iqr <- q3 - q1                  # 1.0625
+q1 - 1.5 * iqr                  # 4.40625
+q3 + 1.5 * iqr                  # 8.65625  -> 4.25 and 9.25 are outliers
+
+# Step 1: one box
+ggplot(survey, aes(x = math_score)) + geom_boxplot()
+# Step 2: compare two groups
+ggplot(survey, aes(x = gender, y = math_score)) + geom_boxplot()
+# Step 3: colour by group       -> aes(fill = gender), scale_fill_manual(...)
+# Step 4: sprinkle every dot     -> + geom_jitter(width = 0.1)
+# Step 5: titles + theme
+```
+
+![Five steps to a boxplot](images/M02_L03_cac-buoc.png)
+
+*(In step 1, the vertical axis means nothing: there is only one box.)*
+
+**Interpretation:** The median math score of boys (6.75) is a little higher than girls' (6.25), but the girls' box and whiskers are longer: girls' scores are **more spread out**. Both 4.25 and 9.25 are girls' scores. Within the girls' own box, only 9.25 is an outlier: the girls' box is wider, so its fences are further away.
+
+### A very clear outlier: pocket money
+![Pocket money: an outlier](images/M02_L03_r07.png)
+
+Q1 = 97.5; Q3 = 162.5; IQR = 65 → upper fence = 162.5 + 97.5 = **260**. Student HS17 (1,000 thousand) is far beyond the fence.
+
+## Key ideas
+- Boxplot = 5 numbers: minimum, Q1, median, Q3, maximum (not counting outliers).
+- The box = the middle 50%; a long box = spread-out data.
+- Outlier: more than 1.5 × IQR from the box.
+- Boxplots are great for **comparing several groups**; add the dots so you don't "hide" the data.
+
+## Common mistakes
+- **Thinking the box holds the *smallest* half of the values:** the box holds the **middle** 50%.
+- **Thinking an outlier is "wrong":** an outlier can be real (one student gets a lot of pocket money). Check it; don't just delete it.
+- **Seeing a slightly different Q3 in `boxplot()` and `quantile()`:** they calculate slightly differently for small data (7.125 and 7.0625). Both are fine.
+
+## Learning with AI (10–15 minutes)
+1. Ask an AI: *"For the data 3, 5, 6, 8, 12, 30, is 30 an outlier? Explain with the 1.5 × IQR rule."*
+2. **Check:** calculate in R: `x <- c(3, 5, 6, 8, 12, 30); quantile(x); IQR(x)`, then work out the upper fence yourself.
+3. Compare: did the AI calculate quartiles the same way as R?
+
+**Reflection:** If the AI and R give slightly different Q1 and Q3, does the conclusion about the outlier change?
+
+## In-class exercises
+
+*Data: `class_survey.csv` (simulated data)*
+
+1. Calculate `quantile(survey$sleep_hours)`, then the two fences. Does anyone sleep an "outlier" amount?
+2. Draw a boxplot of `study_hours` by `gender`, coloured, with dots. Which group has the higher median?
+3. Draw a boxplot of `math_score` by `transport` (4 boxes). Which group has the highest median?
+4. **Draw on paper:** for the 5 numbers 3, 5, 6, 8, 12, find Q1, the median and Q3 (check with `quantile()`) and draw a boxplot on a number line.
+
+## Homework
+
+*Data: `rice_prices.csv`, `ride_trips.csv` (simulated data)*
+
+1. Draw a boxplot of `rice_price` by `market`, coloured, with dots. Which market has more stable prices? Which part of the box tells you?
+2. Draw a boxplot of `fare` by `vehicle`. Compare the medians of the two vehicles.
+3. Does the chart in question 2 have an outlier? Which trip is it? (hint: `trips[trips$fare == ___, ]`)
+4. **Open question:** Should we delete that outlier trip from the data? Why?
+
+## Quick quiz
+
+*5 questions, 5 minutes. No AI.*
+
+**Question 1.** The line in the middle of a boxplot's box is the:
+
+- A. Mode
+- B. Median
+- C. Q3
+- D. Mean
+
+**Question 2.** The box of a boxplot holds:
+
+- A. The middle 50% of values
+- B. Only outliers
+- C. The smallest 50% of values
+- D. All values
+
+**Question 3.** Q1 = 10, Q3 = 20. The upper fence is:
+
+- A. 40
+- B. 25
+- C. 35
+- D. 30
+
+**Question 4.** Two groups have similar medians, but group B's box is twice as long. This means:
+
+- A. Group B has outliers
+- B. Group B has a higher mean
+- C. Group B's data is more spread out
+- D. Group B has fewer people
+
+**Question 5.** When you see an outlier, the first thing to do is:
+
+- A. Check whether it is real
+- B. Delete it at once
+- C. Drop the whole variable
+- D. Replace it with the mean
+
+## Downloads
+
+- 🖥️ Lesson slides: [M02_L03_boxplots.html](files/M02_L03_boxplots.html)
+- 📜 R script: [M02_L03_boxplots.R](files/M02_L03_boxplots.R)
+- 📊 Data: [class_survey.csv](files/class_survey.csv) *(simulated data)*
+- 📊 Data: [rice_prices.csv](files/rice_prices.csv) *(simulated data)*
+- 📊 Data: [ride_trips.csv](files/ride_trips.csv) *(simulated data)*
+
+*Tip: keep the CSV file in the same folder as the R script or .Rmd file.*
+
+## References
+
+- Jarboui, *Statistics course videos*, Unit 2: <https://b-jarboui.github.io/statistics-course-videos/>
+- ggplot2: <https://ggplot2.tidyverse.org>

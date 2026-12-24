@@ -15,6 +15,15 @@ Sau bài này, các em có thể:
 Cô chủ nhiệm lớp 10A hỏi: *"Các bạn trong lớp thường đến trường bằng gì? Mỗi ngày tự học bao nhiêu giờ?"*
 Để trả lời, ta không đoán. Ta **hỏi từng bạn, ghi lại câu trả lời**, rồi tóm tắt. Đó chính là thống kê.
 
+![Dữ liệu ở quanh em](images/M01_L01_du-lieu-quanh-em.png)
+
+Dữ liệu ở khắp nơi: giờ ngủ, giá bánh mì, số bước chân, ứng dụng em hay dùng... Mỗi con số, mỗi lựa chọn đều là dữ liệu.
+
+**Trò chơi: đoán trước, kiểm tra sau.** Trước khi học, mỗi bạn ghi ra giấy: *"Lớp 10A có bao nhiêu bạn đi xe đạp?"* Cuối Bài 1.3, chúng ta sẽ kiểm tra bằng dữ liệu.
+
+![Đoán trước, kiểm tra sau](images/M01_L01_doan-roi-kiem-tra.png)
+
+
 ## Trực giác trước, công thức sau
 Hãy hình dung một bảng điểm danh mở rộng:
 

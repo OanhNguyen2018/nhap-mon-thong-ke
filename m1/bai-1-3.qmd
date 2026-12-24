@@ -24,6 +24,11 @@ $$\text{tần suất} = \frac{\text{tần số của nhóm}}{\text{tổng số �
 
 Nhân với 100 ta được **phần trăm**. Tổng các tần suất luôn bằng 1 (hay 100%).
 
+**Biểu đồ ô vuông:** vẽ 100 ô, mỗi ô là 1%. Ví dụ với 60 chuyến xe công nghệ (dùng ở bài tập về nhà): 50% trả bằng ví điện tử, 40% tiền mặt, 10% thẻ ngân hàng. Đếm ô là biết phần trăm!
+
+![Biểu đồ ô vuông](images/M01_L03_bieu-do-o-vuong.png)
+
+
 ## Thực hành R cùng giảng viên
 ```r
 survey <- read.csv("class_survey.csv")
@@ -45,6 +50,13 @@ barplot(sort(transport_count, decreasing = TRUE))   # hình dung nhanh (học k�
 ![Biểu đồ cột phương tiện đến trường](images/M01_L03_bieu-do-cot-phuong-tien.png)
 
 **Diễn giải:** Xe máy điện phổ biến nhất: 12/40 bạn, tức 30%. Điều này có nghĩa là cứ 10 bạn thì khoảng 3 bạn đi xe máy điện.
+
+**Bảng hai chiều tô màu:** thay vì đọc từng con số, ta tô màu ô: ô càng đậm, càng nhiều bạn. Mắt nhìn ra ngay ô nổi bật nhất.
+
+![Bảng hai chiều tô màu](images/M01_L03_bang-mau.png)
+
+**Kiểm tra lời đoán ở Bài 1.1:** lớp có **9** bạn đi xe đạp. Em đoán gần đúng không?
+
 
 ## Ý chính
 - Tần số = đếm; tần suất = tần số ÷ tổng.

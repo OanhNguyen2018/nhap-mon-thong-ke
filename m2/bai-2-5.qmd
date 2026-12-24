@@ -1,0 +1,159 @@
+---
+title: "Bài 2.5: Ngữ pháp ggplot2 và biểu đồ gây hiểu lầm"
+---
+
+*Thời lượng: 45 phút (THPT) · Script: `M02_L05_ggplot2-va-bieu-do-gay-hieu-lam.R` · Dữ liệu: `ride_trips.csv`, `rice_prices.csv` (dữ liệu giả lập)*
+
+## Mục tiêu bài học
+- **Giải thích** các lớp của một biểu đồ ggplot2.
+- **Dùng** `facet_wrap()` để chia ô và `ggsave()` để lưu biểu đồ.
+- **Nhận ra** biểu đồ gây hiểu lầm (trục bị cắt, hình vẽ phóng to) và **sửa** cho trung thực.
+
+## Tình huống mở đầu
+Một quảng cáo vẽ: "Giá gạo ở chợ B đắt gấp nhiều lần chợ A!". Có thật không? Hôm nay các em vừa học vẽ đẹp, vừa học cách **không bị biểu đồ lừa**.
+
+## Trực giác trước, công thức sau
+Mỗi biểu đồ ggplot2 là nhiều **lớp** chồng lên nhau, như các tờ giấy trong suốt:
+
+![Các lớp của ggplot2](images/M02_L05_cac-lop-ggplot.png)
+
+## Thực hành R cùng giảng viên
+### Xây từng lớp
+```r
+library(ggplot2)
+trips <- read.csv("ride_trips.csv")
+
+p <- ggplot(trips, aes(x = quang_duong, y = gia_cuoc))   # lớp 1: chưa có hình
+p + geom_point()                                          # lớp 2: chấm
+p + geom_point(aes(colour = loai_xe), size = 3)           # lớp 3: màu theo nhóm
+# lớp 4: + labs(...)    lớp 5: + theme_minimal(base_size = 14)
+```
+
+![Năm lớp của biểu đồ](images/M02_L05_cac-buoc.png)
+
+Mẹo: lưu biểu đồ vào một tên (`p`, `chart`) rồi thêm lớp dần, không phải gõ lại từ đầu.
+
+### Chia ô và lưu biểu đồ
+```r
+chart + facet_wrap(~ loai_xe)        # mỗi loại xe một ô
+ggsave("bieu-do-gia-cuoc.png", chart, width = 8, height = 5, dpi = 150)
+```
+
+![Chia ô theo loại xe](images/M02_L05_r06.png)
+
+### Biểu đồ gây hiểu lầm
+**1. Trục bị cắt.** Giá gạo trung bình: Chợ A 15,84; Chợ B 16,48 nghìn đồng/kg: chỉ chênh khoảng **4%**.
+
+![Cùng số liệu, hai cách vẽ](images/M02_L05_truc-bi-cat.png)
+
+```r
+rice <- read.csv("rice_prices.csv")
+rice_mean <- aggregate(gia_gao ~ cho, data = rice, FUN = mean)
+
+ggplot(rice_mean, aes(x = cho, y = gia_gao)) +
+  geom_col() +
+  coord_cartesian(ylim = c(15.7, 16.5))   # cắt trục: GÂY HIỂU LẦM
+
+ggplot(rice_mean, aes(x = cho, y = gia_gao)) +
+  geom_col()                               # trục từ 0: TRUNG THỰC
+```
+
+**2. Hình vẽ phóng to.** Gấp đôi chiều cao một hình thì diện tích gấp **bốn** lần, mắt ta thấy "to hơn nhiều".
+
+![Hình vẽ phóng to](images/M02_L05_hinh-phong-to.png)
+
+**Ba câu hỏi kiểm tra một biểu đồ:**
+1. Trục bắt đầu từ đâu? (biểu đồ cột phải bắt đầu từ 0)
+2. Đơn vị là gì? Có ghi nguồn dữ liệu không?
+3. Kích thước hình có tỉ lệ đúng với con số không?
+
+## Ý chính
+- ggplot2 = dữ liệu + `aes()` + `geom` + `labs` + `theme`, chồng từng lớp.
+- `facet_wrap(~ nhóm)` chia biểu đồ thành nhiều ô; `ggsave()` lưu thành file ảnh.
+- Biểu đồ cột phải bắt đầu từ 0.
+- Hình vẽ phải có diện tích tỉ lệ với con số.
+
+## Lỗi hay gặp
+- **Dùng `geom_bar()` khi đã có sẵn con số trung bình:** `geom_bar()` tự đếm; với số có sẵn, dùng `geom_col()`.
+- **Nghĩ trục bị cắt luôn sai:** với biểu đồ **đường** (ví dụ nhiệt độ), trục không cần bắt đầu từ 0. Luật "bắt đầu từ 0" là cho biểu đồ **cột**.
+- **Quên rằng `ggsave()` lưu vào thư mục làm việc:** tìm file trong khung Files.
+
+## AI cùng học (10–15 phút)
+1. Vẽ biểu đồ giá gạo "gây hiểu lầm", mô tả nó cho AI và hỏi: *"Biểu đồ này có trung thực không?"*
+2. **Kiểm tra:** AI có nhận ra trục bị cắt không? Tự tính chênh lệch phần trăm: `(16.475 - 15.84) / 15.84 * 100`.
+3. Nhờ AI gợi ý một cách vẽ khác trung thực hơn. Chạy thử.
+
+**Câu hỏi suy ngẫm:** Nếu AI không nhận ra, em sẽ hỏi lại thế nào để AI chú ý đến trục?
+
+## Bài tập trên lớp
+
+*Dữ liệu: `hanoi_weather.csv` (dữ liệu giả lập)*
+
+1. Xây từng lớp một biểu đồ phân tán `nhiet_do` (x) và `luong_mua` (y): lưu `p <- ggplot(...)`, rồi thêm `geom_point()`, màu theo `mua`, nhãn, `theme_minimal()`. Mô tả liên hệ.
+2. Vẽ biểu đồ đường nhiệt độ theo tháng và chia ô theo năm: `+ facet_wrap(~ nam)`.
+3. Lưu biểu đồ câu 1 thành file `nhiet-do-va-mua.png` bằng `ggsave()`. Tìm file trong khung Files.
+4. **Thám tử biểu đồ:** nhìn hình "Cùng số liệu, hai cách vẽ". Viết 2 câu giải thích vì sao hình bên trái gây hiểu lầm.
+
+## Bài tập về nhà
+
+*Dữ liệu: `class_survey.csv` (dữ liệu giả lập)*
+
+1. Tính điểm Toán trung bình theo giới tính: `aggregate(diem_toan ~ gioi_tinh, data = survey, FUN = mean)`.
+2. Vẽ hai biểu đồ cột: một biểu đồ **gây hiểu lầm** (`coord_cartesian(ylim = c(6.4, 6.8))`) và một biểu đồ **trung thực**. Đặt tiêu đề phù hợp cho mỗi hình.
+3. Chênh lệch thật giữa nam và nữ là bao nhiêu phần trăm?
+4. **Câu hỏi mở:** Tìm một biểu đồ trên báo, quảng cáo hoặc mạng xã hội mà em nghĩ gây hiểu lầm. Chụp lại, dùng "ba câu hỏi kiểm tra" để giải thích.
+
+## Kiểm tra nhanh
+
+*5 câu, 5 phút. Không dùng AI.*
+
+**Câu 1.** Trong ggplot2, lớp nào quyết định giao diện chung (nền, cỡ chữ)?
+
+- A. geom_point()
+- B. labs()
+- C. theme_minimal()
+- D. aes()
+
+**Câu 2.** `facet_wrap(~ loai_xe)` làm gì?
+
+- A. Sắp xếp loại xe
+- B. Chia thành nhiều ô, mỗi loại xe một ô
+- C. Xoá loại xe
+- D. Đổi màu theo loại xe
+
+**Câu 3.** Biểu đồ cột có trục y bắt đầu từ 15,7 thay vì 0 sẽ:
+
+- A. Không thay đổi gì
+- B. Trung thực hơn
+- C. Làm chênh lệch nhỏ trông rất lớn
+- D. Làm cột cao bằng nhau
+
+**Câu 4.** Với con số trung bình có sẵn trong bảng, nên dùng:
+
+- A. geom_bar()
+- B. geom_col()
+- C. geom_boxplot()
+- D. geom_histogram()
+
+**Câu 5.** Một hình bao gạo cao gấp 2 lần hình kia thì diện tích:
+
+- A. Bằng nhau
+- B. Gấp 8 lần
+- C. Gấp 4 lần
+- D. Gấp 2 lần
+
+## Tải về
+
+- 🖥️ Slide bài giảng: [M02_L05_ggplot2-va-bieu-do-gay-hieu-lam.html](files/M02_L05_ggplot2-va-bieu-do-gay-hieu-lam.html)
+- 📜 Script R: [M02_L05_ggplot2-va-bieu-do-gay-hieu-lam.R](files/M02_L05_ggplot2-va-bieu-do-gay-hieu-lam.R)
+- 📊 Dữ liệu: [ride_trips.csv](files/ride_trips.csv) *(dữ liệu giả lập)*
+- 📊 Dữ liệu: [rice_prices.csv](files/rice_prices.csv) *(dữ liệu giả lập)*
+- 📊 Dữ liệu: [hanoi_weather.csv](files/hanoi_weather.csv) *(dữ liệu giả lập)*
+- 📊 Dữ liệu: [class_survey.csv](files/class_survey.csv) *(dữ liệu giả lập)*
+
+*Mẹo: để file CSV cùng thư mục với script R hoặc file .Rmd.*
+
+## Tham khảo
+
+- Jarboui, *Statistics course videos*, Unit 2: <https://b-jarboui.github.io/statistics-course-videos/>
+- ggplot2: <https://ggplot2.tidyverse.org>

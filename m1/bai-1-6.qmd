@@ -46,6 +46,11 @@ tapply(survey$diem_toan, survey$gioi_tinh, sd)     # Nam 0.726, Nữ 1.120
 **Mẫu đoạn mô tả:**
 > Lớp 10A có 40 học sinh, trong đó 62,5% là nữ. Trung bình mỗi bạn tự học khoảng 2,5 giờ/ngày (độ lệch chuẩn 0,85 giờ). Điểm Toán trung bình của nam (6,75) và nữ (6,48) gần nhau, nhưng điểm của nữ phân tán hơn (độ lệch chuẩn 1,12 so với 0,73).
 
+**Mẫu sản phẩm: "Chân dung lớp 10A".** Một trang thông tin (infographic) gồm vài con số lớn, biểu tượng và biểu đồ nhỏ. Dự án của nhóm em có thể trình bày giống như vậy, trên giấy A3 hoặc trên máy.
+
+![Chân dung lớp 10A](images/M01_L06_chan-dung-lop.png)
+
+
 ## Dự án nhỏ (làm theo nhóm 3–4 bạn, 20 phút)
 Dùng `class_survey.csv` (hoặc dữ liệu khảo sát lớp em, **không ghi tên thật**):
 1. Chọn 1 biến định tính và 2 biến định lượng.

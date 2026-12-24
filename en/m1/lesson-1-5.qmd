@@ -40,6 +40,10 @@ Worked example with 2, 4, 6: the mean is 4, distances −2, 0, 2, squares 4, 0, 
 
 ![Standard deviation: distances from the mean](images/M01_L05_do-lech-chuan.png)
 
+**Game: eye test.** All four groups below have a mean of 7. Rank them from **most even** to **most spread out**, using only your eyes. After the lesson, check with `sd()` (In-class exercise 5).
+
+![Eye test](images/M01_L05_thu-tai-mat.png)
+
 ## R practice with your teacher
 ```r
 group_a <- c(6, 6.5, 7, 7.5, 8)
@@ -58,6 +62,10 @@ summary(survey$math_score)
 ```
 
 **Interpretation:** Math scores in the class are typically about 0.99 points from the mean (6.58). The middle 50% of students scored between 6 and about 7.06.
+
+**The ±1 standard deviation band:** shade the area from (mean − SD) to (mean + SD): 27 of 40 students (67.5%) fall inside it. The standard deviation tells you how far "most" students are from the mean.
+
+![The ±1 SD band](images/M01_L05_khoang-1-sd.png)
 
 ## Key ideas
 - The same mean doesn't mean the same data: you also need a measure of spread.
@@ -89,6 +97,15 @@ summary(survey$math_score)
 3. Compare the spread of math scores between boys and girls:
    `tapply(survey$math_score, survey$gender, ___)` (use `sd`, then `IQR`).
 4. **Interpretation:** Which group's math scores are "more even"? Do both measures give the same answer?
+5. **Check the "eye test" game:** run the code below and rank the 4 groups by `sd()`. Was your ranking by eye right?
+   ```r
+   dev <- c(-3, -2, -1, -1, 0, 0, 0, 0, 1, 1, 2, 3)
+   group_a <- 7 + dev * 0.75
+   group_b <- 7 + dev * 0.25
+   group_c <- 7 + dev * 1
+   group_d <- 7 + dev * 0.5
+   sd(group_a); sd(group_b); sd(group_c); sd(group_d)
+   ```
 
 ## Homework
 
