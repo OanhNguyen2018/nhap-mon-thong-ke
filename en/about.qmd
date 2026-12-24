@@ -2,9 +2,39 @@
 title: "About"
 ---
 
-*(Write about the course and the lecturer here.)*
+![](../images/oanh-avatar.jpg){width=180px fig-align="left" style="border-radius:50%"}
+
+## About the course
+
+**Introductory Statistics with R** is a free course for high school students (grades 10–12) and first- and second-year university students. No coding experience is needed, only basic maths. The course is written in Vietnamese first, with an English version.
+
+I wrote this course mainly for my own children, who are in high school. I would be very happy if other Vietnamese high school students find it useful too.
+
+Every lesson follows the same approach:
+
+- **Intuition first, formulas later**: understand the idea through pictures and familiar examples (exam scores, rice prices, Hà Nội weather) before seeing the formula.
+- **Practice with R**: free statistical software used around the world.
+- **Learning with AI**: students use AI as a tutor, and always check its answers by running code, calculating by hand or comparing with theory.
+
+## About the lecturer
+
+I'm **Nguyen Thi Thu Oanh**.
+
+- I used to work as a statistician at the **General Statistics Office of Vietnam**.
+- I did a **Master of Statistics and Operations Research** at **RMIT University** in Melbourne, Australia.
+- I now work as a **MEAL (Monitoring, Evaluation, Accountability and Learning) Technical Advisor** at **Save the Children Australia**.
+
+I believe that understanding statistics helps everyone read the news, make decisions and ask better questions in a world full of numbers.
 
 ## References
 
+The course follows the order and teaching approach of:
+
 - Jarboui, B. *Statistics course videos*: <https://b-jarboui.github.io/statistics-course-videos/>
 - Llaudet, E. & Imai, K. *Data Analysis for Social Science*: <https://ellaudet.github.io/dss_instructor_resources/>
+
+All data in the lessons are **simulated** unless a source is given.
+
+::: {.callout-note}
+This is a personal project. The views here are my own and do not represent Save the Children.
+:::

@@ -2,9 +2,39 @@
 title: "Giới thiệu"
 ---
 
-*(Viết giới thiệu về khoá học và giảng viên ở đây.)*
+![](images/oanh-avatar.jpg){width=180px fig-align="left" style="border-radius:50%"}
+
+## Về khoá học
+
+**Thống kê nhập môn với R** là khoá học miễn phí bằng tiếng Việt, dành cho học sinh THPT (lớp 10–12) và sinh viên năm 1–2. Các em không cần biết lập trình, chỉ cần kiến thức toán cơ bản.
+
+Cô viết khoá học này trước hết cho các con của cô, những bạn học sinh THPT. Cô rất vui nếu khoá học cũng giúp ích cho các bạn học sinh khác ở Việt Nam.
+
+Mỗi bài học:
+
+- **Trực giác trước, công thức sau**: hiểu ý tưởng qua hình vẽ và ví dụ gần gũi (điểm thi, giá gạo, thời tiết Hà Nội) trước khi gặp công thức.
+- **Thực hành với R**: phần mềm thống kê miễn phí, được dùng rộng rãi trên thế giới.
+- **AI cùng học**: các em dùng AI như một gia sư, và luôn tự kiểm tra câu trả lời của AI bằng cách chạy code, tính tay hoặc so với lý thuyết.
+
+## Về giảng viên
+
+Cô là **Nguyễn Thị Thu Oanh**.
+
+- Cô từng là cán bộ thống kê tại **Tổng cục Thống kê Việt Nam**.
+- Cô học **Thạc sĩ Thống kê và Vận trù học** tại **Đại học RMIT**, Melbourne, Úc.
+- Hiện cô là **Cố vấn kỹ thuật về Theo dõi, Đánh giá, Trách nhiệm giải trình và Học hỏi (MEAL)** tại **Save the Children Australia**.
+
+Cô tin rằng hiểu thống kê giúp mỗi người đọc tin tức, ra quyết định và đặt câu hỏi tốt hơn trong một thế giới đầy số liệu.
 
 ## Nguồn tham khảo
 
+Khoá học tham khảo cách sắp xếp nội dung và phương pháp giảng dạy của:
+
 - Jarboui, B. *Statistics course videos*: <https://b-jarboui.github.io/statistics-course-videos/>
 - Llaudet, E. & Imai, K. *Data Analysis for Social Science*: <https://ellaudet.github.io/dss_instructor_resources/>
+
+Toàn bộ dữ liệu sử dụng trong các bài học là **giả lập** trừ khi được ghi rõ nguồn.
+
+::: {.callout-note}
+Đây là dự án cá nhân. Nội dung thể hiện quan điểm của tác giả và không đại diện cho Save the Children.
+:::
